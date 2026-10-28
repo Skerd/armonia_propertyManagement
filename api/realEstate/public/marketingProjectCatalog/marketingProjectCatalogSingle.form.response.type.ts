@@ -6,6 +6,8 @@ export type MarketingPolygonItem = {
     _id: string;
     name: string;
     polygonCoordinates: MarketingPolygonCoordinate[];
+    /** Set on unit polygons. The floor plan colors the shape from this. */
+    status?: MarketingUnitCatalogStatus;
 };
 
 export type MarketingUnitCatalogStatus = "available" | "reserved" | "sold" | "unavailable";
@@ -31,7 +33,18 @@ export type MarketingFloorCatalogListItem = {
     _id: string;
     name: string;
     mainImage?: string;
+    imageGallery?: string[];
+    videoGallery?: string[];
     levelNumber?: string | number;
+    description?: string;
+    areaSqm?: number;
+    sharedSpaces?: string[];
+    isAccessible?: boolean;
+    hasEmergencyExit?: boolean;
+    pricePerSqm?: number;
+    verandaPricePerSqm?: number;
+    /** True when this floor's rates are hidden by "show price on request". */
+    priceOnRequest?: boolean;
     unitsCoordinates?: MarketingPolygonItem[];
     units?: MarketingUnitCatalogListItem[];
 };

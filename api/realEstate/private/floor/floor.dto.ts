@@ -10,6 +10,8 @@ export type FloorUnitCoordinate = {
     polygonCoordinates: PolygonCoordinates[];
     _id: string;
     name: string;
+    /** Unit status, so the floor-plan polygon can be colored (available, reserved, sold, …). */
+    status?: string;
 };
 
 export type EffectiveRateSource = "floor" | "edifice";
