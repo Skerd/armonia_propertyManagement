@@ -6,13 +6,14 @@ import type {SimpleBlankUser} from "../../../../../../core/dto/user.dto";
 import type {EdificeSimple} from "../../../../../dto/edifice.dto";
 import type {FloorSimple} from "../../../../../dto/floor.dto";
 import type {ProjectSimple} from "../../../../../dto/project.dto";
-import type {UnitSale} from "../../../../../dto/unit.dto";
+import type {UnitRef, UnitSale} from "../../../../../dto/unit.dto";
 
 /** Reservation document as returned by list/single APIs (DTO). */
 export type Reservation = DeletedData & OwnershipData & LifeCycleData & {
     _id: string;
     name?: string;
-    unit: UnitSale;
+    /** The unit snippet when the caller may read it; otherwise only its id (TD-B21). */
+    unit: UnitSale | UnitRef;
     project?: ProjectSimple;
     edifice?: EdificeSimple;
     floor?: FloorSimple;

@@ -17,6 +17,11 @@ export type UnitWithFloor = {
     floor?: FloorSimple;
 };
 
+/** A unit reference the caller may not read: only its id. */
+export type UnitRef = {
+    _id: string;
+};
+
 export type UnitSale = {
     _id: string;
     name: string;
