@@ -1,5 +1,5 @@
 import z from "zod";
-import {isObjectIdZod} from "../../../../../../core/helpers/zodBuilder";
+import {getValidationMessage, isObjectIdZod, isEnumZod, isIntegerZod} from "../../../../../../core/helpers/zodBuilder";
 import {MANUAL_SALE_CLIENT_EMAIL_ACTIONS} from "./manualSaleClientEmail.form.type";
 
 export function manualSaleClientEmailFormSchema(
@@ -12,13 +12,13 @@ export function manualSaleClientEmailFormSchema(
     return z
         .object({
             _id: isObjectIdZod("_id", lang),
-            action: z.enum(MANUAL_SALE_CLIENT_EMAIL_ACTIONS),
-            installmentNumber: z.coerce.number().int().positive().optional(),
+            action: isEnumZod("action", MANUAL_SALE_CLIENT_EMAIL_ACTIONS, MANUAL_SALE_CLIENT_EMAIL_ACTIONS.join(", "), lang),
+            installmentNumber: isIntegerZod("installmentNumber", lang, {min: 1}).optional(),
         })
         .refine(
             (data) => data.action === "send_sale_confirmation" || data.installmentNumber != null,
             {
-                message: "installmentNumber is required for this action",
+                message: getValidationMessage("number", "notEmpty", ["installmentNumber"], lang),
                 path: ["installmentNumber"],
             }
         );

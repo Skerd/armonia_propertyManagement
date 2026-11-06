@@ -1,4 +1,5 @@
 import {z} from "zod";
+import {isBooleanZod} from "../../../../../core/helpers/zodBuilder";
 import {buildCreateZodSchema} from "../../../../../core/helpers/schemaDefBuilder";
 import {MarketingPreferenceTogglesSchemaDef} from "./marketingPreference.schema-def";
 
@@ -14,6 +15,6 @@ import {MarketingPreferenceTogglesSchemaDef} from "./marketingPreference.schema-
  */
 export function editMarketingPreferenceFormSchema(languageCode: string, form: any = null) {
     return buildCreateZodSchema(MarketingPreferenceTogglesSchemaDef, languageCode, form).extend({
-        unsubscribeAll: z.boolean().optional(),
+        unsubscribeAll: isBooleanZod(form?.["unsubscribeAllLabel"] ?? "unsubscribeAll", languageCode).optional(),
     });
 }

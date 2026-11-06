@@ -1,5 +1,14 @@
 import z from "zod";
-import {isObjectIdZod} from "../../../../../../core/helpers/zodBuilder";
+import {isObjectIdZod, isEnumZod} from "../../../../../../core/helpers/zodBuilder";
+
+const RESERVATION_CLIENT_EMAIL_ACTIONS = [
+    "remind_3d",
+    "remind_1d",
+    "remind_today",
+    "remind_remaining_days",
+    "send_expired",
+    "send_confirmation",
+] as const;
 
 export function manualReservationClientEmailFormSchema(
     languageCode: string | undefined,
@@ -10,13 +19,6 @@ export function manualReservationClientEmailFormSchema(
     const lang = languageCode ?? "en-US";
     return z.object({
         _id: isObjectIdZod("_id", lang),
-        action: z.enum([
-            "remind_3d",
-            "remind_1d",
-            "remind_today",
-            "remind_remaining_days",
-            "send_expired",
-            "send_confirmation",
-        ]),
+        action: isEnumZod("action", RESERVATION_CLIENT_EMAIL_ACTIONS, RESERVATION_CLIENT_EMAIL_ACTIONS.join(", "), lang),
     });
 }

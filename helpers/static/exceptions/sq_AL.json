@@ -574,5 +574,102 @@
   "user_has_no_email": {
     "message": "Kjo llogari nuk ka adresë emaili, prandaj nuk mund të ketë preferenca emaili.",
     "error_code": "user_has_no_email"
+  },
+  "adCampaignRecipient_not_found": {
+    "message": "Marrësi i fushatës nuk u gjet.",
+    "error_code": "adCampaignRecipient_not_found",
+    "status": 404
+  },
+  "adCampaign_not_found": {
+    "message": "Fushata nuk u gjet.",
+    "error_code": "adCampaign_not_found",
+    "status": 404
+  },
+  "commission_not_found": {
+    "message": "Komisioni nuk u gjet.",
+    "error_code": "commission_not_found",
+    "status": 404
+  },
+  "constructionProgress_not_found": {
+    "message": "Raporti i ecurisë së ndërtimit nuk u gjet.",
+    "error_code": "constructionProgress_not_found",
+    "status": 404
+  },
+  "handoverPackage_not_found": {
+    "message": "Paketa e dorëzimit nuk u gjet.",
+    "error_code": "handoverPackage_not_found",
+    "status": 404
+  },
+  "inspectionChecklistTemplate_not_found": {
+    "message": "Shablloni i listës së inspektimit nuk u gjet.",
+    "error_code": "inspectionChecklistTemplate_not_found",
+    "status": 404
+  },
+  "lead_not_found": {
+    "message": "Lead-i nuk u gjet.",
+    "error_code": "lead_not_found",
+    "status": 404
+  },
+  "lease_not_found": {
+    "message": "Kontrata e qirasë nuk u gjet.",
+    "error_code": "lease_not_found",
+    "status": 404
+  },
+  "marketingPreference_not_found": {
+    "message": "Preferenca e marketingut nuk u gjet.",
+    "error_code": "marketingPreference_not_found",
+    "status": 404
+  },
+  "modificationRequest_not_found": {
+    "message": "Kërkesa për ndryshim nuk u gjet.",
+    "error_code": "modificationRequest_not_found",
+    "status": 404
+  },
+  "propertyManagementConfig_not_found": {
+    "message": "Konfigurimi nuk u gjet.",
+    "error_code": "propertyManagementConfig_not_found",
+    "status": 404
+  },
+  "rentalPayment_not_found": {
+    "message": "Pagesa e qirasë nuk u gjet.",
+    "error_code": "rentalPayment_not_found",
+    "status": 404
+  },
+  "storyType_not_found": {
+    "message": "Lloji i katit nuk u gjet.",
+    "error_code": "storyType_not_found",
+    "status": 404
+  },
+  "story_not_found": {
+    "message": "Kati nuk u gjet.",
+    "error_code": "story_not_found",
+    "status": 404
+  },
+  "unitCost_not_found": {
+    "message": "Kostoja e njësisë nuk u gjet.",
+    "error_code": "unitCost_not_found",
+    "status": 404
+  },
+  "unitTypeCategory_not_found": {
+    "message": "Kategoria e llojit të njësisë nuk u gjet.",
+    "error_code": "unitTypeCategory_not_found",
+    "status": 404
+  },
+  "unitType_not_found": {
+    "message": "Lloji i njësisë nuk u gjet.",
+    "error_code": "unitType_not_found",
+    "status": 404
+  },
+  "invalid_status_for_archive": {
+    "message": "Ky veprim nuk është i mundur në statusin aktual.",
+    "error_code": "invalid_status_for_archive"
+  },
+  "unit_not_in_project": {
+    "message": "Njësia e zgjedhur nuk i përket këtij projekti.",
+    "error_code": "unit_not_in_project"
+  },
+  "unit_type_category_in_use": {
+    "message": "Kjo kategori përdoret ende nga lloje njësish.",
+    "error_code": "unit_type_category_in_use"
   }
 }

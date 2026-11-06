@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {isEmailZod, isObjectIdZod, notEmptyZod, stringMaxLengthZod} from "../../../../../core/helpers/zodBuilder";
+import {isEmailZod, isObjectIdZod, notEmptyZod, stringMaxLengthZod, isEnumZod} from "../../../../../core/helpers/zodBuilder";
 import {leadInterestValues} from "../../private/lead/lead.schema-def";
 
 export type MarketingContactFormType = {
@@ -22,7 +22,7 @@ export function marketingContactFormSchema(languageCode: string, form: any = nul
         message: notEmptyZod(form?.["messageLabel"] || "message", languageCode).and(stringMaxLengthZod(form?.["messageLabel"] || "message", 2000, languageCode)),
         interest: z.preprocess(
             (value) => (value === "" || value == null ? undefined : value),
-            z.enum(leadInterestValues).optional(),
+            isEnumZod(form?.["interestLabel"] || "interest", leadInterestValues, leadInterestValues.join(", "), languageCode).optional(),
         ),
         projectInterest: z.preprocess(
             (value) => (value === "" || value == null ? undefined : value),

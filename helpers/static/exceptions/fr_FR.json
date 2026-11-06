@@ -534,5 +534,102 @@
   "user_has_no_email": {
     "message": "Ce compte n'a pas d'adresse e-mail et ne peut donc pas avoir de préférences e-mail.",
     "error_code": "user_has_no_email"
+  },
+  "adCampaignRecipient_not_found": {
+    "message": "Le destinataire de la campagne est introuvable.",
+    "error_code": "adCampaignRecipient_not_found",
+    "status": 404
+  },
+  "adCampaign_not_found": {
+    "message": "La campagne est introuvable.",
+    "error_code": "adCampaign_not_found",
+    "status": 404
+  },
+  "commission_not_found": {
+    "message": "La commission est introuvable.",
+    "error_code": "commission_not_found",
+    "status": 404
+  },
+  "constructionProgress_not_found": {
+    "message": "Le rapport d'avancement des travaux est introuvable.",
+    "error_code": "constructionProgress_not_found",
+    "status": 404
+  },
+  "handoverPackage_not_found": {
+    "message": "Le dossier de remise est introuvable.",
+    "error_code": "handoverPackage_not_found",
+    "status": 404
+  },
+  "inspectionChecklistTemplate_not_found": {
+    "message": "Le modèle de liste de contrôle d'inspection est introuvable.",
+    "error_code": "inspectionChecklistTemplate_not_found",
+    "status": 404
+  },
+  "lead_not_found": {
+    "message": "Le prospect est introuvable.",
+    "error_code": "lead_not_found",
+    "status": 404
+  },
+  "lease_not_found": {
+    "message": "Le bail est introuvable.",
+    "error_code": "lease_not_found",
+    "status": 404
+  },
+  "marketingPreference_not_found": {
+    "message": "La préférence marketing est introuvable.",
+    "error_code": "marketingPreference_not_found",
+    "status": 404
+  },
+  "modificationRequest_not_found": {
+    "message": "La demande de modification est introuvable.",
+    "error_code": "modificationRequest_not_found",
+    "status": 404
+  },
+  "propertyManagementConfig_not_found": {
+    "message": "La configuration est introuvable.",
+    "error_code": "propertyManagementConfig_not_found",
+    "status": 404
+  },
+  "rentalPayment_not_found": {
+    "message": "Le paiement du loyer est introuvable.",
+    "error_code": "rentalPayment_not_found",
+    "status": 404
+  },
+  "storyType_not_found": {
+    "message": "Le type d'étage est introuvable.",
+    "error_code": "storyType_not_found",
+    "status": 404
+  },
+  "story_not_found": {
+    "message": "L'étage est introuvable.",
+    "error_code": "story_not_found",
+    "status": 404
+  },
+  "unitCost_not_found": {
+    "message": "Le coût de l'unité est introuvable.",
+    "error_code": "unitCost_not_found",
+    "status": 404
+  },
+  "unitTypeCategory_not_found": {
+    "message": "La catégorie de type d'unité est introuvable.",
+    "error_code": "unitTypeCategory_not_found",
+    "status": 404
+  },
+  "unitType_not_found": {
+    "message": "Le type d'unité est introuvable.",
+    "error_code": "unitType_not_found",
+    "status": 404
+  },
+  "invalid_status_for_archive": {
+    "message": "Cette action n'est pas possible dans le statut actuel.",
+    "error_code": "invalid_status_for_archive"
+  },
+  "unit_not_in_project": {
+    "message": "L'unité choisie n'appartient pas à ce projet.",
+    "error_code": "unit_not_in_project"
+  },
+  "unit_type_category_in_use": {
+    "message": "Cette catégorie est encore utilisée par des types d'unité.",
+    "error_code": "unit_type_category_in_use"
   }
 }

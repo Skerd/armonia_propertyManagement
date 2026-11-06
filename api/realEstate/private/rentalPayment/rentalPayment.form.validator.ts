@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {isObjectIdZod} from "../../../../../core/helpers/zodBuilder";
+import {isObjectIdZod, isStringZod} from "../../../../../core/helpers/zodBuilder";
 import {withTableFormValidator} from "../../../../../core/utilities/zod/shared.validator";
 
 export function rentalPaymentFormSchema(languageCode: string, form: any = null) {
@@ -9,6 +9,6 @@ export function rentalPaymentFormSchema(languageCode: string, form: any = null) 
         edifice: isObjectIdZod(form?.["edificeLabel"] ?? "edifice", languageCode).optional(),
         floor: isObjectIdZod(form?.["floorLabel"] ?? "floor", languageCode).optional(),
         lease: isObjectIdZod(form?.["leaseLabel"] ?? "lease", languageCode).optional(),
-        status: z.string().optional(),
+        status: isStringZod(form?.["statusLabel"] ?? "status", languageCode).optional(),
     });
 }

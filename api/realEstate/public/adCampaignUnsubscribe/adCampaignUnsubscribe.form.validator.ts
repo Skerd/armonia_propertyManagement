@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {getValidationMessage} from "../../../../../core/helpers/zodBuilder";
+import {isBooleanZod, stringMinMaxLengthZod} from "../../../../../core/helpers/zodBuilder";
 
 /**
  * Forms for the login-less unsubscribe endpoints.
@@ -12,10 +12,7 @@ import {getValidationMessage} from "../../../../../core/helpers/zodBuilder";
 /** A signed unsubscribe token. Length-bounded so a junk body is rejected before `jwt.verify`. */
 function unsubscribeTokenZod(languageCode: string, form: any) {
     const label: string = form?.tokenLabel ?? "token";
-    return z
-        .string({message: getValidationMessage("string", "notString", [label], languageCode)})
-        .min(1, {message: getValidationMessage("string", "notEmpty", [label], languageCode)})
-        .max(4096, {message: getValidationMessage("string", "maxLength", [label, "4096"], languageCode)});
+    return stringMinMaxLengthZod(label, 1, 4096, languageCode);
 }
 
 /** `POST ""` — one-click opt-out of the token's campaign type. */
@@ -36,9 +33,9 @@ export function adCampaignUnsubscribeReadFormSchema(languageCode: string, form: 
 export function adCampaignUnsubscribeUpdateFormSchema(languageCode: string, form: any = null) {
     return z.object({
         token: unsubscribeTokenZod(languageCode, form),
-        allowPriceChange: z.boolean().optional(),
-        allowOffers: z.boolean().optional(),
-        allowNewProjects: z.boolean().optional(),
-        unsubscribeAll: z.boolean().optional(),
+        allowPriceChange: isBooleanZod(form?.["allowPriceChangeLabel"] ?? "allowPriceChange", languageCode).optional(),
+        allowOffers: isBooleanZod(form?.["allowOffersLabel"] ?? "allowOffers", languageCode).optional(),
+        allowNewProjects: isBooleanZod(form?.["allowNewProjectsLabel"] ?? "allowNewProjects", languageCode).optional(),
+        unsubscribeAll: isBooleanZod(form?.["unsubscribeAllLabel"] ?? "unsubscribeAll", languageCode).optional(),
     });
 }

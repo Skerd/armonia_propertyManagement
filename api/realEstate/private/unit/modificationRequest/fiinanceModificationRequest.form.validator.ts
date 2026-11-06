@@ -2,6 +2,7 @@ import {z} from "zod";
 import {
     greaterThanOrEqualZod,
     isArrayOfObjectIdsZod,
+    isEnumZod,
     isObjectIdZod,
     notInThePastZod,
     stringMaxLengthZod,
@@ -29,6 +30,8 @@ export function financeModificationRequestFormSchema(languageCode: string, form:
                 z.undefined()
             ]),
             unit: stringMaxLengthZod(form?.["unitLabel"] || "unit", MODIFICATION_REQUEST_UNIT_MAX, languageCode).optional(),
+            // Engineer-planned material lines keep their origin; without it the parsed body stores every line as "manual"
+            source: isEnumZod(form?.["sourceLabel"] || "source", ["engineer_material", "manual"], "engineer_material, manual", languageCode).optional(),
         })).optional(),
         notes: stringMaxLengthZod(form?.["notesLabel"] ?? "notes", MODIFICATION_REQUEST_LONG_TEXT_MAX, languageCode).optional(),
         media: isArrayOfObjectIdsZod(form?.["mediaLabel"] || "media", languageCode).optional(),

@@ -1,17 +1,19 @@
 import {z} from "zod";
+import {arrayMinItemsZod, greaterThanOrEqualZod, inBetweenRangeZod, isIntegerZod, isStringZod, stringMinLengthZod} from "../../../../../../core/helpers/zodBuilder";
 
-export function restructurePaymentPlanFormSchema(_languageCode: string, _form: any = null) {
+export function restructurePaymentPlanFormSchema(languageCode: string, form: any = null) {
+    const label = (name: string): string => form?.[`${name}Label`] ?? name;
     return z.object({
-        _id: z.string().min(1),
-        installments: z.array(z.object({
-            installmentNumber: z.number().int().min(1),
-            dueDate:           z.string().min(1),
-            amount:            z.number().min(0),
-            notes:             z.string().optional(),
-        })).min(1),
-        startDate:    z.string().min(1),
-        endDate:      z.string().min(1),
-        interestRate: z.number().min(0).max(100).optional(),
-        reason:       z.string().optional(),
+        _id: stringMinLengthZod(label("_id"), 1, languageCode),
+        installments: arrayMinItemsZod(label("installments"), 1, languageCode, z.object({
+            installmentNumber: isIntegerZod(label("installmentNumber"), languageCode, {min: 1}),
+            dueDate:           stringMinLengthZod(label("dueDate"), 1, languageCode),
+            amount:            greaterThanOrEqualZod(label("amount"), 0, languageCode),
+            notes:             isStringZod(label("notes"), languageCode).optional(),
+        })),
+        startDate:    stringMinLengthZod(label("startDate"), 1, languageCode),
+        endDate:      stringMinLengthZod(label("endDate"), 1, languageCode),
+        interestRate: inBetweenRangeZod(label("interestRate"), 0, 100, languageCode).optional(),
+        reason:       isStringZod(label("reason"), languageCode).optional(),
     });
 }

@@ -1,7 +1,8 @@
 import {z} from "zod";
+import {stringMinLengthZod} from "../../../../../core/helpers/zodBuilder";
 
-export function marketingStorySingleFormSchema(_languageCode: string, _form: any = null) {
+export function marketingStorySingleFormSchema(languageCode: string, form: any = null) {
     return z.object({
-        storyId: z.string().min(1),
+        storyId: stringMinLengthZod(form?.["storyIdLabel"] ?? "storyId", 1, languageCode),
     });
 }

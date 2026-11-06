@@ -1,8 +1,9 @@
 import {z} from "zod";
+import {isEnumZod, isStringZod} from "../../../../../core/helpers/zodBuilder";
 
-export function marketingProjectsFormSchema(_languageCode: string, _form: any = null) {
+export function marketingProjectsFormSchema(languageCode: string, form: any = null) {
     return z.object({
-        tab: z.enum(["real-estate", "co-ownership", "tokenization"]).optional(),
-        search: z.string().optional(),
+        tab: isEnumZod(form?.["tabLabel"] ?? "tab", ["real-estate", "co-ownership", "tokenization"], "real-estate, co-ownership, tokenization", languageCode).optional(),
+        search: isStringZod(form?.["searchLabel"] ?? "search", languageCode).optional(),
     });
 }

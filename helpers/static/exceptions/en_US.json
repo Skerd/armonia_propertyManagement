@@ -574,5 +574,102 @@
   "user_has_no_email": {
     "message": "This account has no email address, so it cannot have email preferences.",
     "error_code": "user_has_no_email"
+  },
+  "adCampaignRecipient_not_found": {
+    "message": "The campaign recipient was not found.",
+    "error_code": "adCampaignRecipient_not_found",
+    "status": 404
+  },
+  "adCampaign_not_found": {
+    "message": "The campaign was not found.",
+    "error_code": "adCampaign_not_found",
+    "status": 404
+  },
+  "commission_not_found": {
+    "message": "The commission was not found.",
+    "error_code": "commission_not_found",
+    "status": 404
+  },
+  "constructionProgress_not_found": {
+    "message": "The construction progress report was not found.",
+    "error_code": "constructionProgress_not_found",
+    "status": 404
+  },
+  "handoverPackage_not_found": {
+    "message": "The handover package was not found.",
+    "error_code": "handoverPackage_not_found",
+    "status": 404
+  },
+  "inspectionChecklistTemplate_not_found": {
+    "message": "The inspection checklist template was not found.",
+    "error_code": "inspectionChecklistTemplate_not_found",
+    "status": 404
+  },
+  "lead_not_found": {
+    "message": "The lead was not found.",
+    "error_code": "lead_not_found",
+    "status": 404
+  },
+  "lease_not_found": {
+    "message": "The lease was not found.",
+    "error_code": "lease_not_found",
+    "status": 404
+  },
+  "marketingPreference_not_found": {
+    "message": "The marketing preference was not found.",
+    "error_code": "marketingPreference_not_found",
+    "status": 404
+  },
+  "modificationRequest_not_found": {
+    "message": "The modification request was not found.",
+    "error_code": "modificationRequest_not_found",
+    "status": 404
+  },
+  "propertyManagementConfig_not_found": {
+    "message": "The configuration was not found.",
+    "error_code": "propertyManagementConfig_not_found",
+    "status": 404
+  },
+  "rentalPayment_not_found": {
+    "message": "The rent payment was not found.",
+    "error_code": "rentalPayment_not_found",
+    "status": 404
+  },
+  "storyType_not_found": {
+    "message": "The story type was not found.",
+    "error_code": "storyType_not_found",
+    "status": 404
+  },
+  "story_not_found": {
+    "message": "The story was not found.",
+    "error_code": "story_not_found",
+    "status": 404
+  },
+  "unitCost_not_found": {
+    "message": "The unit cost was not found.",
+    "error_code": "unitCost_not_found",
+    "status": 404
+  },
+  "unitTypeCategory_not_found": {
+    "message": "The unit type category was not found.",
+    "error_code": "unitTypeCategory_not_found",
+    "status": 404
+  },
+  "unitType_not_found": {
+    "message": "The unit type was not found.",
+    "error_code": "unitType_not_found",
+    "status": 404
+  },
+  "invalid_status_for_archive": {
+    "message": "This action isn't possible in the record's current status.",
+    "error_code": "invalid_status_for_archive"
+  },
+  "unit_not_in_project": {
+    "message": "The selected unit doesn't belong to this project.",
+    "error_code": "unit_not_in_project"
+  },
+  "unit_type_category_in_use": {
+    "message": "This category is still used by unit types.",
+    "error_code": "unit_type_category_in_use"
   }
 }

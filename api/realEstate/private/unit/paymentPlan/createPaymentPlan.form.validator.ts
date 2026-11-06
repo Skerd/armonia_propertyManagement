@@ -1,10 +1,16 @@
 import {
     arrayItemDateWithinFieldsZod,
-    dateAfterFieldZod, getValidationMessage,
+    dateAfterFieldZod,
     greaterThanOrEqualZod,
     greaterThanZod,
     inBetweenRangeZod,
-    isObjectIdZod, notInTheFutureZod, parsableDateStringZod, stringMaxLengthZod
+    isObjectIdZod,
+    notInTheFutureZod,
+    parsableDateStringZod,
+    stringMaxLengthZod,
+    isBooleanZod,
+    arrayMinItemsZod,
+    mustBeZod,
 } from "../../../../../../core/helpers/zodBuilder";
 import z from "zod";
 import {createCashSaleFormSchema} from "../sale/createSale.form.validator";
@@ -29,7 +35,7 @@ export function createPaymentPlanSaleFormSchema(languageCode: string, form: any 
         interestRate: inBetweenRangeZod(form?.["interestRateLabel"] || "interestRate", 0, 100, languageCode),
         gracePeriodDays: greaterThanOrEqualZod(form?.["gracePeriodDaysLabel"] || "gracePeriodDays", 0, languageCode),
         lateFeePercentage: inBetweenRangeZod(form?.["lateFeePercentageLabel"] || "lateFeePercentage", 0, 100, languageCode),
-        downPaymentPaid: z.boolean().optional(),
+        downPaymentPaid: isBooleanZod(form?.["downPaymentPaidLabel"] ?? "downPaymentPaid", languageCode).optional(),
         downPaymentDate: notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", "UTC", languageCode).optional(),
         numberOfInstallments: greaterThanOrEqualZod(form?.["numberOfInstallmentsLabel"] || "numberOfInstallments", 1, languageCode),
         startDate: parsableDateStringZod(form?.["startDateLabel"] || "startDate", languageCode),
@@ -43,12 +49,10 @@ export function createPaymentPlanSaleFormSchema(languageCode: string, form: any 
                     return value;
                 }
             },
-            z.array(installmentSchema(languageCode, form)).min(1, {
-                message: getValidationMessage("array", "notCorrectArray",  ["installments"], languageCode),
-            })
+            arrayMinItemsZod(form?.["installmentsLabel"] || "installments", 1, languageCode, installmentSchema(languageCode, form)),
         ),
         paymentPlanNotes: stringMaxLengthZod(form?.["paymentPlanNotesLabel"] || "paymentPlanNotes", SALE_LONG_TEXT_MAX, languageCode).optional(),
-        buyerCompany: z.union([isObjectIdZod(form?.["buyerCompanyLabel"] || "buyerCompany", languageCode), z.literal("")]).optional(),
+        buyerCompany: z.union([isObjectIdZod(form?.["buyerCompanyLabel"] || "buyerCompany", languageCode), mustBeZod(form?.["buyerCompanyLabel"] || "buyerCompany", [""], languageCode)]).optional(),
     });
 
     return dateAfterFieldZod(

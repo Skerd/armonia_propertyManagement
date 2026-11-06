@@ -5,6 +5,6 @@ export type ApproveModificationRequestForm = {
     decision: string;                // Required: Decision (approved, rejected)
     notes?: string;                  // Optional: Notes from approver
     rejectReasonCode?: "design" | "technical" | "budget" | "other";
-    media?: string[];
+    media?: (string | File)[];       // Optional: Kept media IDs plus picked files `onPost` uploads and sends as ids
     materialsPlan?: { item: string; quantity?: number; unit?: string; notes?: string }[];
 }

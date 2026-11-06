@@ -1,12 +1,12 @@
 import {z} from "zod";
-import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, parsableDateStringZod, getValidationMessage, stringMaxLengthZod} from "../../../../../../core/helpers/zodBuilder";
+import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, parsableDateStringZod, stringMaxLengthZod, isBooleanZod, isEnumZod, arrayMinItemsZod, isStringZod, mustBeZod} from "../../../../../../core/helpers/zodBuilder";
 import {SALE_LONG_TEXT_MAX, SALE_SHORT_TEXT_MAX} from "./sale.schema-def";
 
 export function createCashSaleFormSchema(languageCode: string, form: any = null) {
     return z.object({
-        project: z.union([z.string(), z.literal("")]).optional(),
-        edifice: z.union([z.string(), z.literal("")]).optional(),
-        floor: z.union([z.string(), z.literal("")]).optional(),
+        project: isStringZod(form?.["projectLabel"] || "project", languageCode).optional(),
+        edifice: isStringZod(form?.["edificeLabel"] || "edifice", languageCode).optional(),
+        floor: isStringZod(form?.["floorLabel"] || "floor", languageCode).optional(),
 
         unit: isObjectIdZod(form?.["unitLabel"] || "unit", languageCode),
         soldBy: isObjectIdZod(form?.["soldByLabel"] || "soldBy", languageCode),
@@ -24,8 +24,8 @@ export function createCashSaleFormSchema(languageCode: string, form: any = null)
             : isObjectIdZod(form?.["purchaseContractLabel"] || "purchaseContract", languageCode).optional(),
         additionalDocuments: form ? isArrayOfFilesZod(form?.["additionalDocumentsLabel"] || "additionalDocuments", languageCode).optional() : isArrayOfObjectIdsZod(form?.["additionalDocumentsLabel"] || "additionalDocuments", languageCode).optional(),
 
-        reservationExchangeRate: !!form ? greaterThanZod(form?.["reservationExchangeRateLabel"] || "reservationExchangeRate", 0, languageCode) : z.string().optional(),
-        saleExchangeRate: !!form ? greaterThanZod(form?.["saleExchangeRateLabel"] || "saleExchangeRate", 0, languageCode) : z.string().optional(),
+        reservationExchangeRate: !!form ? greaterThanZod(form?.["reservationExchangeRateLabel"] || "reservationExchangeRate", 0, languageCode) : isStringZod("reservationExchangeRate", languageCode).optional(),
+        saleExchangeRate: !!form ? greaterThanZod(form?.["saleExchangeRateLabel"] || "saleExchangeRate", 0, languageCode) : isStringZod("saleExchangeRate", languageCode).optional(),
     });
 }
 
@@ -42,12 +42,12 @@ const _installmentSchema = (languageCode: string, form: any = null) =>
 /** Unified create schema: cash + optional payment-plan fields. `paymentType` discriminates the path in buildCreateData. */
 export function createSaleFormSchema(languageCode: string, form: any = null) {
     const schema = createCashSaleFormSchema(languageCode, form).extend({
-        paymentType: z.enum(["cash", "payment_plan"]),
+        paymentType: isEnumZod(form?.["paymentTypeLabel"] ?? "paymentType", ["cash", "payment_plan"], "cash, payment_plan", languageCode),
         downPayment: greaterThanOrEqualZod(form?.["downPaymentLabel"] || "downPayment", 0, languageCode).optional(),
         interestRate: inBetweenRangeZod(form?.["interestRateLabel"] || "interestRate", 0, 100, languageCode).optional(),
         gracePeriodDays: greaterThanOrEqualZod(form?.["gracePeriodDaysLabel"] || "gracePeriodDays", 0, languageCode).optional(),
         lateFeePercentage: inBetweenRangeZod(form?.["lateFeePercentageLabel"] || "lateFeePercentage", 0, 100, languageCode).optional(),
-        downPaymentPaid: z.boolean().optional(),
+        downPaymentPaid: isBooleanZod(form?.["downPaymentPaidLabel"] ?? "downPaymentPaid", languageCode).optional(),
         downPaymentDate: notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", "UTC", languageCode).optional(),
         numberOfInstallments: greaterThanOrEqualZod(form?.["numberOfInstallmentsLabel"] || "numberOfInstallments", 1, languageCode).optional(),
         startDate: parsableDateStringZod(form?.["startDateLabel"] || "startDate", languageCode).optional(),
@@ -57,12 +57,10 @@ export function createSaleFormSchema(languageCode: string, form: any = null) {
                 if (typeof value !== "string") return value;
                 try { return JSON.parse(value); } catch { return value; }
             },
-            z.array(_installmentSchema(languageCode, form)).min(1, {
-                message: getValidationMessage("array", "notCorrectArray", ["installments"], languageCode),
-            }).optional(),
+            arrayMinItemsZod(form?.["installmentsLabel"] || "installments", 1, languageCode, _installmentSchema(languageCode, form)).optional(),
         ).optional(),
         paymentPlanNotes: stringMaxLengthZod(form?.["paymentPlanNotesLabel"] || "paymentPlanNotes", SALE_LONG_TEXT_MAX, languageCode).optional(),
-        buyerCompany: z.union([isObjectIdZod(form?.["buyerCompanyLabel"] || "buyerCompany", languageCode), z.literal("")]).optional(),
+        buyerCompany: z.union([isObjectIdZod(form?.["buyerCompanyLabel"] || "buyerCompany", languageCode), mustBeZod(form?.["buyerCompanyLabel"] || "buyerCompany", [""], languageCode)]).optional(),
     });
 
     return dateAfterFieldZod(
