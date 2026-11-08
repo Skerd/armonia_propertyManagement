@@ -4,6 +4,7 @@ import type {CitySimple} from "../../../../../core/dto/city.dto";
 import type {CountrySimple} from "../../../../../core/dto/country.dto";
 import type {StateSimple} from "../../../../../core/dto/state.dto";
 import type {EdificeBlank} from "../../../../dto/edifice.dto";
+import type {ConstructorLanguageValue} from "./constructor.schema-def";
 
 export type ConstructorAddress = {
     _id: string;
@@ -31,4 +32,5 @@ export type Constructor = DeletedData & OwnershipData & LifeCycleData & {
     trades?: string;
     insuranceExpiry?: string;
     performanceScore?: number;
+    preferredLanguage?: ConstructorLanguageValue;
 };
