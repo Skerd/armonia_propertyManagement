@@ -1,7 +1,7 @@
 import type {InferCreateForm, InferEditForm} from "../../../../../core/helpers/schemaDefBuilder";
+import {SUPPORTED_LOCALES} from "../../../../../core/constants";
 import {
     AD_CAMPAIGN_BODY_MAX,
-    AD_CAMPAIGN_LOCALE_VALUES,
     AD_CAMPAIGN_NAME_MAX,
     AD_CAMPAIGN_SUBJECT_MAX,
     AD_CAMPAIGN_TYPE_VALUES,
@@ -17,7 +17,7 @@ import {
 export const AdCampaignTemplateSchemaDef = {
     name:         { type: "string",  required: true,  min: 1, max: AD_CAMPAIGN_NAME_MAX },
     campaignType: { type: "enum",    required: true,  options: AD_CAMPAIGN_TYPE_VALUES },
-    locale:       { type: "enum",    required: true,  options: AD_CAMPAIGN_LOCALE_VALUES },
+    locale:       { type: "enum",    required: true,  options: SUPPORTED_LOCALES },
     subject:      { type: "string",  required: true,  min: 1, max: AD_CAMPAIGN_SUBJECT_MAX },
     previewText:  { type: "string",  required: false, max: AD_CAMPAIGN_SUBJECT_MAX },
     bodyHtml:     { type: "string",  required: true,  min: 1, max: AD_CAMPAIGN_BODY_MAX },

@@ -1,8 +1,8 @@
 import {z} from "zod";
 import {isEnumZod, isObjectIdZod, stringMaxLengthZod} from "../../../../../core/helpers/zodBuilder";
+import {SUPPORTED_LOCALES} from "../../../../../core/constants";
 import {
     AD_CAMPAIGN_BODY_MAX,
-    AD_CAMPAIGN_LOCALE_VALUES,
     AD_CAMPAIGN_SUBJECT_MAX,
     AD_CAMPAIGN_TYPE_VALUES,
 } from "../adCampaign/adCampaign.constants";
@@ -32,7 +32,7 @@ export function previewAdCampaignTemplateFormSchema(languageCode: string, form: 
         ),
         locale: isEnumZod(
             form?.["localeLabel"] || "locale",
-            AD_CAMPAIGN_LOCALE_VALUES,
+            SUPPORTED_LOCALES,
             "adCampaignLocale",
             languageCode,
         ),

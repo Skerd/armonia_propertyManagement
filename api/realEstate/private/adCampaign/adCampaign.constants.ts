@@ -16,20 +16,6 @@ export const AD_CAMPAIGN_TYPE_VALUES = [
 export type AdCampaignType = (typeof AD_CAMPAIGN_TYPE_VALUES)[number];
 
 /**
- * Locales a template can be authored in — kept identical to core `SUPPORTED_LOCALES`
- * (`armonia/src/modules/core/constants`), which the emails resolve to. A recipient whose
- * language is anything else falls back to `en-US`.
- */
-export const AD_CAMPAIGN_LOCALE_VALUES = [
-    "en-US",
-    "de-CH",
-    "fr-FR",
-    "it-IT",
-    "sq-AL",
-] as const;
-export type AdCampaignLocale = (typeof AD_CAMPAIGN_LOCALE_VALUES)[number];
-
-/**
  * Campaign lifecycle.
  *
  * `draft` → `materializing` (building the recipient rows) → `scheduled` or

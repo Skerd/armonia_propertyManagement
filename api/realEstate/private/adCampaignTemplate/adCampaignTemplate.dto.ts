@@ -1,11 +1,12 @@
 import type {DeletedData, LifeCycleData, OwnershipData} from "../../../../../core/types/shared.types";
-import type {AdCampaignLocale, AdCampaignType} from "../adCampaign/adCampaign.constants";
+import type {SupportedLocale} from "../../../../../core/constants";
+import type {AdCampaignType} from "../adCampaign/adCampaign.constants";
 
 export type AdCampaignTemplate = OwnershipData & DeletedData & LifeCycleData & {
     _id: string;
     name: string;
     campaignType: AdCampaignType;
-    locale: AdCampaignLocale;
+    locale: SupportedLocale;
     subject: string;
     previewText?: string;
     /** Sanitized on write; re-sanitized on render as defence in depth. */
@@ -20,7 +21,7 @@ export type AdCampaignTemplatePreviewForm = {
     subject?: string;
     previewText?: string;
     campaignType: AdCampaignType;
-    locale: AdCampaignLocale;
+    locale: SupportedLocale;
     /** Render sample values for this campaign's tokens when given. */
     campaignId?: string;
 };
