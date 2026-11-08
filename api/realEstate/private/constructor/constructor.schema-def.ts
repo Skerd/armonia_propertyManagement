@@ -1,4 +1,5 @@
 import type {InferCreateForm, InferEditForm} from "../../../../../core/helpers/schemaDefBuilder";
+import {SUPPORTED_LOCALES} from "../../../../../core/constants";
 
 export const constructorPartyTypeValues = [
     "contractor",
@@ -11,9 +12,6 @@ export const constructorPartyTypeValues = [
 ] as const;
 export type ConstructorPartyTypeValue = typeof constructorPartyTypeValues[number];
 
-/** Locales a contractor can be written to in; the same five the platform's emails and UI ship in. */
-export const constructorLanguageValues = ["it-IT", "en-US", "de-CH", "fr-FR", "sq-AL"] as const;
-export type ConstructorLanguageValue = typeof constructorLanguageValues[number];
 
 /** Short single-line labels (name, VAT, trades). */
 export const CONSTRUCTOR_SHORT_TEXT_MAX = 128;
@@ -54,7 +52,7 @@ export const ConstructorSchemaDef = {
     insuranceExpiry:   { type: "date",          required: false },
     performanceScore:  { type: "number",        required: false, min: 0, max: 100 },
     /** Tender invitations and other contractor emails are written in this language; unset, the sender's is used. */
-    preferredLanguage: { type: "enum",          required: false, options: constructorLanguageValues },
+    preferredLanguage: { type: "enum",          required: false, options: SUPPORTED_LOCALES },
 } as const;
 
 export type CreateConstructorFormType = InferCreateForm<typeof ConstructorSchemaDef>;

@@ -16,8 +16,8 @@ export const AD_CAMPAIGN_TYPE_VALUES = [
 export type AdCampaignType = (typeof AD_CAMPAIGN_TYPE_VALUES)[number];
 
 /**
- * Locales a template can be authored in — kept identical to `EmailLocaleTag` in
- * `maestro/modules/core/utilities/emails/emailLocale.ts`. A recipient whose
+ * Locales a template can be authored in — kept identical to core `SUPPORTED_LOCALES`
+ * (`armonia/src/modules/core/constants`), which the emails resolve to. A recipient whose
  * language is anything else falls back to `en-US`.
  */
 export const AD_CAMPAIGN_LOCALE_VALUES = [
