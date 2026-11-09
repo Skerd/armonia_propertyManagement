@@ -72,7 +72,7 @@
     "error_code": "client_has_no_email"
   },
   "commission_splits_exceed_total": {
-    "message": "Die Kommissionsaufteilungen überschreiten den gesamten Kommissionsbetrag.",
+    "message": "Die Provisionsaufteilungen überschreiten den gesamten Provisionsbetrag.",
     "error_code": "commission_splits_exceed_total"
   },
   "construction_progress_not_found": {
@@ -356,7 +356,7 @@
     "error_code": "reservation_amount_exceeds_sale_total"
   },
   "reservation_cannot_be_deleted_as_it_has_a_paid_commission": {
-    "message": "Die Reservation kann nicht gelöscht werden, weil eine bezahlte Kommission vorliegt.",
+    "message": "Die Reservation kann nicht gelöscht werden, weil eine bezahlte Provision vorliegt.",
     "error_code": "reservation_cannot_be_deleted_as_it_has_a_paid_commission"
   },
   "reservation_cannot_be_edited_beacause_it_is_already_paid": {
@@ -400,7 +400,7 @@
     "error_code": "reservation_not_found"
   },
   "reservation_payment_cannot_be_reversed_since_it_already_has_a_paid_commission": {
-    "message": "Eine Reservationszahlung mit bezahlter Kommission kann nicht storniert werden. Heben Sie zuerst die Kommissionszahlung auf.",
+    "message": "Eine Reservationszahlung mit bezahlter Provision kann nicht storniert werden. Heben Sie zuerst die Provisionszahlung auf.",
     "error_code": "reservation_payment_cannot_be_reversed_since_it_already_has_a_paid_commission"
   },
   "reserve_not_available_for_restore": {
@@ -412,7 +412,7 @@
     "error_code": "sale_buyer_missing"
   },
   "sale_cannot_be_deleted_as_it_has_a_paid_commission": {
-    "message": "Der Verkauf kann nicht gelöscht werden, weil eine bezahlte Kommission vorliegt.",
+    "message": "Der Verkauf kann nicht gelöscht werden, weil eine bezahlte Provision vorliegt.",
     "error_code": "sale_cannot_be_deleted_as_it_has_a_paid_commission"
   },
   "sale_exchange_rate_required": {
@@ -460,11 +460,11 @@
     "error_code": "sale_title_transfer_package_required"
   },
   "story_type_in_use": {
-    "message": "Der Geschosstyp ist in Verwendung und kann nicht gelöscht werden.",
+    "message": "Der Geschichtentyp wird verwendet und kann nicht gelöscht werden.",
     "error_code": "story_type_in_use"
   },
   "unauthorized_to_approve": {
-    "message": "Sie sind nicht berechtigt, in dieser Phase freizugeben",
+    "message": "Sie sind nicht berechtigt, in dieser Stufe freizugeben",
     "error_code": "unauthorized_to_approve"
   },
   "unitTypes_not_found": {
@@ -561,7 +561,7 @@
     "status": 404
   },
   "inspectionChecklistTemplate_not_found": {
-    "message": "Die Vorlage für die Abnahme-Checkliste wurde nicht gefunden.",
+    "message": "Die Vorlage für die Inspektions-Checkliste wurde nicht gefunden.",
     "error_code": "inspectionChecklistTemplate_not_found",
     "status": 404
   },
@@ -596,12 +596,12 @@
     "status": 404
   },
   "storyType_not_found": {
-    "message": "Der Geschosstyp wurde nicht gefunden.",
+    "message": "Der Geschichtentyp wurde nicht gefunden.",
     "error_code": "storyType_not_found",
     "status": 404
   },
   "story_not_found": {
-    "message": "Das Geschoss wurde nicht gefunden.",
+    "message": "Die Geschichte wurde nicht gefunden.",
     "error_code": "story_not_found",
     "status": 404
   },

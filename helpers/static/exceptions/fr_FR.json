@@ -120,7 +120,7 @@
     "error_code": "follow_up_inspection_already_has_follower"
   },
   "handover_package_already_exists_for_scope": {
-    "message": "Un dossier de remise existe déjà pour ce projet, cet édifice, cet étage ou cette unité.",
+    "message": "Un dossier de remise existe déjà pour ce projet, ce bâtiment, cet étage ou cette unité.",
     "error_code": "handover_package_already_exists_for_scope"
   },
   "handover_package_already_exists_for_unit": {
@@ -128,7 +128,7 @@
     "error_code": "handover_package_already_exists_for_unit"
   },
   "handover_package_ancestry_mismatch": {
-    "message": "Le projet, l’édifice, l’étage et l’unité ne forment pas une hiérarchie valide.",
+    "message": "Le projet, le bâtiment, l’étage et l’unité ne forment pas une hiérarchie valide.",
     "error_code": "handover_package_ancestry_mismatch"
   },
   "handover_package_title_already_transferred": {
@@ -232,15 +232,15 @@
     "error_code": "lead_qualify_required"
   },
   "lease_deposit_already_paid": {
-    "message": "L'acompte a déjà été marqué comme payé.",
+    "message": "Le dépôt de garantie a déjà été marqué comme payé.",
     "error_code": "lease_deposit_already_paid"
   },
   "lease_deposit_already_returned": {
-    "message": "L'acompte a déjà été restitué.",
+    "message": "Le dépôt de garantie a déjà été restitué.",
     "error_code": "lease_deposit_already_returned"
   },
   "lease_deposit_not_paid": {
-    "message": "L'acompte n'a pas été marqué comme payé.",
+    "message": "Le dépôt de garantie n'a pas été marqué comme payé.",
     "error_code": "lease_deposit_not_paid"
   },
   "lease_not_active": {
@@ -256,11 +256,11 @@
     "error_code": "manual_reservation_email_action_not_allowed"
   },
   "manual_reservation_email_inactive": {
-    "message": "Impossible d'envoyer l'e-mail manuelle de réservation pour une réservation inactive.",
+    "message": "Impossible d'envoyer l'e-mail manuel de réservation pour une réservation inactive.",
     "error_code": "manual_reservation_email_inactive"
   },
   "manual_reservation_email_paid": {
-    "message": "Impossible d'envoyer l'e-mail manuelle de réservation pour une réservation payée.",
+    "message": "Impossible d'envoyer l'e-mail manuel de réservation pour une réservation payée.",
     "error_code": "manual_reservation_email_paid"
   },
   "manual_sale_email_action_not_allowed": {
@@ -280,7 +280,7 @@
     "error_code": "modification_request_not_found"
   },
   "no_clients_to_notify": {
-    "message": "Aucun client à notifier : aucun lot de ce projet ou bâtiment n’a d’acheteur ni de réservation active.",
+    "message": "Aucun client à notifier : aucune unité de ce projet ou bâtiment n’a d’acheteur ni de réservation active.",
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
@@ -332,7 +332,7 @@
     "error_code": "propertyManagementConfig_already_exists"
   },
   "rental_payment_already_paid": {
-    "message": "Le paiement locatif est déjà payé.",
+    "message": "Le paiement du loyer a déjà été effectué.",
     "error_code": "rental_payment_already_paid"
   },
   "rental_payment_invalid_amount": {
@@ -340,7 +340,7 @@
     "error_code": "rental_payment_invalid_amount"
   },
   "rental_payment_waived": {
-    "message": "Le paiement locatif a été dispensé et ne peut pas être marqué comme payé.",
+    "message": "Le paiement du loyer a fait l'objet d'une dispense et ne peut pas être marqué comme payé.",
     "error_code": "rental_payment_waived"
   },
   "reservation_already_active": {
@@ -460,7 +460,7 @@
     "error_code": "sale_title_transfer_package_required"
   },
   "story_type_in_use": {
-    "message": "Le type d'étage est utilisé et ne peut pas être supprimé.",
+    "message": "Le type de récit est utilisé et ne peut pas être supprimé.",
     "error_code": "story_type_in_use"
   },
   "unauthorized_to_approve": {
@@ -596,12 +596,12 @@
     "status": 404
   },
   "storyType_not_found": {
-    "message": "Le type d'étage est introuvable.",
+    "message": "Le type de récit est introuvable.",
     "error_code": "storyType_not_found",
     "status": 404
   },
   "story_not_found": {
-    "message": "L'étage est introuvable.",
+    "message": "Le récit est introuvable.",
     "error_code": "story_not_found",
     "status": 404
   },

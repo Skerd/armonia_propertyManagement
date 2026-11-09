@@ -60,7 +60,7 @@
     "error_code": "at_least_one_installment_required"
   },
   "cannot_cancel_paid_reservation": {
-    "message": "Nuk mund të anulohet një rezervim i paguar plotësisht. Zhbllokoni fillimisht pagesën e rezervimit.",
+    "message": "Nuk mund të anulohet një rezervim i paguar plotësisht. Anuloni fillimisht pagesën e rezervimit.",
     "error_code": "cannot_cancel_paid_reservation"
   },
   "cannot_edit_after_delivery": {
@@ -92,7 +92,7 @@
     "error_code": "down_payment_exceeds_final_price"
   },
   "edifice_not_deleted": {
-    "message": "Ndërtesa nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Ndërtesa nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "edifice_not_deleted"
   },
   "edifice_not_found": {
@@ -108,7 +108,7 @@
     "error_code": "final_price_cannot_be_negative"
   },
   "floor_not_deleted": {
-    "message": "Kati nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Kati nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "floor_not_deleted"
   },
   "floor_not_found": {
@@ -144,7 +144,7 @@
     "error_code": "inspection_checklist_incomplete"
   },
   "inspection_not_deleted": {
-    "message": "Inspektimi nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Inspektimi nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "inspection_not_deleted"
   },
   "inspection_not_found": {
@@ -188,31 +188,31 @@
     "error_code": "invalid_status_for_finance"
   },
   "invalid_status_for_markContacted": {
-    "message": "Ky lead nuk mund të shënohet i kontaktuar në statusin aktual.",
+    "message": "Ky klient i mundshëm nuk mund të shënohet i kontaktuar në statusin aktual.",
     "error_code": "invalid_status_for_markContacted"
   },
   "invalid_status_for_markLost": {
-    "message": "Ky lead nuk mund të shënohet i humbur në statusin aktual.",
+    "message": "Ky klient i mundshëm nuk mund të shënohet i humbur në statusin aktual.",
     "error_code": "invalid_status_for_markLost"
   },
   "invalid_status_for_markNegotiation": {
-    "message": "Ky lead duhet të jetë të paktën i kualifikuar me një propozim para negociatës.",
+    "message": "Ky klient i mundshëm duhet të jetë të paktën i kualifikuar me një propozim para negociatës.",
     "error_code": "invalid_status_for_markNegotiation"
   },
   "invalid_status_for_markProposal": {
-    "message": "Ky lead duhet të kualifikohet para se të regjistrohet një propozim.",
+    "message": "Ky klient i mundshëm duhet të kualifikohet para se të regjistrohet një propozim.",
     "error_code": "invalid_status_for_markProposal"
   },
   "invalid_status_for_markWon": {
-    "message": "Ky lead nuk mund të shënohet i fituar në statusin aktual.",
+    "message": "Ky klient i mundshëm nuk mund të shënohet i fituar në statusin aktual.",
     "error_code": "invalid_status_for_markWon"
   },
   "invalid_status_for_qualify": {
-    "message": "Ky lead nuk mund të kualifikohet në statusin aktual.",
+    "message": "Ky klient i mundshëm nuk mund të kualifikohet në statusin aktual.",
     "error_code": "invalid_status_for_qualify"
   },
   "invalid_status_for_reopen": {
-    "message": "Vetëm një lead i humbur mund të rihapet.",
+    "message": "Vetëm një klient i mundshëm i humbur mund të rihapet.",
     "error_code": "invalid_status_for_reopen"
   },
   "invalid_status_for_update_inspection_checklist": {
@@ -224,11 +224,11 @@
     "error_code": "invalid_status_transition"
   },
   "lead_contact_required": {
-    "message": "Shto email ose telefon para se ta zhvendosësh këtë lead nga i ri.",
+    "message": "Shtoni një email ose telefon para se ta kaloni këtë klient të mundshëm përtej statusit të ri.",
     "error_code": "lead_contact_required"
   },
   "lead_qualify_required": {
-    "message": "Vendos një interes dhe një projekt ose njësi para se ta kualifikosh këtë lead.",
+    "message": "Vendosni një interes dhe një projekt ose njësi para se ta kualifikoni këtë klient të mundshëm.",
     "error_code": "lead_qualify_required"
   },
   "lease_currency_change_with_payments": {
@@ -268,11 +268,11 @@
     "error_code": "lease_unit_immutable"
   },
   "manual_rent_email_action_not_allowed": {
-    "message": "Ky email kujtese qiraje nuk lejohet për datën aktuale të maturimit.",
+    "message": "Ky email kujtese qiraje nuk lejohet për datën aktuale të afatit të pagesës.",
     "error_code": "manual_rent_email_action_not_allowed"
   },
   "manual_reservation_email_action_not_allowed": {
-    "message": "Ky veprim manual i email-it të rezervimit nuk lejohet në gjendjen aktuale.",
+    "message": "Ky veprim manual i emailit të rezervimit nuk lejohet në gjendjen aktuale.",
     "error_code": "manual_reservation_email_action_not_allowed"
   },
   "manual_reservation_email_inactive": {
@@ -284,7 +284,7 @@
     "error_code": "manual_reservation_email_paid"
   },
   "manual_sale_email_action_not_allowed": {
-    "message": "Ky veprim manual i email-it të shitjes nuk lejohet në gjendjen aktuale.",
+    "message": "Ky veprim manual i emailit të shitjes nuk lejohet në gjendjen aktuale.",
     "error_code": "manual_sale_email_action_not_allowed"
   },
   "manual_sale_email_installment_required": {
@@ -292,7 +292,7 @@
     "error_code": "manual_sale_email_installment_required"
   },
   "modification_request_not_deleted": {
-    "message": "Kërkesa e ndryshimit nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Kërkesa e ndryshimit nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "modification_request_not_deleted"
   },
   "modification_request_not_found": {
@@ -320,11 +320,11 @@
     "error_code": "payment_plan_installment_count_mismatch"
   },
   "payment_plan_installment_too_small": {
-    "message": "Një këst është shumë i vogël për të mbuluar kamatën kontraktuale të caktësuar për atë periudhë.",
+    "message": "Një këst është shumë i vogël për të mbuluar kamatën kontraktuale të caktuar për atë periudhë.",
     "error_code": "payment_plan_installment_too_small"
   },
   "payment_plan_schedule_invalid": {
-    "message": "Datat e kësteve të planit nuk bien brenda periudhës së deklaruar të planit ose nuk janë njëra pas tjetrës në kohë në mënyrë strikte (secila më e vonë nga e mëparshmja).",
+    "message": "Datat e kësteve të planit nuk përputhen me periudhën e deklaruar të planit ose nuk janë rreptësisht në rritje.",
     "error_code": "payment_plan_schedule_invalid"
   },
   "payment_plan_start_date_must_match_sale_date": {
@@ -340,7 +340,7 @@
     "error_code": "pdf_sanitization_failed"
   },
   "project_not_deleted": {
-    "message": "Projekti nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Projekti nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "project_not_deleted"
   },
   "project_not_found": {
@@ -380,7 +380,7 @@
     "error_code": "rental_payment_overpay"
   },
   "rental_payment_waived": {
-    "message": "Pagesa e qirasë është hequr dhe nuk mund të shënohet si e paguar.",
+    "message": "Pagesa e qirasë është falur dhe nuk mund të shënohet si e paguar.",
     "error_code": "rental_payment_waived"
   },
   "reservation_already_active": {
@@ -400,7 +400,7 @@
     "error_code": "reservation_cannot_be_deleted_as_it_has_a_paid_commission"
   },
   "reservation_cannot_be_edited_beacause_it_is_already_paid": {
-    "message": "Nuk mund të redaktohet një rezervim i paguar plotësisht. Zhbllokoni fillimisht pagesën e rezervimit.",
+    "message": "Nuk mund të redaktohet një rezervim i paguar plotësisht. Anuloni fillimisht pagesën e rezervimit.",
     "error_code": "reservation_cannot_be_edited_beacause_it_is_already_paid"
   },
   "reservation_client_missing": {
@@ -416,11 +416,11 @@
     "error_code": "reservation_date_must_not_be_in_the_future"
   },
   "reservation_deposit_data_missing": {
-    "message": "Rezervimi aktiv është shenjuar si i paguar, por mungon shuma apo monedha e depozitos. Përditësoni rezervimin përpara krijimit të një shitje.",
+    "message": "Rezervimi aktiv është shënuar si i paguar, por mungon shuma ose monedha e depozitës. Përditësoni rezervimin përpara krijimit të një shitjeje.",
     "error_code": "reservation_deposit_data_missing"
   },
   "reservation_exchange_rate_required": {
-    "message": "Kërkohet një kurs këmbimi sepse monedha e depozitos së rezervimit ndryshon nga monedha e shitjes.",
+    "message": "Kërkohet një kurs këmbimi sepse monedha e depozitës së rezervimit ndryshon nga monedha e shitjes.",
     "error_code": "reservation_exchange_rate_required"
   },
   "reservation_expiration_date_must_be_in_the_future": {
@@ -432,7 +432,7 @@
     "error_code": "reservation_expiration_required"
   },
   "reservation_not_deleted": {
-    "message": "Rezervimi nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Rezervimi nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "reservation_not_deleted"
   },
   "reservation_not_found": {
@@ -440,11 +440,11 @@
     "error_code": "reservation_not_found"
   },
   "reservation_payment_cannot_be_reversed_since_it_already_has_a_paid_commission": {
-    "message": "Nuk mund të zhbëhet pagesa e rezervimit që ka tashmë komision të paguar. Zhbllokoni së pari pagesën e komisionit.",
+    "message": "Nuk mund të zhbëhet pagesa e rezervimit që ka tashmë komision të paguar. Anuloni fillimisht pagesën e komisionit.",
     "error_code": "reservation_payment_cannot_be_reversed_since_it_already_has_a_paid_commission"
   },
   "reserve_not_available_for_restore": {
-    "message": "Rezervimi nuk mund të restaurohet.",
+    "message": "Rezervimi nuk mund të rivendoset.",
     "error_code": "reserve_not_available_for_restore"
   },
   "sale_buyer_missing": {
@@ -472,11 +472,11 @@
     "error_code": "sale_handover_requires_completed_handover_package"
   },
   "sale_not_available_for_restore": {
-    "message": "Shitja nuk mund të restaurohet.",
+    "message": "Shitja nuk mund të rivendoset.",
     "error_code": "sale_not_available_for_restore"
   },
   "sale_not_deleted": {
-    "message": "Shitja nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Shitja nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "sale_not_deleted"
   },
   "sale_not_found": {
@@ -500,7 +500,7 @@
     "error_code": "sale_title_transfer_package_required"
   },
   "story_type_in_use": {
-    "message": "Lloji i historisë është në përdorim dhe nuk mund të fshihet.",
+    "message": "Lloji i tregimit është në përdorim dhe nuk mund të fshihet.",
     "error_code": "story_type_in_use"
   },
   "unauthorized_to_approve": {
@@ -508,7 +508,7 @@
     "error_code": "unauthorized_to_approve"
   },
   "unitTypes_not_found": {
-    "message": "Tipi i njësisë nuk u gjet",
+    "message": "Lloji i njësisë nuk u gjet",
     "error_code": "unitTypes_not_found"
   },
   "unit_already_has_active_reservation": {
@@ -520,7 +520,7 @@
     "error_code": "unit_already_rented"
   },
   "unit_already_reserved_and_unpaid": {
-    "message": "Kjo njësi ka rezervim aktiv që nuk është shenjuar si i paguar. Përfundoni ose anuloni rezervimin përpara se të krijohet shitje.",
+    "message": "Kjo njësi ka rezervim aktiv që nuk është shënuar si i paguar. Përfundoni ose anuloni rezervimin përpara se të krijohet shitja.",
     "error_code": "unit_already_reserved_and_unpaid"
   },
   "unit_already_sold": {
@@ -528,7 +528,7 @@
     "error_code": "unit_already_sold"
   },
   "unit_already_sold_thus_reservation_payment_cannot_be_reversed": {
-    "message": "Njësia është shitur tashmë; pagesa e rezervimit nuk mund të zhbhet.",
+    "message": "Njësia është shitur tashmë; pagesa e rezervimit nuk mund të zhbëhet.",
     "error_code": "unit_already_sold_thus_reservation_payment_cannot_be_reversed"
   },
   "unit_cannot_mark_available": {
@@ -552,15 +552,15 @@
     "error_code": "unit_not_available_for_lease"
   },
   "unit_not_available_for_reactivation": {
-    "message": "Njësia nuk është më e disponueshme; mund të jetë rezervuar ose e shitur. Nuk mund të riaktivohet rezervimi.",
+    "message": "Njësia nuk është më e disponueshme; mund të jetë rezervuar ose shitur. Rezervimi nuk mund të riaktivizohet.",
     "error_code": "unit_not_available_for_reactivation"
   },
   "unit_not_available_for_restore": {
-    "message": "Njësia nuk është më e disponueshme; mund të jetë rezervuar ose e shitur. Nuk mund të restaurohet rezervimi.",
+    "message": "Njësia nuk është më e disponueshme; mund të jetë rezervuar ose shitur. Rezervimi nuk mund të rivendoset.",
     "error_code": "unit_not_available_for_restore"
   },
   "unit_not_deleted": {
-    "message": "Njësia nuk është fshirë dhe nuk mund të restaurohet",
+    "message": "Njësia nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "unit_not_deleted"
   },
   "unit_not_found": {
@@ -568,7 +568,7 @@
     "error_code": "unit_not_found"
   },
   "unit_type_in_use": {
-    "message": "Tipi i njësisë është në përdorim dhe nuk mund të fshihet.",
+    "message": "Lloji i njësisë është në përdorim dhe nuk mund të fshihet.",
     "error_code": "unit_type_in_use"
   },
   "user_has_no_email": {
@@ -606,7 +606,7 @@
     "status": 404
   },
   "lead_not_found": {
-    "message": "Lead-i nuk u gjet.",
+    "message": "Klienti i mundshëm nuk u gjet.",
     "error_code": "lead_not_found",
     "status": 404
   },
@@ -636,12 +636,12 @@
     "status": 404
   },
   "storyType_not_found": {
-    "message": "Lloji i katit nuk u gjet.",
+    "message": "Lloji i tregimit nuk u gjet.",
     "error_code": "storyType_not_found",
     "status": 404
   },
   "story_not_found": {
-    "message": "Kati nuk u gjet.",
+    "message": "Tregimi nuk u gjet.",
     "error_code": "story_not_found",
     "status": 404
   },

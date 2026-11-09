@@ -244,7 +244,7 @@
     "error_code": "lease_deposit_not_paid"
   },
   "lease_not_active": {
-    "message": "La locazione non è attiva.",
+    "message": "Il contratto di locazione non è attivo.",
     "error_code": "lease_not_active"
   },
   "manual_rent_email_action_not_allowed": {
@@ -284,7 +284,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Impossibile generare il booklet marketing per questa unità.",
+    "message": "Impossibile generare la brochure marketing per questa unità.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {
@@ -328,7 +328,7 @@
     "error_code": "project_not_found"
   },
   "propertyManagementConfig_already_exists": {
-    "message": "Le impostazioni di property management esistono già per questa azienda.",
+    "message": "Le impostazioni di gestione immobiliare esistono già per questa azienda.",
     "error_code": "propertyManagementConfig_already_exists"
   },
   "rental_payment_already_paid": {
@@ -460,7 +460,7 @@
     "error_code": "sale_title_transfer_package_required"
   },
   "story_type_in_use": {
-    "message": "Il tipo di piano è in uso e non può essere eliminato.",
+    "message": "Il tipo di storia è in uso e non può essere eliminato.",
     "error_code": "story_type_in_use"
   },
   "unauthorized_to_approve": {
@@ -500,7 +500,7 @@
     "error_code": "unit_cannot_mark_unavailable"
   },
   "unit_has_active_lease": {
-    "message": "L'unità ha già una locazione attiva.",
+    "message": "L'unità ha già un contratto di locazione attivo.",
     "error_code": "unit_has_active_lease"
   },
   "unit_not_available": {
@@ -596,12 +596,12 @@
     "status": 404
   },
   "storyType_not_found": {
-    "message": "Impossibile trovare il tipo di piano.",
+    "message": "Impossibile trovare il tipo di storia.",
     "error_code": "storyType_not_found",
     "status": 404
   },
   "story_not_found": {
-    "message": "Impossibile trovare il piano.",
+    "message": "Impossibile trovare la storia.",
     "error_code": "story_not_found",
     "status": 404
   },
