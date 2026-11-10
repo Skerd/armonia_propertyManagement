@@ -299,6 +299,10 @@
     "message": "Il campo numero di rate non corrisponde al numero di righe rata.",
     "error_code": "payment_plan_installment_count_mismatch"
   },
+  "payment_plan_installment_exceeds_owed": {
+    "message": "Una rata richiede più di quanto resta dovuto sul piano. Riducila in modo che le rate corrispondano all'importo finanziato e ai suoi interessi.",
+    "error_code": "payment_plan_installment_exceeds_owed"
+  },
   "payment_plan_installment_too_small": {
     "message": "L'importo di una rata è troppo basso per coprire gli interessi contrattuali allocati per quel periodo.",
     "error_code": "payment_plan_installment_too_small"

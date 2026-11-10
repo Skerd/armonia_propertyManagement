@@ -8,7 +8,8 @@ import type {UnitSimple} from "../../../../dto/unit.dto";
 export type RentalPaymentRegistryRow = {
     _id: string;
     name?: string;
-    status: RentalPaymentRegistryStatus;
+    /** Absent when the caller may not read the payment's status (SEC-09). */
+    status?: RentalPaymentRegistryStatus;
     dueDate?: string;
     amount?: number;
     paidAmount?: number;

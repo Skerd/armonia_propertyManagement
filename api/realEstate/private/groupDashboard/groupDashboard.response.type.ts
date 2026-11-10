@@ -1,3 +1,13 @@
+/**
+ * An amount in one currency (GLB-08: never summed across currencies). Each company keeps its own currency rows, so
+ * across the group a currency is matched by its abbreviation.
+ */
+export type GroupMoney = {
+    currency: string;
+    symbol?: string;
+    value: number;
+};
+
 export type BranchKpi = {
     companyId: string;
     companyName: string;
@@ -5,8 +15,8 @@ export type BranchKpi = {
     availableUnits: number;
     soldUnits: number;
     rentedUnits: number;
-    totalRevenue: number;
-    totalCommissions: number;
+    totalRevenue: GroupMoney[];
+    totalCommissions: GroupMoney[];
     activeLeases: number;
     openSnags: number;
 };

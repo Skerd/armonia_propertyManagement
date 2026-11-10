@@ -25,7 +25,6 @@ export type ErpSaleRow = {
 
 export type ErpCommissionRow = {
     id: string;
-    name?: string;
     agentName?: string;
     saleId?: string;
     saleName?: string;

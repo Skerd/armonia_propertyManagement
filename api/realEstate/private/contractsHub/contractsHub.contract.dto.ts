@@ -16,10 +16,13 @@ export type ContractRegistryRow = {
     client?: SimpleBlankUser;
     project?: ProjectSimple;
     unit?: UnitSimple;
-    contractType: ContractRegistryType;
-    status: ContractRegistryStatus;
+    /** Absent on a sale row when the caller may not read the sale's payment type (SEC-09). */
+    contractType?: ContractRegistryType;
+    /** Absent when the caller may not read the reservation's status (SEC-09); a sale row is always "sold". */
+    status?: ContractRegistryStatus;
     signatureDate?: string;
     uploadDate?: string;
     agent?: SimpleBlankUser;
-    paymentStatus: ContractPaymentStatus;
+    /** Absent when the caller may not read the money it is worked out from (SEC-09). */
+    paymentStatus?: ContractPaymentStatus;
 };

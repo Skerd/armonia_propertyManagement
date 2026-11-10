@@ -1,4 +1,4 @@
-/** Construction progress shown on a project's public page. Served by propertyDevelopment, read by the propertyManagement site, so the contract lives here (CORE-02). */
+/** Construction progress for a project's public page, served by propertyDevelopment, which re-exports this contract. No propertyManagement screen reads it since its public section was removed (TD-B172): it belongs in propertyDevelopment. */
 export type MarketingMilestone = {
     id: string;
     title: string;

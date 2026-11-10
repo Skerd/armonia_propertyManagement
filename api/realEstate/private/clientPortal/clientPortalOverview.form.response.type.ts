@@ -19,7 +19,10 @@ export type ClientPortalNextPayment = {
 export type ClientPortalNotificationItem = {
     _id: string;
     code: string;
+    /** English fallback; the portal shows the code's translated message when it has one (D117). */
     description: string;
+    /** Values for the code's translated message (D117). */
+    params?: Record<string, string | number>;
     date: string;
     readOn?: string;
 };

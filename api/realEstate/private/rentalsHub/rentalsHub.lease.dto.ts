@@ -7,7 +7,8 @@ import type {UnitSimple} from "../../../../dto/unit.dto";
 export type LeaseRegistryRow = {
     _id: string;
     name?: string;
-    status: LeaseRegistryStatus;
+    /** Absent when the caller may not read the lease's status (SEC-09). */
+    status?: LeaseRegistryStatus;
     startDate?: string;
     endDate?: string;
     monthlyRent?: number;

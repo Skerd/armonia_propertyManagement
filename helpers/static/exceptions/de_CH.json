@@ -299,6 +299,10 @@
     "message": "Das Feld Anzahl Raten stimmt nicht mit der Anzahl der Ratenzeilen überein.",
     "error_code": "payment_plan_installment_count_mismatch"
   },
+  "payment_plan_installment_exceeds_owed": {
+    "message": "Eine Rate verlangt mehr, als auf dem Plan noch geschuldet ist. Senken Sie sie, damit die Raten den finanzierten Betrag und seine Zinsen ergeben.",
+    "error_code": "payment_plan_installment_exceeds_owed"
+  },
   "payment_plan_installment_too_small": {
     "message": "Ein Ratenbetrag ist zu klein, um die zugewiesenen Vertragszinsen für diesen Zeitraum zu decken.",
     "error_code": "payment_plan_installment_too_small"

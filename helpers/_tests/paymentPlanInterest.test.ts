@@ -24,9 +24,31 @@ describe("allocatePlanInterest (D35)", () => {
         expect(principal.reduce((sum, part) => Math.round((sum + part) * 100) / 100, 0)).toBe(1000);
     });
 
-    it("never takes more principal than is still owed", () => {
-        const result = plan([{dueDate: "2027-07-01", amount: 900}, {dueDate: "2028-01-01", amount: 900}], 1000, 0);
-        expect(result.ok && result.installments.map((row) => [row.principalAmount, row.interestAmount])).toEqual([[900, 0], [100, 800]]);
+    it("refuses an installment above what is still owed instead of booking the excess as interest (D121)", () => {
+        expect(plan([{dueDate: "2027-07-01", amount: 900}, {dueDate: "2028-01-01", amount: 900}], 1000, 0))
+            .toEqual({ok: false, code: "installment_exceeds_owed"});
+        // One cent over at 5 %: 1000.00 + 50.00 interest is owed in all.
+        expect(plan([{dueDate: "2027-07-02", amount: 500}, {dueDate: "2028-01-01", amount: 550.01}]))
+            .toEqual({ok: false, code: "installment_exceeds_owed"});
+        expect(plan([{dueDate: "2027-07-02", amount: 500}, {dueDate: "2028-01-01", amount: 550}]).ok).toBe(true);
+    });
+
+    it("works at the sale currency's decimals", () => {
+        // 0 decimals (JPY): 100000 at 5 % for 365 days = 5000, split 181 / 184 days as whole yen (2480 / 2520).
+        // At the default 2 decimals the same split falls on cents (2479.46 / 2520.54).
+        const cents = plan([{dueDate: "2027-07-01", amount: 52480}, {dueDate: "2028-01-01", amount: 52520}], 100000, 5);
+        expect(cents.ok && cents.installments.map((row) => row.principalAmount)).toEqual([50000.54, 49999.46]);
+        const exact = allocatePlanInterest({
+            financedPrincipal: 100000, annualRatePercent: 5, planStartDate: "2027-01-01", planEndDate: "2028-01-01", decimals: 0,
+            rows: [{installmentNumber: 1, dueDate: "2027-07-01", amount: 52480}, {installmentNumber: 2, dueDate: "2028-01-01", amount: 52520}],
+        });
+        expect(exact.ok && exact.installments.map((row) => [row.principalAmount, row.interestAmount])).toEqual([[50000, 2480], [50000, 2520]]);
+        // 3 decimals (KWD): a fil is kept, not rounded to cents.
+        const dinar = allocatePlanInterest({
+            financedPrincipal: 100.005, annualRatePercent: 0, planStartDate: "2027-01-01", planEndDate: "2027-03-01", decimals: 3,
+            rows: [{installmentNumber: 1, dueDate: "2027-02-01", amount: 50.002}, {installmentNumber: 2, dueDate: "2027-03-01", amount: 50.003}],
+        });
+        expect(dinar.ok && dinar.installments.map((row) => row.principalAmount)).toEqual([50.002, 50.003]);
     });
 
     it("returns rows in due-date order with their input position", () => {

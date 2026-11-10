@@ -299,6 +299,10 @@
     "message": "Le champ nombre d'échéances ne correspond pas au nombre de lignes d'échéances.",
     "error_code": "payment_plan_installment_count_mismatch"
   },
+  "payment_plan_installment_exceeds_owed": {
+    "message": "Une échéance demande plus que ce qui reste dû sur le plan. Réduisez-la pour que les échéances correspondent au montant financé et à ses intérêts.",
+    "error_code": "payment_plan_installment_exceeds_owed"
+  },
   "payment_plan_installment_too_small": {
     "message": "Le montant d'une échéance est trop faible pour couvrir les intérêts contractuels alloués pour cette période.",
     "error_code": "payment_plan_installment_too_small"

@@ -7,7 +7,8 @@ import {allocateMinor, minorToNumber, prorateMinor, toMinor} from "../../core/he
  * Interest is simple, on the financed principal, for the plan's days: principal × rate % × days ÷ 365, rounded
  * once. It is shared out over the installments by the days each one covers (from the plan start or the previous
  * due date), with parts that add up to it exactly. Each installment pays its interest first; the rest is
- * principal, never more than is still owed. A schedule that leaves principal unpaid is refused.
+ * principal. A schedule that leaves principal unpaid, or asks an installment for more than is still owed, is refused
+ * (D121): the excess is never booked as interest. Amounts are exact at the sale currency's `decimals` (default 2).
  */
 
 export type PlanInstallmentInput = {
@@ -25,9 +26,11 @@ export type PlanInstallmentSplit = PlanInstallmentInput & {
     index: number;
 };
 
+export type PlanScheduleErrorCode = "invalid_schedule" | "installment_too_small" | "installment_exceeds_owed" | "principal_residual";
+
 export type PlanInterestResult =
     | {ok: true; totalContractInterest: number; planDays: number; installments: PlanInstallmentSplit[]}
-    | {ok: false; code: "invalid_schedule" | "installment_too_small" | "principal_residual"};
+    | {ok: false; code: PlanScheduleErrorCode};
 
 const DAY_MS = 86400000;
 
@@ -49,10 +52,13 @@ export function allocatePlanInterest(params: {
     planStartDate: string;
     planEndDate: string;
     rows: PlanInstallmentInput[];
+    /** The sale currency's decimal places. */
+    decimals?: number;
 }): PlanInterestResult {
     const invalid = {ok: false, code: "invalid_schedule"} as const;
+    const {decimals} = params;
     if (!Number.isFinite(params.financedPrincipal)) return invalid;
-    const principal = toMinor(params.financedPrincipal);
+    const principal = toMinor(params.financedPrincipal, decimals);
     if (principal < 0n || !params.planStartDate?.trim() || !params.planEndDate?.trim() || params.rows.length === 0) return invalid;
 
     const planStart = params.planStartDate.trim();
@@ -72,7 +78,7 @@ export function allocatePlanInterest(params: {
         // Due dates strictly increase; the first may fall on the plan start.
         if (segmentDays.length > 0 && due <= dayUtcMs(previous)) return invalid;
         if (!Number.isFinite(row.amount)) return invalid;
-        const amount = toMinor(row.amount);
+        const amount = toMinor(row.amount, decimals);
         if (amount <= 0n) return invalid;
         amounts.push(amount);
         segmentDays.push(daysBetweenUtc(previous, row.dueDate));
@@ -89,18 +95,19 @@ export function allocatePlanInterest(params: {
     for (let i = 0; i < rows.length; i++) {
         const rawPrincipal = amounts[i] - interestParts[i];
         if (rawPrincipal < 0n) return {ok: false, code: "installment_too_small"};
-        const principalPart = rawPrincipal < remaining ? rawPrincipal : remaining;
+        if (rawPrincipal > remaining) return {ok: false, code: "installment_exceeds_owed"};
+        const principalPart = rawPrincipal;
         remaining -= principalPart;
         installments.push({
             installmentNumber: rows[i].installmentNumber,
             dueDate: rows[i].dueDate,
-            amount: minorToNumber(amounts[i]),
+            amount: minorToNumber(amounts[i], decimals),
             notes: rows[i].notes,
-            principalAmount: minorToNumber(principalPart),
-            interestAmount: minorToNumber(amounts[i] - principalPart),
+            principalAmount: minorToNumber(principalPart, decimals),
+            interestAmount: minorToNumber(amounts[i] - principalPart, decimals),
             index: rows[i].index,
         });
     }
     if (remaining > 0n) return {ok: false, code: "principal_residual"};
-    return {ok: true, totalContractInterest: minorToNumber(totalInterest), planDays, installments};
+    return {ok: true, totalContractInterest: minorToNumber(totalInterest, decimals), planDays, installments};
 }

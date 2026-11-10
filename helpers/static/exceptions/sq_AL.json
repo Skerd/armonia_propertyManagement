@@ -319,6 +319,10 @@
     "message": "Fusha e numrit të kësteve nuk përputhet me numrin e rreshtave të kësteve.",
     "error_code": "payment_plan_installment_count_mismatch"
   },
+  "payment_plan_installment_exceeds_owed": {
+    "message": "Një këst kërkon më shumë se sa mbetet për t'u paguar në plan. Ulni atë që këstet të përputhen me shumën e financuar dhe interesin e saj.",
+    "error_code": "payment_plan_installment_exceeds_owed"
+  },
   "payment_plan_installment_too_small": {
     "message": "Një këst është shumë i vogël për të mbuluar kamatën kontraktuale të caktuar për atë periudhë.",
     "error_code": "payment_plan_installment_too_small"

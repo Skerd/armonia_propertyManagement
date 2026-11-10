@@ -2,6 +2,9 @@
  * Dashboard API response shape.
  */
 
+import type {CurrencySimple} from "../../../../../core/dto/currency.dto";
+
+/** An amount in one currency. Money is summed per currency, never across currencies (GLB-08). */
 export type RevenueByCurrency = {
     currencyId: string;
     currencyName?: string;
@@ -19,7 +22,8 @@ export type UnitsByStatus = {
 
 export type PaymentPlansSummary = {
     byStatus: { active: number; completed: number; defaulted: number; cancelled: number };
-    totalOutstanding: number;
+    /** What active plans still owe (their stored remaining balance), per sale currency. */
+    totalOutstanding: RevenueByCurrency[];
     overdueInstallmentsCount: number;
 };
 
@@ -57,10 +61,10 @@ export type DashboardSummary = {
     paymentPlans: PaymentPlansSummary;
     inspections: InspectionsSummary;
     modificationRequests: ModificationRequestsSummary;
-    /** Average sale price (total revenue / total sales) for the period */
-    averageSalePrice: number;
-    /** Sum of unit prices for available + reserved units (listing value) */
-    inventoryValue: number;
+    /** Average sale price for the period, per currency (that currency's revenue / its number of sales) */
+    averageSalePrice: RevenueByCurrency[];
+    /** Sum of unit prices for available + reserved units (listing value), per price currency */
+    inventoryValue: RevenueByCurrency[];
     /** Sales count by payment type for the period */
     salesByPaymentType: SalesByPaymentType;
     /** Sold units / total units * 100 */
@@ -71,8 +75,8 @@ export type DashboardSummary = {
     openModificationRequests: number;
     /** Active reservations with expirationDate in next 7 days */
     expiringReservationsCount: number;
-    /** Sum of depositAmount for active reservations */
-    totalReservationDeposits: number;
+    /** Sum of depositAmount for active reservations, per deposit currency */
+    totalReservationDeposits: RevenueByCurrency[];
     /** Payment plans with status completed */
     paymentPlansCompleted: number;
     /** Payment plans with status defaulted */
@@ -88,7 +92,8 @@ export type DashboardSummary = {
 
 export type PeriodDatum = {
     month: string;  // e.g. "2024-01"
-    totalRevenue?: number;
+    /** The month's revenue per sale currency (revenue rows only). */
+    revenue?: RevenueByCurrency[];
     count?: number;
 };
 
@@ -124,6 +129,8 @@ export type PaymentAlertItem = {
     client?: PaymentAlertClient;
     /** Shared due payload: installment dueDate or reservation expirationDate. */
     installment: { amount: number; dueDate: string };
+    /** The amount's currency (sale, deposit or rent currency); missing when the record names none. */
+    currency?: CurrencySimple;
     daysUntilDue: number;
     reservationId?: string;
     /** Sale id for installment alerts (payment-plan drill-down). */

@@ -319,6 +319,10 @@
     "message": "The number of installments field does not match the number of installment rows.",
     "error_code": "payment_plan_installment_count_mismatch"
   },
+  "payment_plan_installment_exceeds_owed": {
+    "message": "An installment asks for more than is still owed on the plan. Lower it so the installments add up to the financed amount and its interest.",
+    "error_code": "payment_plan_installment_exceeds_owed"
+  },
   "payment_plan_installment_too_small": {
     "message": "An installment amount is too small to cover its allocated contract interest for that period.",
     "error_code": "payment_plan_installment_too_small"
