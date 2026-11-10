@@ -15,8 +15,8 @@ export type LeaseStatusValue = typeof leaseStatusValues[number];
 export const LeaseSchemaDef = {
     unit:              { type: "objectId", required: true  },
     tenant:            { type: "objectId", required: true  },
-    startDate:         { type: "date",     required: true  },
-    endDate:           { type: "date",     required: true, afterField: "startDate" },
+    startDate:         { type: "string",     required: true, format: "localDate"  },
+    endDate:           { type: "string",     required: true, format: "localDate", afterField: "startDate" },
     monthlyRent:       { type: "number",   required: true, min: 0 },
     rentCurrency:      { type: "objectId", required: true  },
     depositAmount:     { type: "number",   required: false, min: 0 },

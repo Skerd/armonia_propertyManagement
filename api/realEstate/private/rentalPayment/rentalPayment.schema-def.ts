@@ -15,7 +15,7 @@ export type RentalPaymentStatusValue = typeof rentalPaymentStatusValues[number];
 
 export const RentalPaymentSchemaDef = {
     lease:        { type: "objectId", required: true  },
-    dueDate:      { type: "date",     required: true  },
+    dueDate:      { type: "string",     required: true, format: "localDate"  },
     amount:       { type: "number",   required: true, min: 0 },
     currency:     { type: "objectId", required: true  },
     notes:        { type: "string",   required: false, max: RENTAL_PAYMENT_LONG_TEXT_MAX },

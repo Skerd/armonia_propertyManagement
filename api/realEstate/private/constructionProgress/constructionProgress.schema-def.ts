@@ -10,10 +10,10 @@ export const ConstructionProgressSchemaDef = {
     edifice:                { type: "objectId",     required: false },
     phase:                  { type: "enum",         required: true,  options: CONSTRUCTION_PHASE_VALUES },
     progressPercent:        { type: "number",       required: true,  min: 0, max: 100 },
-    updateDate:             { type: "date",         required: true  },
+    updateDate:             { type: "string",         required: true, format: "localDate"  },
     title:                  { type: "string",       required: true,  min: 1, max: CONSTRUCTION_PROGRESS_SHORT_TEXT_MAX },
     description:            { type: "string",       required: false, max: CONSTRUCTION_PROGRESS_LONG_TEXT_MAX },
-    expectedCompletionDate: { type: "date",         required: false },
+    expectedCompletionDate: { type: "string",         required: false, format: "localDate" },
     photos:                 { type: "mediaIdArray", required: false },
     notifyClients:          { type: "boolean",      required: false },
 } as const;

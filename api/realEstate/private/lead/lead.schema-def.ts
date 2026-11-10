@@ -30,7 +30,7 @@ export const LeadSchemaDef = {
     budgetCurrency:  { type: "objectId", required: false },
     notes:           { type: "string",   required: false, max: LEAD_LONG_TEXT_MAX },
     assignedTo:      { type: "objectId", required: false },
-    followUpDate:    { type: "date",     required: false },
+    followUpDate:    { type: "string",     required: false, format: "localDate" },
 } as const;
 
 export type CreateLeadFormType = InferCreateForm<typeof LeadSchemaDef>;

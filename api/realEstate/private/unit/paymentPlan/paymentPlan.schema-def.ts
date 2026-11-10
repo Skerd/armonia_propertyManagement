@@ -1,8 +1,7 @@
 // No form types are exported from this SchemaDef because:
 //  - the create form is a combined Sale+PaymentPlan form (CreatePaymentPlanSaleFormType in
 //    createPaymentPlan.form.type.ts) that extends CreateCashSaleFormType across entity boundaries
-//  - date fields (startDate/endDate/downPaymentDate) have no schemaDefBuilder equivalent
-//  - installments is a deeply nested embedded array with Decimal128 amounts and Date fields
+//  - installments is a deeply nested embedded array with Decimal128 amounts and local-day (`YYYY-MM-DD`) fields
 //  - there is no separate edit form for payment plans (installments are updated via payInstallment)
 // This SchemaDef exists solely for: validateSchemaDefAgainstMongoose startup alignment check.
 export const PaymentPlanSchemaDef = {
@@ -10,6 +9,9 @@ export const PaymentPlanSchemaDef = {
     totalAmount:          { type: "number",   required: true,  min: 0 },
     downPayment:          { type: "number",   required: true,  min: 0 },
     downPaymentPaid:      { type: "boolean",  required: true  },
+    downPaymentDate:      { type: "string",   required: false, format: "localDate" },
+    startDate:            { type: "string",   required: true,  format: "localDate" },
+    endDate:              { type: "string",   required: true,  format: "localDate", afterField: "startDate" },
     // required in Mongoose; computed on pre-save; no-permission write
     remainingBalance:     { type: "number",   required: true,  min: 0 },
     numberOfInstallments: { type: "number",   required: true,  min: 1 },

@@ -18,8 +18,8 @@ const ExpenditureItemDef = {
 
 export const UnitCostSchemaDef = {
     purchasePerson:              { type: "objectId",      required: true  },
-    purchaseDate:                { type: "date",          required: true  },
-    paymentDate:                 { type: "date",          required: false },
+    purchaseDate:                { type: "string",          required: true, format: "localDate"  },
+    paymentDate:                 { type: "string",          required: false, format: "localDate" },
     currency:                    { type: "objectId",      required: true  },
     unit:                        { type: "objectId",      required: false },
     floor:                       { type: "objectId",      required: false },

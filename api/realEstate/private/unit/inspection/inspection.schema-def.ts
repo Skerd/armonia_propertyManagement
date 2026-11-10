@@ -46,9 +46,9 @@ const FindingsCategoriesDef = {
 export const InspectionSchemaDef = {
     unit:               {type: "objectId",    required: true},
     inspectedBy:        {type: "objectId",    required: true},
-    inspectionDate:     {type: "date",        required: true},
-    scheduledDate:      {type: "date",        required: false},
-    nextInspectionDate: {type: "date",        required: false},
+    inspectionDate:     {type: "string",        required: true, format: "localDate"},
+    scheduledDate:      {type: "string",        required: false, format: "localDate"},
+    nextInspectionDate: {type: "string",        required: false, format: "localDate"},
     type:               {type: "enum",        required: true,  options: inspectionValidTypes},
     status:             {type: "enum",        required: false, options: inspectionValidStatuses},
     notes:              {type: "string",      required: false, max: INSPECTION_LONG_TEXT_MAX},

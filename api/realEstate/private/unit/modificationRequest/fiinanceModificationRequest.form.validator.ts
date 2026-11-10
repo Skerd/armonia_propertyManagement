@@ -3,18 +3,20 @@ import {
     greaterThanOrEqualZod,
     isArrayOfObjectIdsZod,
     isEnumZod,
+    isLocalDateZod,
     isObjectIdZod,
     notInThePastZod,
     stringMaxLengthZod,
     stringMinMaxLengthZod,
 } from "../../../../../../core/helpers/zodBuilder";
+import type {ValidationContext} from "../../../../../../core/helpers/zodBuilder";
 import {
     MODIFICATION_REQUEST_LINE_ITEM_MAX,
     MODIFICATION_REQUEST_LONG_TEXT_MAX,
     MODIFICATION_REQUEST_UNIT_MAX,
 } from "./modificationRequest.schema-def";
 
-export function financeModificationRequestFormSchema(languageCode: string, form: any = null) {
+export function financeModificationRequestFormSchema(languageCode: string, form: any = null, _permissions?: unknown, _readPermissions?: unknown, context: ValidationContext = {}) {
     return z.object({
         _id: isObjectIdZod(form?.["_idLabel"] || "_id", languageCode),
         totalCost: greaterThanOrEqualZod(form?.["totalCostLabel"] || "totalCost", 0, languageCode),
@@ -35,6 +37,8 @@ export function financeModificationRequestFormSchema(languageCode: string, form:
         })).optional(),
         notes: stringMaxLengthZod(form?.["notesLabel"] ?? "notes", MODIFICATION_REQUEST_LONG_TEXT_MAX, languageCode).optional(),
         media: isArrayOfObjectIdsZod(form?.["mediaLabel"] || "media", languageCode).optional(),
-        estimatedCompletionDate: notInThePastZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", "UTC", languageCode).optional(),
+        estimatedCompletionDate: isLocalDateZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", languageCode).pipe(
+            notInThePastZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", context.timeZone, languageCode),
+        ).optional(),
     });
 }

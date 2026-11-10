@@ -43,4 +43,19 @@ describe("allocatePlanInterest (D35)", () => {
             .toEqual({ok: false, code: "invalid_schedule"});
         expect(plan([{dueDate: "2028-01-01", amount: 10}], 100000, 20)).toEqual({ok: false, code: "installment_too_small"});
     });
+    it("counts whole calendar days on local YYYY-MM-DD days, across DST and month ends (D115)", () => {
+        // Europe/Zurich springs forward on 2026-03-29: a 23-hour day must still count as one day.
+        const dst = allocatePlanInterest({
+            financedPrincipal: 600, annualRatePercent: 0, planStartDate: "2026-03-01", planEndDate: "2026-04-30",
+            rows: [{installmentNumber: 1, dueDate: "2026-03-31", amount: 300}, {installmentNumber: 2, dueDate: "2026-04-30", amount: 300}],
+        });
+        expect(dst.ok && dst.planDays).toBe(60);
+        // Jan 31 → Feb 28 → Mar 31: month ends keep their own day, no rollover into the next month.
+        const monthEnds = allocatePlanInterest({
+            financedPrincipal: 200, annualRatePercent: 0, planStartDate: "2027-01-31", planEndDate: "2027-03-31",
+            rows: [{installmentNumber: 1, dueDate: "2027-02-28", amount: 100}, {installmentNumber: 2, dueDate: "2027-03-31", amount: 100}],
+        });
+        expect(monthEnds.ok && monthEnds.installments.map((row) => row.dueDate)).toEqual(["2027-02-28", "2027-03-31"]);
+        expect(monthEnds.ok && monthEnds.planDays).toBe(59);
+    });
 });

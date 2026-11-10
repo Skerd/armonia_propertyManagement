@@ -1,5 +1,5 @@
 import z from "zod";
-import {isArrayOfObjectIdsZod, isObjectIdZod, stringMaxLengthZod, stringMinMaxLengthZod, greaterThanOrEqualZod, isEnumZod, isNumberZod, isStringZod} from "../../../../../../core/helpers/zodBuilder";
+import {isArrayOfObjectIdsZod, isObjectIdZod, stringMaxLengthZod, stringMinMaxLengthZod, greaterThanOrEqualZod, isEnumZod, isNumberZod, isStringZod, isLocalDateZod, mustBeZod} from "../../../../../../core/helpers/zodBuilder";
 import {
     MODIFICATION_REQUEST_LINE_ITEM_MAX,
     MODIFICATION_REQUEST_LONG_TEXT_MAX,
@@ -73,7 +73,7 @@ export function editModificationRequestFormSchema(
         if (fdKeys.totalCost) financeShape.totalCost = z.union([greaterThanOrEqualZod(form?.["totalCostLabel"] || "totalCost", 0, languageCode), isStringZod(form?.["totalCostLabel"] || "totalCost", languageCode)]).optional().transform((v) => (v === undefined || v === "" ? undefined : typeof v === "number" ? v : (parseFloat(v) || 0)));
         if (fdKeys.currency) financeShape.currency = isStringZod(form?.["currencyLabel"] || "currency", languageCode).optional();
         if (fdKeys.notes) financeShape.notes = stringMaxLengthZod(form?.["notesLabel"] || "notes", MODIFICATION_REQUEST_LONG_TEXT_MAX, languageCode).optional();
-        if (fdKeys.estimatedCompletionDate) financeShape.estimatedCompletionDate = isStringZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", languageCode).optional();
+        if (fdKeys.estimatedCompletionDate) financeShape.estimatedCompletionDate = z.union([isLocalDateZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", languageCode), mustBeZod(form?.["estimatedCompletionDateLabel"] || "estimatedCompletionDate", [""], languageCode)]).optional();
         if (fdKeys.costBreakdown?.keys) {
             financeShape.costBreakdown = z.array(z.object({
                 item: stringMinMaxLengthZod(form?.["itemLabel"] || "item", 1, MODIFICATION_REQUEST_LINE_ITEM_MAX, languageCode),

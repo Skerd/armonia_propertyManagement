@@ -11,10 +11,10 @@ export type ConstructionProgress = OwnershipData & DeletedData & LifeCycleData &
     edifice?: EdificeSimple;
     phase: ConstructionPhase;
     progressPercent: number;
-    updateDate: Date;
+    updateDate: string;
     title: string;
     description?: string;
-    expectedCompletionDate?: Date;
+    expectedCompletionDate?: string;
     photos?: Media[];
     notifyClients?: boolean;
     /** Last time clients were notified (automatic or resend). */

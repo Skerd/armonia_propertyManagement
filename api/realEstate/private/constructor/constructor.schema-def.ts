@@ -49,7 +49,7 @@ export const ConstructorSchemaDef = {
     addresses:         { type: "embeddedArray", required: false, items: ConstructorAddressItemDef },
     partyType:         { type: "enum",          required: false, options: constructorPartyTypeValues },
     trades:            { type: "string",        required: false, max: CONSTRUCTOR_SHORT_TEXT_MAX },
-    insuranceExpiry:   { type: "date",          required: false },
+    insuranceExpiry:   { type: "string",          required: false, format: "localDate" },
     performanceScore:  { type: "number",        required: false, min: 0, max: 100 },
     /** Tender invitations and other contractor emails are written in this language; unset, the sender's is used. */
     preferredLanguage: { type: "enum",          required: false, options: SUPPORTED_LOCALES },

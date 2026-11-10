@@ -6,12 +6,13 @@ import {
     inBetweenRangeZod,
     isObjectIdZod,
     notInTheFutureZod,
-    parsableDateStringZod,
+    isLocalDateZod,
     stringMaxLengthZod,
     isBooleanZod,
     arrayMinItemsZod,
     mustBeZod,
 } from "../../../../../../core/helpers/zodBuilder";
+import type {ValidationContext} from "../../../../../../core/helpers/zodBuilder";
 import z from "zod";
 import {createCashSaleFormSchema} from "../sale/createSale.form.validator";
 import {SALE_LONG_TEXT_MAX} from "../sale/sale.schema-def";
@@ -19,7 +20,7 @@ import {SALE_LONG_TEXT_MAX} from "../sale/sale.schema-def";
 const installmentSchema = (languageCode: string, form: any = null) =>
     z.object({
         installmentNumber: greaterThanOrEqualZod(form?.["installmentNumberLabel"] || "installmentNumber", 1, languageCode),
-        dueDate: parsableDateStringZod(form?.["dueDateLabel"] || "dueDate", languageCode),
+        dueDate: isLocalDateZod(form?.["dueDateLabel"] || "dueDate", languageCode),
         amount: greaterThanZod(form?.["amountLabel"] || "amount", 0, languageCode),
         principalAmount: greaterThanOrEqualZod(form?.["principalAmountLabel"] || "principalAmount", 0, languageCode).optional(),
         interestAmount: greaterThanOrEqualZod(form?.["interestAmountLabel"] || "interestAmount", 0, languageCode).optional(),
@@ -29,17 +30,19 @@ const installmentSchema = (languageCode: string, form: any = null) =>
         notes: stringMaxLengthZod(form?.["paymentPlanNotesLabel"] ?? "paymentPlanNotesLabel", SALE_LONG_TEXT_MAX, languageCode).optional(),
     });
 
-export function createPaymentPlanSaleFormSchema(languageCode: string, form: any = null) {
-    const schema = createCashSaleFormSchema(languageCode, form).extend({
+export function createPaymentPlanSaleFormSchema(languageCode: string, form: any = null, _permissions?: unknown, _readPermissions?: unknown, context: ValidationContext = {}) {
+    const schema = createCashSaleFormSchema(languageCode, form, undefined, undefined, context).extend({
         downPayment: greaterThanOrEqualZod(form?.["downPaymentLabel"] || "downPayment", 0, languageCode),
         interestRate: inBetweenRangeZod(form?.["interestRateLabel"] || "interestRate", 0, 100, languageCode),
         gracePeriodDays: greaterThanOrEqualZod(form?.["gracePeriodDaysLabel"] || "gracePeriodDays", 0, languageCode),
         lateFeePercentage: inBetweenRangeZod(form?.["lateFeePercentageLabel"] || "lateFeePercentage", 0, 100, languageCode),
         downPaymentPaid: isBooleanZod(form?.["downPaymentPaidLabel"] ?? "downPaymentPaid", languageCode).optional(),
-        downPaymentDate: notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", "UTC", languageCode).optional(),
+        downPaymentDate: isLocalDateZod(form?.["downPaymentDateLabel"] || "downPaymentDate", languageCode).pipe(
+            notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", context.timeZone, languageCode),
+        ).optional(),
         numberOfInstallments: greaterThanOrEqualZod(form?.["numberOfInstallmentsLabel"] || "numberOfInstallments", 1, languageCode),
-        startDate: parsableDateStringZod(form?.["startDateLabel"] || "startDate", languageCode),
-        endDate: parsableDateStringZod(form?.["endDateLabel"] || "endDate", languageCode),
+        startDate: isLocalDateZod(form?.["startDateLabel"] || "startDate", languageCode),
+        endDate: isLocalDateZod(form?.["endDateLabel"] || "endDate", languageCode),
         installments: z.preprocess(
             (value) => {
                 if (typeof value !== "string") return value;

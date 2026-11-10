@@ -18,8 +18,8 @@ export const ReservationSchemaDef = {
     paymentMethod:       { type: "string",      required: false, max: RESERVATION_SHORT_TEXT_MAX },
     cancellationReason:  { type: "string",      required: false, max: RESERVATION_LONG_TEXT_MAX },
     source:              { type: "enum",        required: false, options: RESERVATION_SOURCE_VALUES },
-    reservationDate:     { type: "date",        required: true,  validation: "notInTheFuture", timezone: "UTC" },
-    expirationDate:      { type: "date",        required: true  },
+    reservationDate:     { type: "string",        required: true, format: "localDate",  validation: "notInTheFuture" },
+    expirationDate:      { type: "string",        required: true, format: "localDate"  },
     // System-managed (Mongoose defaults) — not set via create form
     paid:                { type: "boolean",     required: false },
     isActive:            { type: "boolean",     required: false },

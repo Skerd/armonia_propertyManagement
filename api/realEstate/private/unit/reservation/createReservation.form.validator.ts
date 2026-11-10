@@ -1,9 +1,9 @@
 import {z} from "zod";
 import {buildCreateZodSchema} from "../../../../../../core/helpers/schemaDefBuilder";
-import {dateBeforeFieldZod} from "../../../../../../core/helpers/zodBuilder";
+import {dateBeforeFieldZod, type ValidationContext} from "../../../../../../core/helpers/zodBuilder";
 import {ReservationSchemaDef} from "./reservation.schema-def";
 
-export function createReservationFormSchema(languageCode: string, form: any = null) {
+export function createReservationFormSchema(languageCode: string, form: any = null, _permissions?: unknown, _readPermissions?: unknown, context: ValidationContext = {}) {
     return dateBeforeFieldZod(
         "reservationDate",
         "expirationDate",
@@ -12,5 +12,5 @@ export function createReservationFormSchema(languageCode: string, form: any = nu
             dateField: form?.["reservationDateLabel"] || "reservationDate",
             otherField: form?.["expirationDateLabel"] || "expirationDate",
         },
-    )(buildCreateZodSchema(ReservationSchemaDef, languageCode, form) as z.ZodObject<any>) as z.ZodObject<any>;
+    )(buildCreateZodSchema(ReservationSchemaDef, languageCode, form, context) as z.ZodObject<any>) as z.ZodObject<any>;
 }

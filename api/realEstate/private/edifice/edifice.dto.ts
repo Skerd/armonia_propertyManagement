@@ -84,9 +84,9 @@ export type Edifice = DeletedData & OwnershipData & LifeCycleData & {
     statistics?: EdificeStatistics;
     floorsCoordinates?: EdificeFloorCoordinate[];
     polygonCoordinates?: PolygonCoordinates[];
-    constructionStartDate?: Date;
-    expectedCompletionDate?: Date;
-    actualCompletionDate?: Date;
+    constructionStartDate?: string;
+    expectedCompletionDate?: string;
+    actualCompletionDate?: string;
     buildingPermitNumber?: string;
     energyClass?: string;
     priceVisibility?: PriceVisibility;

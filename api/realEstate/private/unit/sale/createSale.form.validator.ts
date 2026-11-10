@@ -1,8 +1,9 @@
 import {z} from "zod";
-import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, parsableDateStringZod, stringMaxLengthZod, isBooleanZod, isEnumZod, arrayMinItemsZod, isStringZod, mustBeZod, positiveNumberZod} from "../../../../../../core/helpers/zodBuilder";
+import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, isLocalDateZod, stringMaxLengthZod, isBooleanZod, isEnumZod, arrayMinItemsZod, isStringZod, mustBeZod, positiveNumberZod} from "../../../../../../core/helpers/zodBuilder";
+import type {ValidationContext} from "../../../../../../core/helpers/zodBuilder";
 import {SALE_LONG_TEXT_MAX, SALE_SHORT_TEXT_MAX} from "./sale.schema-def";
 
-export function createCashSaleFormSchema(languageCode: string, form: any = null) {
+export function createCashSaleFormSchema(languageCode: string, form: any = null, _permissions?: unknown, _readPermissions?: unknown, context: ValidationContext = {}) {
     return z.object({
         project: isStringZod(form?.["projectLabel"] || "project", languageCode).optional(),
         edifice: isStringZod(form?.["edificeLabel"] || "edifice", languageCode).optional(),
@@ -11,7 +12,9 @@ export function createCashSaleFormSchema(languageCode: string, form: any = null)
         unit: isObjectIdZod(form?.["unitLabel"] || "unit", languageCode),
         soldBy: isObjectIdZod(form?.["soldByLabel"] || "soldBy", languageCode),
         buyer: isObjectIdZod(form?.["buyerLabel"] || "buyer", languageCode),
-        saleDate: notInTheFutureZod(form?.["saleDateLabel"] || "saleDate", "UTC", languageCode),
+        saleDate: isLocalDateZod(form?.["saleDateLabel"] || "saleDate", languageCode).pipe(
+            notInTheFutureZod(form?.["saleDateLabel"] || "saleDate", context.timeZone, languageCode),
+        ),
         saleCurrency: isObjectIdZod(form?.["saleCurrencyLabel"] || "saleCurrency", languageCode),
         localDiscount: inBetweenRangeZod(form?.["localDiscountLabel"] || "localDiscount", 0, 100, languageCode).optional(),
         transactionReference: notEmptyZod(form?.["transactionReferenceLabel"] || "transactionReference", languageCode).pipe(
@@ -34,7 +37,7 @@ export function createCashSaleFormSchema(languageCode: string, form: any = null)
 const _installmentSchema = (languageCode: string, form: any = null) =>
     z.object({
         installmentNumber: greaterThanOrEqualZod(form?.["installmentNumberLabel"] || "installmentNumber", 1, languageCode),
-        dueDate: parsableDateStringZod(form?.["dueDateLabel"] || "dueDate", languageCode),
+        dueDate: isLocalDateZod(form?.["dueDateLabel"] || "dueDate", languageCode),
         amount: greaterThanZod(form?.["amountLabel"] || "amount", 0, languageCode),
         principalAmount: greaterThanOrEqualZod(form?.["principalAmountLabel"] || "principalAmount", 0, languageCode).optional(),
         interestAmount: greaterThanOrEqualZod(form?.["interestAmountLabel"] || "interestAmount", 0, languageCode).optional(),
@@ -42,18 +45,20 @@ const _installmentSchema = (languageCode: string, form: any = null) =>
     });
 
 /** Unified create schema: cash + optional payment-plan fields. `paymentType` discriminates the path in buildCreateData. */
-export function createSaleFormSchema(languageCode: string, form: any = null) {
-    const schema = createCashSaleFormSchema(languageCode, form).extend({
+export function createSaleFormSchema(languageCode: string, form: any = null, _permissions?: unknown, _readPermissions?: unknown, context: ValidationContext = {}) {
+    const schema = createCashSaleFormSchema(languageCode, form, undefined, undefined, context).extend({
         paymentType: isEnumZod(form?.["paymentTypeLabel"] ?? "paymentType", ["cash", "payment_plan"], "cash, payment_plan", languageCode),
         downPayment: greaterThanOrEqualZod(form?.["downPaymentLabel"] || "downPayment", 0, languageCode).optional(),
         interestRate: inBetweenRangeZod(form?.["interestRateLabel"] || "interestRate", 0, 100, languageCode).optional(),
         gracePeriodDays: greaterThanOrEqualZod(form?.["gracePeriodDaysLabel"] || "gracePeriodDays", 0, languageCode).optional(),
         lateFeePercentage: inBetweenRangeZod(form?.["lateFeePercentageLabel"] || "lateFeePercentage", 0, 100, languageCode).optional(),
         downPaymentPaid: isBooleanZod(form?.["downPaymentPaidLabel"] ?? "downPaymentPaid", languageCode).optional(),
-        downPaymentDate: notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", "UTC", languageCode).optional(),
+        downPaymentDate: isLocalDateZod(form?.["downPaymentDateLabel"] || "downPaymentDate", languageCode).pipe(
+            notInTheFutureZod(form?.["downPaymentDateLabel"] || "downPaymentDate", context.timeZone, languageCode),
+        ).optional(),
         numberOfInstallments: greaterThanOrEqualZod(form?.["numberOfInstallmentsLabel"] || "numberOfInstallments", 1, languageCode).optional(),
-        startDate: parsableDateStringZod(form?.["startDateLabel"] || "startDate", languageCode).optional(),
-        endDate: parsableDateStringZod(form?.["endDateLabel"] || "endDate", languageCode).optional(),
+        startDate: isLocalDateZod(form?.["startDateLabel"] || "startDate", languageCode).optional(),
+        endDate: isLocalDateZod(form?.["endDateLabel"] || "endDate", languageCode).optional(),
         installments: z.preprocess(
             (value) => {
                 if (typeof value !== "string") return value;

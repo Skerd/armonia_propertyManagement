@@ -18,7 +18,7 @@ export const SaleSchemaDef = {
     unit:                        { type: "objectId",      required: true  },
     soldBy:                      { type: "objectId",      required: true  },
     saleCurrency:                { type: "objectId",      required: true  },
-    saleDate:                    { type: "date",          required: true,  validation: "notInTheFuture", timezone: "UTC" },
+    saleDate:                    { type: "string",          required: true, format: "localDate",  validation: "notInTheFuture" },
     // required in Mongoose; set by API endpoint, not by form
     paymentType:                 { type: "string",        required: false },
     // required in Mongoose; computed server-side from pricing logic
