@@ -435,6 +435,10 @@
     "message": "La vendita non è disponibile per il ripristino.",
     "error_code": "sale_not_available_for_restore"
   },
+  "sale_rejected_cannot_be_restored": {
+    "message": "Una vendita rifiutata non può essere ripristinata. Registra invece una nuova vendita.",
+    "error_code": "sale_rejected_cannot_be_restored"
+  },
   "sale_not_deleted": {
     "message": "La vendita non è eliminata e non può essere ripristinata",
     "error_code": "sale_not_deleted"

@@ -435,6 +435,10 @@
     "message": "La vente n'est pas disponible pour restauration.",
     "error_code": "sale_not_available_for_restore"
   },
+  "sale_rejected_cannot_be_restored": {
+    "message": "Une vente rejetée ne peut pas être restaurée. Enregistrez plutôt une nouvelle vente.",
+    "error_code": "sale_rejected_cannot_be_restored"
+  },
   "sale_not_deleted": {
     "message": "La vente n'est pas supprimée et ne peut pas être restaurée",
     "error_code": "sale_not_deleted"

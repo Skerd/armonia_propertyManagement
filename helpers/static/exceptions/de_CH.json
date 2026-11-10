@@ -435,6 +435,10 @@
     "message": "Der Verkauf steht nicht zur Wiederherstellung zur Verfügung.",
     "error_code": "sale_not_available_for_restore"
   },
+  "sale_rejected_cannot_be_restored": {
+    "message": "Ein abgelehnter Verkauf kann nicht wiederhergestellt werden. Erfassen Sie stattdessen einen neuen Verkauf.",
+    "error_code": "sale_rejected_cannot_be_restored"
+  },
   "sale_not_deleted": {
     "message": "Der Verkauf ist nicht gelöscht und kann nicht wiederhergestellt werden",
     "error_code": "sale_not_deleted"

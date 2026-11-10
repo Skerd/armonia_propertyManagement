@@ -11,62 +11,63 @@ export type ErpExportRequest = {
     projectId?: string;
 };
 
+/** PM rows: every field but `id` is left out when the caller may not read its source field (SEC-09). */
 export type ErpSaleRow = {
     id: string;
-    name: string;
-    unitName: string;
+    name?: string;
+    unitName?: string;
     buyerName?: string;
-    saleDate: string;
-    salePrice: number;
-    currency: string;
-    status: string;
+    saleDate?: string;
+    salePrice?: number;
+    currency?: string;
+    status?: string;
 };
 
 export type ErpCommissionRow = {
     id: string;
-    name: string;
+    name?: string;
     agentName?: string;
-    saleId: string;
+    saleId?: string;
     saleName?: string;
-    amount: number;
-    currency: string;
-    status: string;
+    amount?: number;
+    currency?: string;
+    status?: string;
 };
 
 export type ErpPaymentPlanRow = {
     id: string;
-    name: string;
+    name?: string;
     saleName?: string;
-    installmentNumber: number;
-    dueDate: string;
-    amount: number;
-    currency: string;
-    status: string;
+    installmentNumber?: number;
+    dueDate?: string;
+    amount?: number;
+    currency?: string;
+    status?: string;
     paidAt?: string;
 };
 
 export type ErpRentalPaymentRow = {
     id: string;
-    name: string;
+    name?: string;
     leaseName?: string;
     unitName?: string;
-    dueDate: string;
-    amount: number;
+    dueDate?: string;
+    amount?: number;
     paidAmount?: number;
-    currency: string;
-    status: string;
+    currency?: string;
+    status?: string;
 };
 
 export type ErpUnitCostRow = {
     id: string;
-    name: string;
+    name?: string;
     unitName?: string;
     projectName?: string;
-    purchaseDate: string;
-    totalAmount: number;
-    currency: string;
-    verificationStatus: string;
-    paymentStatus: string;
+    purchaseDate?: string;
+    totalAmount?: number;
+    currency?: string;
+    verificationStatus?: string;
+    paymentStatus?: string;
 };
 
 export type ErpBoqItemRow = {

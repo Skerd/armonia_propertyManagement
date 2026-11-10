@@ -475,6 +475,10 @@
     "message": "Sale is not available for restore.",
     "error_code": "sale_not_available_for_restore"
   },
+  "sale_rejected_cannot_be_restored": {
+    "message": "A rejected sale cannot be restored. Record a new sale instead.",
+    "error_code": "sale_rejected_cannot_be_restored"
+  },
   "sale_not_deleted": {
     "message": "Sale is not deleted and cannot be restored",
     "error_code": "sale_not_deleted"

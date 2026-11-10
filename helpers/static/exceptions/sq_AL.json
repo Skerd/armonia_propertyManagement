@@ -475,6 +475,10 @@
     "message": "Shitja nuk mund të rivendoset.",
     "error_code": "sale_not_available_for_restore"
   },
+  "sale_rejected_cannot_be_restored": {
+    "message": "Një shitje e refuzuar nuk mund të rivendoset. Regjistroni një shitje të re në vend të saj.",
+    "error_code": "sale_rejected_cannot_be_restored"
+  },
   "sale_not_deleted": {
     "message": "Shitja nuk është fshirë dhe nuk mund të rivendoset",
     "error_code": "sale_not_deleted"
