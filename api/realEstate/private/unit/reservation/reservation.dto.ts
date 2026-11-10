@@ -30,6 +30,8 @@ export type Reservation = DeletedData & OwnershipData & LifeCycleData & {
     cancelledAt?: string;
     cancellationReason?: string;
     paid?: boolean;
+    /** The company's calendar day (`YYYY-MM-DD`) the deposit was marked paid. */
+    paidDate?: string;
     /** Outstanding amount in unit sale currency when deposit currency matches (or no deposit currency). */
     remainingBalance?: number;
     /** Derived from `paid` and deposit amount for sheet display. */

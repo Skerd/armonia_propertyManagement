@@ -22,6 +22,8 @@ export const ReservationSchemaDef = {
     expirationDate:      { type: "string",        required: true, format: "localDate"  },
     // System-managed (Mongoose defaults) — not set via create form
     paid:                { type: "boolean",     required: false },
+    /** The company's day the deposit was marked paid; cleared when the payment is reversed (D115). */
+    paidDate:            { type: "string",      required: false, format: "localDate" },
     isActive:            { type: "boolean",     required: false },
     reservationContract: { type: "mediaIdArray", required: false },
     additionalDocuments: { type: "mediaIdArray", required: false },
