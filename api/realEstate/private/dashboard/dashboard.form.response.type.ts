@@ -9,6 +9,8 @@ export type RevenueByCurrency = {
     currencyId: string;
     currencyName?: string;
     currencySymbol?: string;
+    /** Where the currency's amounts are rounded (D90), for display; absent when the source did not read it (2 is assumed). */
+    currencyDecimalPlaces?: number;
     value: number;
 };
 
@@ -50,7 +52,14 @@ export type RentalsSummary = {
 };
 
 export type DashboardSummary = {
+    /** Sale prices of the period's sales, per sale currency (what was sold, not what was paid). */
     totalRevenue: RevenueByCurrency[];
+    /**
+     * Money received in the period, per currency: cash sales on their sale day, payment-plan down payments and
+     * installment payments on the day they were paid, and paid deposits of active reservations on their reservation
+     * day. Empty unless the caller reads sales, payment plans and reservations. Rent is `rentals.collectedAmount`.
+     */
+    collected: RevenueByCurrency[];
     totalSales: number;
     totalUnits: number;
     totalProjects: number;
@@ -127,7 +136,7 @@ export type PaymentAlertItem = {
     unit: { _id: string; unitNumber?: string; name?: string };
     /** Buyer (sale installment), reservation client, or lease tenant. */
     client?: PaymentAlertClient;
-    /** Shared due payload: installment dueDate or reservation expirationDate. */
+    /** Shared due payload: what is left to pay (an installment's amount less its payments, an unpaid deposit, the rent left) and the installment dueDate or reservation expirationDate. */
     installment: { amount: number; dueDate: string };
     /** The amount's currency (sale, deposit or rent currency); missing when the record names none. */
     currency?: CurrencySimple;
