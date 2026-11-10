@@ -1,5 +1,8 @@
-/** A hub row is either one payment-plan installment or the plan's down payment. */
-export const PAYMENTS_HUB_KIND_VALUES = ["installment", "down_payment"] as const;
+/**
+ * A hub row is one payment-plan installment, a plan's down payment, a cash sale or a paid reservation deposit: together
+ * every part of the dashboard's "Collected" (TD-B180).
+ */
+export const PAYMENTS_HUB_KIND_VALUES = ["installment", "down_payment", "cash_sale", "reservation_deposit"] as const;
 export type PaymentsHubKind = (typeof PAYMENTS_HUB_KIND_VALUES)[number];
 
 /**
