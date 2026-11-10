@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, parsableDateStringZod, stringMaxLengthZod, isBooleanZod, isEnumZod, arrayMinItemsZod, isStringZod, mustBeZod} from "../../../../../../core/helpers/zodBuilder";
+import {arrayItemDateWithinFieldsZod, dateAfterFieldZod, greaterThanOrEqualZod, greaterThanZod, inBetweenRangeZod, isArrayOfFilesZod, isArrayOfObjectIdsZod, isObjectIdZod, notEmptyZod, notInTheFutureZod, parsableDateStringZod, stringMaxLengthZod, isBooleanZod, isEnumZod, arrayMinItemsZod, isStringZod, mustBeZod, positiveNumberZod} from "../../../../../../core/helpers/zodBuilder";
 import {SALE_LONG_TEXT_MAX, SALE_SHORT_TEXT_MAX} from "./sale.schema-def";
 
 export function createCashSaleFormSchema(languageCode: string, form: any = null) {
@@ -24,8 +24,10 @@ export function createCashSaleFormSchema(languageCode: string, form: any = null)
             : isObjectIdZod(form?.["purchaseContractLabel"] || "purchaseContract", languageCode).optional(),
         additionalDocuments: form ? isArrayOfFilesZod(form?.["additionalDocumentsLabel"] || "additionalDocuments", languageCode).optional() : isArrayOfObjectIdsZod(form?.["additionalDocumentsLabel"] || "additionalDocuments", languageCode).optional(),
 
-        reservationExchangeRate: !!form ? greaterThanZod(form?.["reservationExchangeRateLabel"] || "reservationExchangeRate", 0, languageCode) : isStringZod("reservationExchangeRate", languageCode).optional(),
-        saleExchangeRate: !!form ? greaterThanZod(form?.["saleExchangeRateLabel"] || "saleExchangeRate", 0, languageCode) : isStringZod("saleExchangeRate", languageCode).optional(),
+        // The server receives form data (text): a rate may be absent or empty there (it is needed only where the
+        // currencies differ, which the route checks), but a rate that is sent must read as a number above zero.
+        reservationExchangeRate: !!form ? greaterThanZod(form?.["reservationExchangeRateLabel"] || "reservationExchangeRate", 0, languageCode) : z.union([positiveNumberZod("reservationExchangeRate", languageCode), mustBeZod("reservationExchangeRate", [""], languageCode)]).optional(),
+        saleExchangeRate: !!form ? greaterThanZod(form?.["saleExchangeRateLabel"] || "saleExchangeRate", 0, languageCode) : z.union([positiveNumberZod("saleExchangeRate", languageCode), mustBeZod("saleExchangeRate", [""], languageCode)]).optional(),
     });
 }
 

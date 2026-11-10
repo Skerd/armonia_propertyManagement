@@ -631,5 +631,73 @@
   "unit_type_category_in_use": {
     "message": "Diese Kategorie wird noch von Einheitstypen verwendet.",
     "error_code": "unit_type_category_in_use"
+  },
+  "payment_plan_principal_not_covered": {
+    "message": "Die Raten tilgen das finanzierte Kapital nicht vollständig. Erhöhen Sie die Ratenbeträge.",
+    "error_code": "payment_plan_principal_not_covered"
+  },
+  "payment_plan_not_open": {
+    "message": "Dieser Zahlungsplan ist abgeschlossen oder storniert und nimmt keine Zahlungen mehr an.",
+    "error_code": "payment_plan_not_open"
+  },
+  "installment_already_paid": {
+    "message": "Diese Rate ist bereits bezahlt.",
+    "error_code": "installment_already_paid"
+  },
+  "installment_payment_exceeds_due": {
+    "message": "Der bezahlte Betrag übersteigt den noch offenen Betrag dieser Rate.",
+    "error_code": "installment_payment_exceeds_due"
+  },
+  "down_payment_already_paid": {
+    "message": "Die Anzahlung ist bereits als bezahlt erfasst.",
+    "error_code": "down_payment_already_paid"
+  },
+  "reservation_not_active": {
+    "message": "Nur eine aktive Reservierung kann storniert werden.",
+    "error_code": "reservation_not_active"
+  },
+  "commission_not_approved": {
+    "message": "Nur eine genehmigte Provision kann als bezahlt markiert werden. Beantragen Sie zuerst die Genehmigung.",
+    "error_code": "commission_not_approved"
+  },
+  "lease_currency_change_with_payments": {
+    "message": "Die Mietwährung kann nicht mehr geändert werden, sobald Zahlungszeilen bestehen.",
+    "error_code": "lease_currency_change_with_payments"
+  },
+  "lease_end_before_collected_rent": {
+    "message": "Der Mietvertrag kann nicht auf ein Datum vor einem bereits eingezogenen Mietmonat verkürzt werden.",
+    "error_code": "lease_end_before_collected_rent"
+  },
+  "lease_start_after_collected_rent": {
+    "message": "Das Startdatum kann nicht mehr geändert werden, nachdem Miete eingezogen wurde.",
+    "error_code": "lease_start_after_collected_rent"
+  },
+  "lease_term_too_long": {
+    "message": "Die Mietdauer darf 600 Monate nicht überschreiten.",
+    "error_code": "lease_term_too_long"
+  },
+  "lease_unit_immutable": {
+    "message": "Die vermietete Einheit kann nach dem Erstellen nicht mehr geändert werden.",
+    "error_code": "lease_unit_immutable"
+  },
+  "rental_payment_amount_locked": {
+    "message": "Betrag und Fälligkeitsdatum können nicht mehr geändert werden, nachdem eine Zahlung erfasst wurde.",
+    "error_code": "rental_payment_amount_locked"
+  },
+  "rental_payment_duplicate_due": {
+    "message": "Für dieses Fälligkeitsdatum besteht bereits eine Mietzeile.",
+    "error_code": "rental_payment_duplicate_due"
+  },
+  "rental_payment_exceeds_open_due": {
+    "message": "Der bezahlte Betrag übersteigt die offene Miete dieses Mietvertrags.",
+    "error_code": "rental_payment_exceeds_open_due"
+  },
+  "rental_payment_no_open_due": {
+    "message": "Für diesen Mietvertrag ist keine Miete offen.",
+    "error_code": "rental_payment_no_open_due"
+  },
+  "rental_payment_overpay": {
+    "message": "Der bezahlte Betrag übersteigt den offenen Restbetrag dieses Monats.",
+    "error_code": "rental_payment_overpay"
   }
 }

@@ -7,7 +7,7 @@ import {allocateMinor, minorToNumber, prorateMinor, toMinor} from "../../core/he
  * Interest is simple, on the financed principal, for the plan's days: principal × rate % × days ÷ 365, rounded
  * once. It is shared out over the installments by the days each one covers (from the plan start or the previous
  * due date), with parts that add up to it exactly. Each installment pays its interest first; the rest is
- * principal, never more than is still owed.
+ * principal, never more than is still owed. A schedule that leaves principal unpaid is refused.
  */
 
 export type PlanInstallmentInput = {
@@ -27,7 +27,7 @@ export type PlanInstallmentSplit = PlanInstallmentInput & {
 
 export type PlanInterestResult =
     | {ok: true; totalContractInterest: number; planDays: number; installments: PlanInstallmentSplit[]}
-    | {ok: false; code: "invalid_schedule" | "installment_too_small"};
+    | {ok: false; code: "invalid_schedule" | "installment_too_small" | "principal_residual"};
 
 const DAY_MS = 86400000;
 
@@ -101,5 +101,6 @@ export function allocatePlanInterest(params: {
             index: rows[i].index,
         });
     }
+    if (remaining > 0n) return {ok: false, code: "principal_residual"};
     return {ok: true, totalContractInterest: minorToNumber(totalInterest), planDays, installments};
 }

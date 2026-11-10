@@ -631,5 +631,73 @@
   "unit_type_category_in_use": {
     "message": "Questa categoria è ancora usata da tipi di unità.",
     "error_code": "unit_type_category_in_use"
+  },
+  "payment_plan_principal_not_covered": {
+    "message": "Le rate non estinguono completamente il capitale finanziato. Aumenta gli importi delle rate.",
+    "error_code": "payment_plan_principal_not_covered"
+  },
+  "payment_plan_not_open": {
+    "message": "Questo piano di pagamento è completato o annullato e non accetta più pagamenti.",
+    "error_code": "payment_plan_not_open"
+  },
+  "installment_already_paid": {
+    "message": "Questa rata è già stata pagata.",
+    "error_code": "installment_already_paid"
+  },
+  "installment_payment_exceeds_due": {
+    "message": "L'importo pagato supera quanto ancora dovuto su questa rata.",
+    "error_code": "installment_payment_exceeds_due"
+  },
+  "down_payment_already_paid": {
+    "message": "L'acconto è già registrato come pagato.",
+    "error_code": "down_payment_already_paid"
+  },
+  "reservation_not_active": {
+    "message": "Solo una prenotazione attiva può essere annullata.",
+    "error_code": "reservation_not_active"
+  },
+  "commission_not_approved": {
+    "message": "Solo una provvigione approvata può essere segnata come pagata. Richiedine prima l'approvazione.",
+    "error_code": "commission_not_approved"
+  },
+  "lease_currency_change_with_payments": {
+    "message": "Impossibile modificare la valuta dell'affitto dopo che esistono righe di pagamento.",
+    "error_code": "lease_currency_change_with_payments"
+  },
+  "lease_end_before_collected_rent": {
+    "message": "Impossibile accorciare il contratto di locazione a una data precedente a un mese di affitto già incassato.",
+    "error_code": "lease_end_before_collected_rent"
+  },
+  "lease_start_after_collected_rent": {
+    "message": "Impossibile modificare la data di inizio dopo che l'affitto è stato incassato.",
+    "error_code": "lease_start_after_collected_rent"
+  },
+  "lease_term_too_long": {
+    "message": "La durata della locazione non può superare 600 mesi.",
+    "error_code": "lease_term_too_long"
+  },
+  "lease_unit_immutable": {
+    "message": "L'unità locata non può essere modificata dopo la creazione.",
+    "error_code": "lease_unit_immutable"
+  },
+  "rental_payment_amount_locked": {
+    "message": "Importo e data di scadenza non possono essere modificati dopo la registrazione di un pagamento.",
+    "error_code": "rental_payment_amount_locked"
+  },
+  "rental_payment_duplicate_due": {
+    "message": "Esiste già una riga di affitto per questa data di scadenza.",
+    "error_code": "rental_payment_duplicate_due"
+  },
+  "rental_payment_exceeds_open_due": {
+    "message": "L'importo pagato supera l'affitto ancora aperto di questo contratto.",
+    "error_code": "rental_payment_exceeds_open_due"
+  },
+  "rental_payment_no_open_due": {
+    "message": "Non c'è alcun affitto aperto su questo contratto.",
+    "error_code": "rental_payment_no_open_due"
+  },
+  "rental_payment_overpay": {
+    "message": "L'importo pagato supera il residuo dovuto per questo mese.",
+    "error_code": "rental_payment_overpay"
   }
 }

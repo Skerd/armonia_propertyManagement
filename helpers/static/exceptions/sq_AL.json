@@ -671,5 +671,33 @@
   "unit_type_category_in_use": {
     "message": "Kjo kategori përdoret ende nga lloje njësish.",
     "error_code": "unit_type_category_in_use"
+  },
+  "payment_plan_principal_not_covered": {
+    "message": "Këstet nuk e shlyejnë plotësisht kryegjënë e financuar. Rritni shumat e kësteve.",
+    "error_code": "payment_plan_principal_not_covered"
+  },
+  "payment_plan_not_open": {
+    "message": "Ky plan pagesash është përfunduar ose anuluar dhe nuk pranon më pagesa.",
+    "error_code": "payment_plan_not_open"
+  },
+  "installment_already_paid": {
+    "message": "Ky këst është paguar tashmë.",
+    "error_code": "installment_already_paid"
+  },
+  "installment_payment_exceeds_due": {
+    "message": "Shuma e paguar e tejkalon atë që mbetet për t'u paguar në këtë këst.",
+    "error_code": "installment_payment_exceeds_due"
+  },
+  "down_payment_already_paid": {
+    "message": "Parapagimi është regjistruar tashmë si i paguar.",
+    "error_code": "down_payment_already_paid"
+  },
+  "reservation_not_active": {
+    "message": "Vetëm një rezervim aktiv mund të anulohet.",
+    "error_code": "reservation_not_active"
+  },
+  "commission_not_approved": {
+    "message": "Vetëm një komision i miratuar mund të shënohet si i paguar. Kërkoni fillimisht miratimin.",
+    "error_code": "commission_not_approved"
   }
 }

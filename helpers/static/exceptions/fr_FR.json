@@ -631,5 +631,73 @@
   "unit_type_category_in_use": {
     "message": "Cette catégorie est encore utilisée par des types d'unité.",
     "error_code": "unit_type_category_in_use"
+  },
+  "payment_plan_principal_not_covered": {
+    "message": "Les échéances ne remboursent pas entièrement le principal financé. Augmentez les montants des échéances.",
+    "error_code": "payment_plan_principal_not_covered"
+  },
+  "payment_plan_not_open": {
+    "message": "Ce plan de paiement est terminé ou annulé et n'accepte plus de paiements.",
+    "error_code": "payment_plan_not_open"
+  },
+  "installment_already_paid": {
+    "message": "Cette échéance est déjà payée.",
+    "error_code": "installment_already_paid"
+  },
+  "installment_payment_exceeds_due": {
+    "message": "Le montant payé dépasse le montant encore dû sur cette échéance.",
+    "error_code": "installment_payment_exceeds_due"
+  },
+  "down_payment_already_paid": {
+    "message": "L'acompte est déjà enregistré comme payé.",
+    "error_code": "down_payment_already_paid"
+  },
+  "reservation_not_active": {
+    "message": "Seule une réservation active peut être annulée.",
+    "error_code": "reservation_not_active"
+  },
+  "commission_not_approved": {
+    "message": "Seule une commission approuvée peut être marquée comme payée. Demandez d'abord son approbation.",
+    "error_code": "commission_not_approved"
+  },
+  "lease_currency_change_with_payments": {
+    "message": "Impossible de modifier la devise du loyer une fois que des lignes de paiement existent.",
+    "error_code": "lease_currency_change_with_payments"
+  },
+  "lease_end_before_collected_rent": {
+    "message": "Impossible de raccourcir le bail à une date antérieure à un mois de loyer déjà encaissé.",
+    "error_code": "lease_end_before_collected_rent"
+  },
+  "lease_start_after_collected_rent": {
+    "message": "Impossible de modifier la date de début une fois qu'un loyer a été encaissé.",
+    "error_code": "lease_start_after_collected_rent"
+  },
+  "lease_term_too_long": {
+    "message": "La durée du bail ne peut pas dépasser 600 mois.",
+    "error_code": "lease_term_too_long"
+  },
+  "lease_unit_immutable": {
+    "message": "L'unité louée ne peut plus être modifiée après la création.",
+    "error_code": "lease_unit_immutable"
+  },
+  "rental_payment_amount_locked": {
+    "message": "Le montant et la date d'échéance ne peuvent plus être modifiés après l'enregistrement d'un paiement.",
+    "error_code": "rental_payment_amount_locked"
+  },
+  "rental_payment_duplicate_due": {
+    "message": "Une ligne de loyer existe déjà pour cette date d'échéance.",
+    "error_code": "rental_payment_duplicate_due"
+  },
+  "rental_payment_exceeds_open_due": {
+    "message": "Le montant payé dépasse le loyer restant dû sur ce bail.",
+    "error_code": "rental_payment_exceeds_open_due"
+  },
+  "rental_payment_no_open_due": {
+    "message": "Aucun loyer n'est dû sur ce bail.",
+    "error_code": "rental_payment_no_open_due"
+  },
+  "rental_payment_overpay": {
+    "message": "Le montant payé dépasse le solde restant dû pour ce mois.",
+    "error_code": "rental_payment_overpay"
   }
 }
