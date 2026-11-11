@@ -664,6 +664,10 @@
     "message": "Seule une réservation active peut être annulée.",
     "error_code": "reservation_not_active"
   },
+  "reservation_paid_before_reserved": {
+    "message": "Le jour de paiement ne peut pas précéder le jour de la réservation.",
+    "error_code": "reservation_paid_before_reserved"
+  },
   "commission_not_approved": {
     "message": "Seule une commission approuvée peut être marquée comme payée. Demandez d'abord son approbation.",
     "error_code": "commission_not_approved"

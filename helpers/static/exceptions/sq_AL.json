@@ -704,6 +704,10 @@
     "message": "Vetëm një rezervim aktiv mund të anulohet.",
     "error_code": "reservation_not_active"
   },
+  "reservation_paid_before_reserved": {
+    "message": "Dita e pagesës nuk mund të jetë para ditës së rezervimit.",
+    "error_code": "reservation_paid_before_reserved"
+  },
   "commission_not_approved": {
     "message": "Vetëm një komision i miratuar mund të shënohet si i paguar. Kërkoni fillimisht miratimin.",
     "error_code": "commission_not_approved"

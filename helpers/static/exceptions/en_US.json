@@ -704,6 +704,10 @@
     "message": "Only an active reservation can be cancelled.",
     "error_code": "reservation_not_active"
   },
+  "reservation_paid_before_reserved": {
+    "message": "The paid day cannot be before the reservation day.",
+    "error_code": "reservation_paid_before_reserved"
+  },
   "commission_not_approved": {
     "message": "Only an approved commission can be marked as paid. Request its approval first.",
     "error_code": "commission_not_approved"

@@ -664,6 +664,10 @@
     "message": "Nur eine aktive Reservierung kann storniert werden.",
     "error_code": "reservation_not_active"
   },
+  "reservation_paid_before_reserved": {
+    "message": "Der Zahlungstag darf nicht vor dem Reservierungstag liegen.",
+    "error_code": "reservation_paid_before_reserved"
+  },
   "commission_not_approved": {
     "message": "Nur eine genehmigte Provision kann als bezahlt markiert werden. Beantragen Sie zuerst die Genehmigung.",
     "error_code": "commission_not_approved"
