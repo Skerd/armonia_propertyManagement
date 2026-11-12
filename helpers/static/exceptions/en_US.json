@@ -80,7 +80,7 @@
     "error_code": "construction_progress_not_found"
   },
   "constructor_not_found": {
-    "message": "Constructor not found",
+    "message": "Contractor not found",
     "error_code": "constructor_not_found"
   },
   "derived_sale_price_below_zero": {
@@ -92,11 +92,11 @@
     "error_code": "down_payment_exceeds_final_price"
   },
   "edifice_not_deleted": {
-    "message": "Edifice is not deleted and cannot be restored",
+    "message": "Building is not deleted and cannot be restored",
     "error_code": "edifice_not_deleted"
   },
   "edifice_not_found": {
-    "message": "Edifice not found",
+    "message": "Building not found",
     "error_code": "edifice_not_found"
   },
   "file_required": {
@@ -120,7 +120,7 @@
     "error_code": "follow_up_inspection_already_has_follower"
   },
   "handover_package_already_exists_for_scope": {
-    "message": "A handover package already exists for this project, edifice, floor, or unit.",
+    "message": "A handover package already exists for this project, building, floor, or unit.",
     "error_code": "handover_package_already_exists_for_scope"
   },
   "handover_package_already_exists_for_unit": {
@@ -128,7 +128,7 @@
     "error_code": "handover_package_already_exists_for_unit"
   },
   "handover_package_ancestry_mismatch": {
-    "message": "The selected project, edifice, floor, and unit do not form a valid hierarchy.",
+    "message": "The selected project, building, floor, and unit do not form a valid hierarchy.",
     "error_code": "handover_package_ancestry_mismatch"
   },
   "handover_package_title_already_transferred": {
