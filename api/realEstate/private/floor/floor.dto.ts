@@ -72,6 +72,8 @@ export type Floor = DeletedData & OwnershipData & LifeCycleData & {
     /** Floor override of the edifice sale rate; empty = follows the edifice. */
     pricePerMeterSquared?: number | null;
     verandaPricePerMeterSquared?: number | null;
+    /** Not stored: the edifice's sale currency, the one the floor's €/m² rates are in, added by the floor list (UX-07). */
+    currency?: CurrencySimple;
     /** Rates actually applied to this floor's units (single-record reads only). */
     effectivePricing?: FloorEffectivePricing;
     statistics?: FloorStatistics;
