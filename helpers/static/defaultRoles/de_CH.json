@@ -21,7 +21,7 @@
   },
   "re_lead_officer": {
     "name": "Interessentenbetreuung",
-    "description": "Erfasst und qualifiziert das Interesse von Käufern. Kann keine Reservierungen oder Verkäufe erstellen."
+    "description": "Erfasst und qualifiziert das Interesse von Käufern. Kann keine Reservationen oder Verkäufe erstellen."
   },
   "re_sales_agent": {
     "name": "Verkaufsberater",
@@ -33,7 +33,7 @@
   },
   "re_commission_officer": {
     "name": "Provisionsverantwortlicher",
-    "description": "Erfasst und verfolgt Provisionen der Berater aus Reservierungen und Verkäufen."
+    "description": "Erfasst und verfolgt Provisionen der Berater aus Reservationen und Verkäufen."
   },
   "re_contracts_officer": {
     "name": "Vertragsverantwortlicher",
@@ -41,7 +41,7 @@
   },
   "re_sales_manager": {
     "name": "Verkaufsleitung",
-    "description": "Führt die gesamte Verkaufspipeline: Interessent → Reservierung → Verkauf → Zahlungsplan → Provision."
+    "description": "Führt die gesamte Verkaufspipeline: Interessent → Reservation → Verkauf → Zahlungsplan → Provision."
   },
   "re_leasing_officer": {
     "name": "Vermietungsverantwortlicher",

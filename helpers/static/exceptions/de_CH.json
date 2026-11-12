@@ -661,11 +661,11 @@
     "error_code": "down_payment_already_paid"
   },
   "reservation_not_active": {
-    "message": "Nur eine aktive Reservierung kann storniert werden.",
+    "message": "Nur eine aktive Reservation kann storniert werden.",
     "error_code": "reservation_not_active"
   },
   "reservation_paid_before_reserved": {
-    "message": "Der Zahlungstag darf nicht vor dem Reservierungstag liegen.",
+    "message": "Der Zahlungstag darf nicht vor dem Reservationstag liegen.",
     "error_code": "reservation_paid_before_reserved"
   },
   "commission_not_approved": {
