@@ -37,7 +37,7 @@ export type UnitCost = DeletedData & OwnershipData & LifeCycleData & {
     currency?: CurrencySimple;
     invoiceNumber?: string;
     vendorName?: string;
-    relatedModificationRequest?: ModificationRequestSimple & {title?: string};
+    relatedModificationRequest?: ModificationRequestSimple;
     constructorRef?: ConstructorSimple;
     invoiceMedia: Media[];
     expenditureItems: UnitCostExpenditureItem[];
