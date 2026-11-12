@@ -12,6 +12,13 @@ import type {SaleBlank} from "../../../../../dto/sale.dto";
 import type {UnitCostSimple} from "../../../../../dto/unitCost.dto";
 import type {UnitSimple} from "../../../../../dto/unit.dto";
 import type {UnitTypeSimple} from "../../../../../dto/unitType.dto";
+import type {Inspection} from "../inspection/inspection.dto";
+import type {ModificationRequest} from "../modificationRequest/modificationRequest.dto";
+import type {Reservation} from "../reservation/reservation.dto";
+import type {Sale} from "../sale/sale.dto";
+import type {UnitCost} from "../unitCost/unitCost.dto";
+import type {Lease} from "../../lease/lease.dto";
+import type {RentalPayment} from "../../rentalPayment/rentalPayment.dto";
 import {UnitStatus} from "./unit.constants";
 import type {EffectivePriceVisibility, PriceVisibility} from "../../priceVisibility.constants";
 
@@ -67,9 +74,15 @@ export type Unit = DeletedData & OwnershipData & LifeCycleData & {
     status: UnitStatus;
     unavailableNotes?: string;
     connectedUnits?: UnitSimple[];
-    inspections: InspectionSimple[];
-    modificationRequests: ModificationRequestSimple[];
-    costs?: UnitCostSimple[];
+    /** List reads carry the unit's own refs; the single read carries the records themselves (unit hub, UX-03). */
+    inspections: InspectionSimple[] | Inspection[];
+    modificationRequests: ModificationRequestSimple[] | ModificationRequest[];
+    costs?: UnitCostSimple[] | UnitCost[];
+    /** Single read only (unit hub): the newest records of each kind the caller's role may read, absent otherwise. */
+    sales?: Sale[];
+    reservations?: Reservation[];
+    leases?: Lease[];
+    rentalPayments?: RentalPayment[];
     reservation?: ReservationBlank;
     sale?: SaleBlank;
     orientation?: "N" | "S" | "E" | "W" | "NE" | "NW" | "SE" | "SW";
