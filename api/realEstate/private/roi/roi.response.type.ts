@@ -1,3 +1,10 @@
+/** An amount in one currency, exact at that currency's decimal places (GLB-08). */
+export type RoiMoney = {
+    amount: number;
+    decimals: number;
+    currencySymbol?: string;
+};
+
 export type RoiUnitBreakdown = {
     unitId: string;
     unitName: string;
@@ -5,12 +12,23 @@ export type RoiUnitBreakdown = {
     status: string;
     salePrice?: number;
     saleCurrencySymbol?: string;
-    totalCosts: number;
-    costCurrencySymbol?: string;
+    /** The unit's costs, one entry per currency they are in (never added across currencies); empty without costs. */
+    costs: RoiMoney[];
+    /** Sale price minus costs, in the sale's currency; left out when a cost is in another currency (UX-07). */
     netProfit?: number;
     roiPercent?: number;
     monthlyRent?: number;
     annualGrossYield?: number; // (monthlyRent * 12 / salePrice) * 100
+};
+
+/** One currency's totals over the scope (TD-B223): revenue, costs and net profit are summed within a currency only. */
+export type RoiCurrencyTotals = {
+    decimals: number;
+    currencySymbol?: string;
+    totalRevenue: number;
+    totalCosts: number;
+    netProfit: number;
+    roiPercent: number;
 };
 
 export type RoiScopeType = "project" | "edifice" | "floor" | "unit";
@@ -24,12 +42,9 @@ export type RoiProjectSummary = {
     soldUnits: number;
     availableUnits: number;
     rentedUnits: number;
-    totalRevenue: number;
-    totalCosts: number;
-    netProfit: number;
-    roiPercent: number;
+    /** One entry per currency the scope's sales or costs are in, ordered by symbol; empty without either. */
+    totals: RoiCurrencyTotals[];
     averageRoiPercent: number;
-    baseCurrencySymbol?: string;
 };
 
 export type RoiResponse = {

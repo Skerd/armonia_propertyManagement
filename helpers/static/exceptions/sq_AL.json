@@ -172,7 +172,7 @@
     "error_code": "invalid_status_for_approval"
   },
   "invalid_status_for_cancel_scheduled": {
-    "message": "Statusi i inspektimit nuk lejon anulimin e një inspektimi të planifikuar.",
+    "message": "Vetëm një inspektim i planifikuar ose i riplanifikuar mund të anulohet.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
   "invalid_status_for_start_inspection": {

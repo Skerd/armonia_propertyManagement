@@ -172,7 +172,7 @@
     "error_code": "invalid_status_for_approval"
   },
   "invalid_status_for_cancel_scheduled": {
-    "message": "The inspection status does not allow cancelling a scheduled inspection.",
+    "message": "Only a scheduled or rescheduled inspection can be cancelled.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
   "invalid_status_for_start_inspection": {

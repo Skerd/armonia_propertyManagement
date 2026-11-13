@@ -172,7 +172,7 @@
     "error_code": "invalid_status_for_approval"
   },
   "invalid_status_for_cancel_scheduled": {
-    "message": "Lo stato dell'ispezione non consente di annullare un'ispezione programmata.",
+    "message": "Solo un'ispezione programmata o ripianificata può essere annullata.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
   "invalid_status_for_start_inspection": {
