@@ -176,7 +176,7 @@
     "error_code": "invalid_status_for_cancel_scheduled"
   },
   "invalid_status_for_start_inspection": {
-    "message": "Only a scheduled inspection can be started.",
+    "message": "Only a scheduled or rescheduled inspection can be started.",
     "error_code": "invalid_status_for_start_inspection"
   },
   "invalid_status_for_complete_inspection": {

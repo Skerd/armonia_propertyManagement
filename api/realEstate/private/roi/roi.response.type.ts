@@ -18,7 +18,10 @@ export type RoiUnitBreakdown = {
     netProfit?: number;
     roiPercent?: number;
     monthlyRent?: number;
-    annualGrossYield?: number; // (monthlyRent * 12 / salePrice) * 100
+    /** The active lease's rent currency, when the caller may read it (UX-07). */
+    rentCurrencySymbol?: string;
+    /** (monthlyRent × 12 / salePrice) × 100; left out when the rent and the sale are in different currencies (GLB-08). */
+    annualGrossYield?: number;
 };
 
 /** One currency's totals over the scope (TD-B223): revenue, costs and net profit are summed within a currency only. */

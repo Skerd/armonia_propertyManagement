@@ -176,7 +176,7 @@
     "error_code": "invalid_status_for_cancel_scheduled"
   },
   "invalid_status_for_start_inspection": {
-    "message": "Solo un'ispezione programmata può essere avviata.",
+    "message": "Solo un'ispezione programmata o ripianificata può essere avviata.",
     "error_code": "invalid_status_for_start_inspection"
   },
   "invalid_status_for_complete_inspection": {
