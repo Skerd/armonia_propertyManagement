@@ -183,6 +183,10 @@
     "message": "Only an inspection in progress can be completed.",
     "error_code": "invalid_status_for_complete_inspection"
   },
+  "invalid_status_for_reschedule_inspection": {
+    "message": "Only a scheduled or rescheduled inspection can be rescheduled.",
+    "error_code": "invalid_status_for_reschedule_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "The modification request status does not allow client approval.",
     "error_code": "invalid_status_for_client_approval"

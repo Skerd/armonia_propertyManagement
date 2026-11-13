@@ -183,6 +183,10 @@
     "message": "Vetëm një inspektim në vazhdim mund të përfundojë.",
     "error_code": "invalid_status_for_complete_inspection"
   },
+  "invalid_status_for_reschedule_inspection": {
+    "message": "Vetëm një inspektim i planifikuar ose i riplanifikuar mund të riplanifikohet.",
+    "error_code": "invalid_status_for_reschedule_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Statusi i kërkesës së ndryshimit nuk lejon miratimin nga klienti.",
     "error_code": "invalid_status_for_client_approval"

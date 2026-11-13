@@ -183,6 +183,10 @@
     "message": "Seule une inspection en cours peut être terminée.",
     "error_code": "invalid_status_for_complete_inspection"
   },
+  "invalid_status_for_reschedule_inspection": {
+    "message": "Seule une inspection planifiée ou reportée peut être reportée.",
+    "error_code": "invalid_status_for_reschedule_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Le statut de la demande de modification n'autorise pas l'approbation du client.",
     "error_code": "invalid_status_for_client_approval"

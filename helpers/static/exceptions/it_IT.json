@@ -183,6 +183,10 @@
     "message": "Solo un'ispezione in corso può essere completata.",
     "error_code": "invalid_status_for_complete_inspection"
   },
+  "invalid_status_for_reschedule_inspection": {
+    "message": "Solo un'ispezione programmata o riprogrammata può essere riprogrammata.",
+    "error_code": "invalid_status_for_reschedule_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Lo stato della richiesta di modifica non consente l'approvazione del cliente.",
     "error_code": "invalid_status_for_client_approval"

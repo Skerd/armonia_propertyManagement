@@ -183,6 +183,10 @@
     "message": "Nur eine laufende Inspektion kann abgeschlossen werden.",
     "error_code": "invalid_status_for_complete_inspection"
   },
+  "invalid_status_for_reschedule_inspection": {
+    "message": "Nur eine geplante oder verschobene Inspektion kann verschoben werden.",
+    "error_code": "invalid_status_for_reschedule_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Der Status des Änderungsantrags erlaubt keine Kundenfreigabe.",
     "error_code": "invalid_status_for_client_approval"
