@@ -10,16 +10,15 @@ export type RoiUnitBreakdown = {
     unitName: string;
     unitNumber: string;
     status: string;
-    salePrice?: number;
-    saleCurrencySymbol?: string;
+    /** The sale's final price, exact at the sale currency's decimal places (TD-F103). */
+    salePrice?: RoiMoney;
     /** The unit's costs, one entry per currency they are in (never added across currencies); empty without costs. */
     costs: RoiMoney[];
     /** Sale price minus costs, in the sale's currency; left out when a cost is in another currency (UX-07). */
-    netProfit?: number;
+    netProfit?: RoiMoney;
     roiPercent?: number;
-    monthlyRent?: number;
-    /** The active lease's rent currency, when the caller may read it (UX-07). */
-    rentCurrencySymbol?: string;
+    /** The active lease's rent, at its currency's decimal places; the symbol only when the caller may read it (UX-07). */
+    monthlyRent?: RoiMoney;
     /** (monthlyRent × 12 / salePrice) × 100; left out when the rent and the sale are in different currencies (GLB-08). */
     annualGrossYield?: number;
 };
