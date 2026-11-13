@@ -1,4 +1,5 @@
 import type {InferEditForm} from "../../../../../core/helpers/schemaDefBuilder";
+import {SUPPORTED_LOCALES} from "../../../../../core/constants";
 import {
     AD_CAMPAIGN_AUDIENCE_KIND_VALUES,
     AD_CAMPAIGN_ERROR_MAX,
@@ -26,7 +27,7 @@ export const AdCampaignRecipientSchemaDef = {
     firstName:     { type: "string",   required: false, max: 80 },
     lastName:      { type: "string",   required: false, max: 80 },
     fullName:      { type: "string",   required: false, max: 200 },
-    languageCode:  { type: "string",   required: false, max: 10 },
+    languageCode:  { type: "enum",     required: false, options: SUPPORTED_LOCALES },
     status:        { type: "enum",     required: true,  options: AD_CAMPAIGN_RECIPIENT_STATUS_VALUES },
     skipReason:    { type: "enum",     required: false, options: AD_CAMPAIGN_SKIP_REASON_VALUES },
     attempts:      { type: "number",   required: false, min: 0 },

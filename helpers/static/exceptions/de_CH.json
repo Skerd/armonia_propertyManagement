@@ -175,6 +175,14 @@
     "message": "Der Inspektionsstatus erlaubt das Stornieren einer geplanten Inspektion nicht.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
+  "invalid_status_for_start_inspection": {
+    "message": "Nur eine geplante Inspektion kann gestartet werden.",
+    "error_code": "invalid_status_for_start_inspection"
+  },
+  "invalid_status_for_complete_inspection": {
+    "message": "Nur eine laufende Inspektion kann abgeschlossen werden.",
+    "error_code": "invalid_status_for_complete_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Der Status des Änderungsantrags erlaubt keine Kundenfreigabe.",
     "error_code": "invalid_status_for_client_approval"

@@ -175,6 +175,14 @@
     "message": "Le statut de l'inspection n'autorise pas l'annulation d'une inspection planifiée.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
+  "invalid_status_for_start_inspection": {
+    "message": "Seule une inspection planifiée peut être démarrée.",
+    "error_code": "invalid_status_for_start_inspection"
+  },
+  "invalid_status_for_complete_inspection": {
+    "message": "Seule une inspection en cours peut être terminée.",
+    "error_code": "invalid_status_for_complete_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Le statut de la demande de modification n'autorise pas l'approbation du client.",
     "error_code": "invalid_status_for_client_approval"

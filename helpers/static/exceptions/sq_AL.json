@@ -175,6 +175,14 @@
     "message": "Statusi i inspektimit nuk lejon anulimin e një inspektimi të planifikuar.",
     "error_code": "invalid_status_for_cancel_scheduled"
   },
+  "invalid_status_for_start_inspection": {
+    "message": "Vetëm një inspektim i planifikuar mund të nisë.",
+    "error_code": "invalid_status_for_start_inspection"
+  },
+  "invalid_status_for_complete_inspection": {
+    "message": "Vetëm një inspektim në vazhdim mund të përfundojë.",
+    "error_code": "invalid_status_for_complete_inspection"
+  },
   "invalid_status_for_client_approval": {
     "message": "Statusi i kërkesës së ndryshimit nuk lejon miratimin nga klienti.",
     "error_code": "invalid_status_for_client_approval"
