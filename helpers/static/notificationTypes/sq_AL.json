@@ -76,14 +76,16 @@
       },
       "SALE_APPROVED": {
         "title": "Shitja u miratua",
-        "message": "Shitja u miratua"
+        "message": "Shitja u miratua",
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Shitja u refuzua",
         "message": "Shitja u refuzua: {notes}",
         "variants": {
           "noNotes": "Shitja u refuzua"
-        }
+        },
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Pagesa fillestare u regjistrua",
@@ -162,7 +164,8 @@
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Kërkesa për ndryshim me vonesë",
-        "message": "{title}: me vonesë në fazën aktuale"
+        "message": "{title}: me vonesë në fazën aktuale",
+        "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Kërkesa për ndryshim u dorëzua",

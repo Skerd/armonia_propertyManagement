@@ -76,14 +76,16 @@
       },
       "SALE_APPROVED": {
         "title": "Sale approved",
-        "message": "Sale approved"
+        "message": "Sale approved",
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Sale rejected",
         "message": "Sale rejected: {notes}",
         "variants": {
           "noNotes": "Sale rejected"
-        }
+        },
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Down payment recorded",
@@ -162,7 +164,8 @@
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Modification request overdue",
-        "message": "{title}: overdue at its current stage"
+        "message": "{title}: overdue at its current stage",
+        "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Modification request delivered",

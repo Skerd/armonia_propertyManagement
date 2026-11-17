@@ -76,14 +76,16 @@
       },
       "SALE_APPROVED": {
         "title": "Vendita approvata",
-        "message": "Vendita approvata"
+        "message": "Vendita approvata",
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Vendita respinta",
         "message": "Vendita respinta: {notes}",
         "variants": {
           "noNotes": "Vendita respinta"
-        }
+        },
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Acconto registrato",
@@ -162,7 +164,8 @@
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Richiesta di modifica in ritardo",
-        "message": "{title}: in ritardo nella fase attuale"
+        "message": "{title}: in ritardo nella fase attuale",
+        "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Richiesta di modifica consegnata",

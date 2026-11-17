@@ -76,14 +76,16 @@
       },
       "SALE_APPROVED": {
         "title": "Verkauf genehmigt",
-        "message": "Verkauf genehmigt"
+        "message": "Verkauf genehmigt",
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Verkauf abgelehnt",
         "message": "Verkauf abgelehnt: {notes}",
         "variants": {
           "noNotes": "Verkauf abgelehnt"
-        }
+        },
+        "link": "/realEstate/sales?open={staffSaleId}"
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Anzahlung erfasst",
@@ -162,7 +164,8 @@
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Änderungswunsch überfällig",
-        "message": "{title}: in der aktuellen Stufe überfällig"
+        "message": "{title}: in der aktuellen Stufe überfällig",
+        "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Änderungswunsch ausgeführt",
