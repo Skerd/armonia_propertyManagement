@@ -11,7 +11,8 @@
         "message": "Nouvelle réservation : lot {unit} pour {client}",
         "variants": {
           "noClient": "Nouvelle réservation : lot {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "RESERVATION_CANCELLED": {
         "title": "Réservation annulée",
@@ -46,7 +47,8 @@
         "message": "Réservation expirée : lot {unit} ({client})",
         "variants": {
           "noClient": "Réservation expirée : lot {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "SALE_CREATED": {
         "title": "Lot vendu",
@@ -64,11 +66,13 @@
           "createdWithPrice": "Nouvelle vente : lot {unit} ({price})",
           "pending": "Nouvelle vente en attente d'approbation : lot {unit}",
           "pendingWithPrice": "Nouvelle vente en attente d'approbation : lot {unit} ({price})"
-        }
+        },
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Vente en attente d'approbation",
-        "message": "Votre vente du lot {unit} attend une approbation"
+        "message": "Votre vente du lot {unit} attend une approbation",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Vente approuvée",
@@ -104,7 +108,8 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plan de paiement en défaut",
-        "message": "Plan de paiement en défaut : {plan}"
+        "message": "Plan de paiement en défaut : {plan}",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Demande de modification soumise",
@@ -168,21 +173,24 @@
         "message": "Commission payée : {amount}",
         "variants": {
           "noAmount": "Commission payée"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Paiement de commission à approuver",
         "message": "Paiement de commission à approuver : {amount}",
         "variants": {
           "noAmount": "Paiement de commission à approuver"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Paiement de commission refusé",
         "message": "Paiement de commission refusé : {notes}",
         "variants": {
           "noNotes": "Paiement de commission refusé"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Avancement des travaux",

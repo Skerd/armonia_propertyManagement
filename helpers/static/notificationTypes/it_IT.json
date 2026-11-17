@@ -11,7 +11,8 @@
         "message": "Nuova prenotazione: unità {unit} per {client}",
         "variants": {
           "noClient": "Nuova prenotazione: unità {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "RESERVATION_CANCELLED": {
         "title": "Prenotazione annullata",
@@ -46,7 +47,8 @@
         "message": "Prenotazione scaduta: unità {unit} ({client})",
         "variants": {
           "noClient": "Prenotazione scaduta: unità {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "SALE_CREATED": {
         "title": "Unità venduta",
@@ -64,11 +66,13 @@
           "createdWithPrice": "Nuova vendita: unità {unit} ({price})",
           "pending": "Nuova vendita in attesa di approvazione: unità {unit}",
           "pendingWithPrice": "Nuova vendita in attesa di approvazione: unità {unit} ({price})"
-        }
+        },
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Vendita in attesa di approvazione",
-        "message": "La tua vendita dell'unità {unit} è in attesa di approvazione"
+        "message": "La tua vendita dell'unità {unit} è in attesa di approvazione",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Vendita approvata",
@@ -104,7 +108,8 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Piano di pagamento insoluto",
-        "message": "Piano di pagamento insoluto: {plan}"
+        "message": "Piano di pagamento insoluto: {plan}",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Richiesta di modifica inviata",
@@ -168,21 +173,24 @@
         "message": "Provvigione pagata: {amount}",
         "variants": {
           "noAmount": "Provvigione pagata"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Pagamento della provvigione da approvare",
         "message": "Pagamento della provvigione da approvare: {amount}",
         "variants": {
           "noAmount": "Pagamento della provvigione da approvare"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Pagamento della provvigione respinto",
         "message": "Pagamento della provvigione respinto: {notes}",
         "variants": {
           "noNotes": "Pagamento della provvigione respinto"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Avanzamento dei lavori",

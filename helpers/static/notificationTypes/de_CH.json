@@ -11,7 +11,8 @@
         "message": "Neue Reservation: Einheit {unit} für {client}",
         "variants": {
           "noClient": "Neue Reservation: Einheit {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "RESERVATION_CANCELLED": {
         "title": "Reservation storniert",
@@ -46,7 +47,8 @@
         "message": "Reservation abgelaufen: Einheit {unit} ({client})",
         "variants": {
           "noClient": "Reservation abgelaufen: Einheit {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "SALE_CREATED": {
         "title": "Einheit verkauft",
@@ -64,11 +66,13 @@
           "createdWithPrice": "Neuer Verkauf: Einheit {unit} ({price})",
           "pending": "Neuer Verkauf zur Genehmigung: Einheit {unit}",
           "pendingWithPrice": "Neuer Verkauf zur Genehmigung: Einheit {unit} ({price})"
-        }
+        },
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Verkauf wartet auf Genehmigung",
-        "message": "Ihr Verkauf der Einheit {unit} wartet auf Genehmigung"
+        "message": "Ihr Verkauf der Einheit {unit} wartet auf Genehmigung",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Verkauf genehmigt",
@@ -104,7 +108,8 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Zahlungsplan in Verzug",
-        "message": "Zahlungsplan in Verzug: {plan}"
+        "message": "Zahlungsplan in Verzug: {plan}",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Änderungswunsch eingereicht",
@@ -168,21 +173,24 @@
         "message": "Provision ausbezahlt: {amount}",
         "variants": {
           "noAmount": "Provision ausbezahlt"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Provisionszahlung zur Genehmigung",
         "message": "Provisionszahlung zur Genehmigung: {amount}",
         "variants": {
           "noAmount": "Provisionszahlung zur Genehmigung"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Provisionszahlung abgelehnt",
         "message": "Provisionszahlung abgelehnt: {notes}",
         "variants": {
           "noNotes": "Provisionszahlung abgelehnt"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Baufortschritt",

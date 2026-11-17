@@ -11,7 +11,8 @@
         "message": "Rezervim i ri: njësia {unit} për {client}",
         "variants": {
           "noClient": "Rezervim i ri: njësia {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "RESERVATION_CANCELLED": {
         "title": "Rezervimi u anulua",
@@ -46,7 +47,8 @@
         "message": "Rezervimi skadoi: njësia {unit} ({client})",
         "variants": {
           "noClient": "Rezervimi skadoi: njësia {unit}"
-        }
+        },
+        "link": "/realEstate/reservations?open={reservationId}"
       },
       "SALE_CREATED": {
         "title": "Njësia u shit",
@@ -64,11 +66,13 @@
           "createdWithPrice": "Shitje e re: njësia {unit} ({price})",
           "pending": "Shitje e re në pritje të miratimit: njësia {unit}",
           "pendingWithPrice": "Shitje e re në pritje të miratimit: njësia {unit} ({price})"
-        }
+        },
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Shitja pret miratim",
-        "message": "Shitja juaj e njësisë {unit} pret miratim"
+        "message": "Shitja juaj e njësisë {unit} pret miratim",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Shitja u miratua",
@@ -104,7 +108,8 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plani i pagesave në vonesë",
-        "message": "Plani i pagesave në vonesë: {plan}"
+        "message": "Plani i pagesave në vonesë: {plan}",
+        "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Kërkesa për ndryshim u dërgua",
@@ -168,21 +173,24 @@
         "message": "Komisioni u pagua: {amount}",
         "variants": {
           "noAmount": "Komisioni u pagua"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Pagesë komisioni për miratim",
         "message": "Pagesë komisioni për miratim: {amount}",
         "variants": {
           "noAmount": "Pagesë komisioni për miratim"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Pagesa e komisionit u refuzua",
         "message": "Pagesa e komisionit u refuzua: {notes}",
         "variants": {
           "noNotes": "Pagesa e komisionit u refuzua"
-        }
+        },
+        "link": "/realEstate/commissions?open={commissionId}"
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Ecuria e punimeve",
