@@ -316,7 +316,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Marketing booklet could not be generated for this unit.",
+    "message": "No marketing booklet is uploaded for this unit, its floor, its building or its project. Upload one in the edit form first.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {

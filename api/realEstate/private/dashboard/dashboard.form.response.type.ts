@@ -112,8 +112,11 @@ export type RecentSaleItem = {
     finalPrice: number;
     saleDate: string;
     soldBy: { _id: string; name?: string; surname?: string; fullName?: string };
+    /** Who bought the unit: the name the list shows (the staff seller is `soldBy`). */
+    buyer?: { _id: string; name?: string; surname?: string };
     paymentType: string;
-    saleCurrency: { _id: string; name?: string };
+    /** Symbol and decimal places let the list print the price in the sale's own currency (UX-07). */
+    saleCurrency: { _id: string; name?: string; symbol?: string; abbreviation?: string; decimalPlaces?: number };
 };
 
 export type ComparisonDatum = {

@@ -296,7 +296,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Impossibile generare la brochure marketing per questa unità.",
+    "message": "Nessuna brochure marketing è caricata per questa unità, il suo piano, il suo edificio o il suo progetto. Caricane prima una nel modulo di modifica.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {

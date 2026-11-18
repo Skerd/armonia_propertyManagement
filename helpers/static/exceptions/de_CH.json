@@ -296,7 +296,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Das Marketingheft konnte für diese Einheit nicht erzeugt werden.",
+    "message": "Für diese Einheit, ihre Etage, ihr Gebäude oder ihr Projekt ist kein Marketingheft hochgeladen. Laden Sie zuerst eines im Bearbeitungsformular hoch.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {

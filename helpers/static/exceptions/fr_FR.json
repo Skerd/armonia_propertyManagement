@@ -296,7 +296,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Impossible de générer le livret marketing pour cette unité.",
+    "message": "Aucun livret marketing n’est téléversé pour cette unité, son étage, son bâtiment ou son projet. Téléversez-en un d’abord dans le formulaire de modification.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {

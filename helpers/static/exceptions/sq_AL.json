@@ -316,7 +316,7 @@
     "error_code": "no_clients_to_notify"
   },
   "no_marketing_booklet": {
-    "message": "Broshura e marketingut nuk mund të gjenerohej për këtë njësi.",
+    "message": "Nuk është ngarkuar asnjë broshurë marketingu për këtë njësi, katin, ndërtesën ose projektin e saj. Ngarkoni fillimisht një te formulari i ndryshimit.",
     "error_code": "no_marketing_booklet"
   },
   "no_notification_recipients": {
