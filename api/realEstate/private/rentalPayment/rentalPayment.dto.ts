@@ -2,13 +2,14 @@ import type {Media} from "../../../../../core/types";
 import type {DeletedData, LifeCycleData, OwnershipData} from "../../../../../core/types/shared.types";
 import type {CurrencySimple} from "../../../../../core/dto/currency.dto";
 import type {LeaseSimple} from "../../../../dto/lease.dto";
-import type {UnitSimple} from "../../../../dto/unit.dto";
+import type {UnitWithFloor} from "../../../../dto/unit.dto";
 
 export type RentalPayment = DeletedData & OwnershipData & LifeCycleData & {
     _id: string;
     name?: string;
     lease?: LeaseSimple;
-    unit?: UnitSimple;
+    /** With its floor and building: unit names repeat across buildings (UX-01). */
+    unit?: UnitWithFloor;
     dueDate: string;
     amount: number;
     currency?: CurrencySimple;
