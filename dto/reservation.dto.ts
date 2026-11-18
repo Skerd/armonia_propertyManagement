@@ -1,5 +1,6 @@
 import type {CurrencySimple} from "../../core/dto/currency.dto";
 import type {MediaSimple} from "../../core/dto/media.dto";
+import type {SimpleBlankUser} from "../../core/dto/user.dto";
 import type {UnitSimple} from "./unit.dto";
 
 export type ReservationBlank = {
@@ -11,6 +12,8 @@ export type ReservationSimple = {
     _id: string;
     name?: string;
     unit?: UnitSimple;
+    /** A commission names its reservation by the client (UX-01). */
+    client?: SimpleBlankUser;
 };
 
 export type ReservationDetail = {

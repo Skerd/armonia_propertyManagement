@@ -18,4 +18,6 @@ export type SaleSimple = {
     finalPrice?: string;
     saleDate?: string;
     unit?: UnitSimple;
+    /** A commission names its sale by the buyer (UX-01). */
+    buyer?: SimpleBlankUser;
 };

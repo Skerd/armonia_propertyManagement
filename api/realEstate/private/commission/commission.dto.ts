@@ -1,7 +1,7 @@
 import type {DeletedData, LifeCycleData, OwnershipData} from "../../../../../core/types/shared.types";
 import type {CurrencySimple} from "../../../../../core/dto/currency.dto";
 import type {SimpleBlankUser} from "../../../../../core/dto/user.dto";
-import type {ReservationBlank} from "../../../../dto/reservation.dto";
+import type {ReservationSimple} from "../../../../dto/reservation.dto";
 import type {SaleBlank} from "../../../../dto/sale.dto";
 import type {UnitSimple} from "../../../../dto/unit.dto";
 
@@ -20,7 +20,7 @@ export type Commission = DeletedData & OwnershipData & LifeCycleData & {
     ratePercent: number;
     amount: number;
     sale?: SaleBlank;
-    reservation?: ReservationBlank;
+    reservation?: ReservationSimple;
     currency?: CurrencySimple;
     status: CommissionStatus;
     notes?: string;
