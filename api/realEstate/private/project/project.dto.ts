@@ -62,6 +62,8 @@ export type Project = DeletedData & OwnershipData & LifeCycleData & {
     socialLinks?: ProjectSocialLink[],
     featuredOnHomepage?: boolean,
     featuredSortOrder?: number,
+    /** Set when the platform hid the project after a report (D191): it and its units are gone from the public. */
+    hiddenByPlatform?: boolean,
     priceVisibility?: PriceVisibility,
     /** Resolved public price visibility (single-record reads only). */
     effectivePriceVisibility?: EffectivePriceVisibility,
