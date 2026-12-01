@@ -4,10 +4,12 @@
     "codes": {
       "RESERVATION_CREATED": {
         "title": "Rezervimi u krijua",
+        "description": "I dërgohet klientit kur një njësi rezervohet për të. Stafi juaj i shitjeve merr veçmas “Rezervim i ri (njoftim për stafin)”.",
         "message": "Rezervimi u krijua për njësinë {unit}"
       },
       "RESERVATION_CREATED_STAFF": {
         "title": "Rezervim i ri (njoftim për stafin)",
+        "description": "Dërgohet kur bëhet një rezervim i ri. Shkon te stafi i zgjedhur te “Njofto për rezervimet” në cilësimet Shitjet & dorëzimi, jo te klienti.",
         "message": "Rezervim i ri: njësia {unit} për {client}",
         "variants": {
           "noClient": "Rezervim i ri: njësia {unit}"
@@ -16,14 +18,17 @@
       },
       "RESERVATION_CANCELLED": {
         "title": "Rezervimi u anulua",
+        "description": "I dërgohet klientit kur rezervimi i tij aktiv anulohet dhe njësia bëhet sërish e disponueshme.",
         "message": "Rezervimi për njësinë {unit} u anulua"
       },
       "RESERVATION_REINSTATED": {
         "title": "Rezervimi u rikthye",
+        "description": "I dërgohet klientit kur rezervimi i tij i mbyllur rikthehet dhe njësia rezervohet sërish për të.",
         "message": "Rezervimi për njësinë {unit} u rikthye"
       },
       "RESERVATION_PAID": {
         "title": "Depozita e rezervimit u pagua",
+        "description": "I dërgohet klientit kur depozita e rezervimit të tij regjistrohet si e paguar. Një rezervim i paguar nuk skadon më në datën e mbarimit.",
         "message": "Depozita e rezervimit u pagua: {amount}",
         "variants": {
           "noAmount": "Depozita e rezervimit u pagua"
@@ -31,10 +36,12 @@
       },
       "RESERVATION_PAYMENT_REVERSED": {
         "title": "Pagesa e rezervimit u kthye",
+        "description": "I dërgohet klientit kur pagesa e regjistruar e depozitës për rezervimin e tij kthehet mbrapsht, dhe rezervimi del sërish i papaguar.",
         "message": "Pagesa e rezervimit për njësinë {unit} u kthye"
       },
       "RESERVATION_EXPIRATION_REMINDER": {
         "title": "Rezervimi po mbaron",
+        "description": "Kontrollohet çdo mëngjes: i dërgohet klientit 3 ditë para, 1 ditë para dhe ditën kur mbaron rezervimi i tij i papaguar, së bashku me një email.",
         "message": "Rezervimi për njësinë {unit} mbaron pas 3 ditësh",
         "variants": {
           "inThreeDays": "Rezervimi për njësinë {unit} mbaron pas 3 ditësh",
@@ -44,6 +51,7 @@
       },
       "RESERVATION_EXPIRED": {
         "title": "Rezervimi skadoi (njoftim për stafin)",
+        "description": "Kontrollohet çdo mëngjes: dërgohet kur një rezervim i papaguar kalon datën e mbarimit dhe njësia lirohet. Shkon te agjenti që e bëri dhe te stafi te “Njofto për rezervimet”.",
         "message": "Rezervimi skadoi: njësia {unit} ({client})",
         "variants": {
           "noClient": "Rezervimi skadoi: njësia {unit}"
@@ -52,6 +60,7 @@
       },
       "SALE_CREATED": {
         "title": "Njësia u shit",
+        "description": "I dërgohet blerësit kur regjistrohet shitja e një njësie për të dhe nuk ka nevojë për miratim. Stafi juaj merr veçmas “Shitje e re (njoftim për stafin)”.",
         "message": "Njësia {unit} u shit: {price}",
         "variants": {
           "cash": "Njësia {unit} u shit (me para në dorë): {price}",
@@ -60,6 +69,7 @@
       },
       "SALE_CREATED_STAFF": {
         "title": "Shitje e re (njoftim për stafin)",
+        "description": "Dërgohet kur regjistrohet një shitje e re, përfshirë shitjet që ende presin miratim. Shkon te stafi i zgjedhur te “Njofto për shitjet” në cilësimet Shitjet & dorëzimi.",
         "message": "Shitje e re: njësia {unit}",
         "variants": {
           "created": "Shitje e re: njësia {unit}",
@@ -71,16 +81,19 @@
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Shitja pret miratim",
+        "description": "I dërgohet agjentit që regjistroi një shitje kur shitja ka nevojë për miratimin e një menaxheri para se të hyjë në fuqi.",
         "message": "Shitja juaj e njësisë {unit} pret miratim",
         "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Shitja u miratua",
+        "description": "Dërgohet kur një menaxher miraton një shitje që priste miratim. Shkon te agjenti që bëri shitjen dhe te blerësi.",
         "message": "Shitja u miratua",
         "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Shitja u refuzua",
+        "description": "Dërgohet kur një menaxher refuzon një shitje që priste miratim; njësia lirohet. Shkon te agjenti që bëri shitjen dhe te blerësi.",
         "message": "Shitja u refuzua: {notes}",
         "variants": {
           "noNotes": "Shitja u refuzua"
@@ -89,6 +102,7 @@
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Pagesa fillestare u regjistrua",
+        "description": "I dërgohet blerësit kur pagesa fillestare e planit të tij të pagesave regjistrohet si e paguar.",
         "message": "Pagesa fillestare u regjistrua: {amount}",
         "variants": {
           "noAmount": "Pagesa fillestare u regjistrua"
@@ -96,6 +110,7 @@
       },
       "PAYMENT_PLAN_INSTALLMENT_PAID": {
         "title": "Kësti u pagua",
+        "description": "I dërgohet blerësit sa herë regjistrohet një pagesë për një këst të planit të tij të pagesave, e plotë ose e pjesshme.",
         "message": "Kësti nr. {number} u pagua: {amount}",
         "variants": {
           "noAmount": "Kësti nr. {number} u pagua"
@@ -103,6 +118,7 @@
       },
       "PAYMENT_PLAN_COMPLETED": {
         "title": "Plani i pagesave u përfundua",
+        "description": "I dërgohet blerësit kur regjistrohet pagesa e fundit dhe plani i tij i pagesave, përfshirë pagesën fillestare, është paguar plotësisht.",
         "message": "Plani i pagesave u përfundua: {amount}",
         "variants": {
           "noAmount": "Plani i pagesave u përfundua"
@@ -110,15 +126,18 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plani i pagesave në vonesë",
+        "description": "I dërgohet agjentit që bëri shitjen kur regjistrohet një pagesë në një plan pagesash që mbetet në vonesë, sepse një këst është ende i kaluar afatit.",
         "message": "Plani i pagesave në vonesë: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Kërkesa për ndryshim u dërgua",
+        "description": "I dërgohet klientit kur regjistrohet një kërkesë për ndryshim për njësinë e tij dhe kalon te arkitekti për miratimin e parë.",
         "message": "Kërkesa për ndryshim u dërgua: {title}"
       },
       "MODIFICATION_REQUEST_APPROVED": {
         "title": "Kërkesa për ndryshim u miratua në një fazë",
+        "description": "I dërgohet klientit sa herë kërkesa e tij për ndryshim miratohet në një fazë: nga arkitekti, inxhinieri ose drejtori ekzekutiv.",
         "message": "{title}: u miratua nga drejtori ekzekutiv",
         "variants": {
           "architect": "{title}: u miratua nga arkitekti",
@@ -128,6 +147,7 @@
       },
       "MODIFICATION_REQUEST_REJECTED": {
         "title": "Kërkesa për ndryshim u kthye për rishikim",
+        "description": "I dërgohet klientit kur arkitekti, inxhinieri ose drejtori ekzekutiv e kthen kërkesën e tij për ndryshim për rishikim në vend që ta miratojë.",
         "message": "{title}: rishikim i kërkuar nga drejtori ekzekutiv",
         "variants": {
           "architect": "{title}: rishikim i kërkuar nga arkitekti",
@@ -137,10 +157,12 @@
       },
       "MODIFICATION_REQUEST_CANCELLED": {
         "title": "Kërkesa për ndryshim u anulua",
+        "description": "I dërgohet klientit kur kërkesa e tij për ndryshim anulohet, me arsyen e dhënë për anulimin.",
         "message": "Kërkesa për ndryshim u anulua: {title}"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_PENDING": {
         "title": "Kosto e ndryshimit për miratim",
+        "description": "I dërgohet klientit kur kostoja e ndryshimit të kërkuar është llogaritur dhe pret miratimin e tij.",
         "message": "{title}: kosto për miratim {cost}",
         "variants": {
           "noCost": "{title}: kosto për miratim"
@@ -148,31 +170,38 @@
       },
       "MODIFICATION_REQUEST_CLIENT_COST_APPROVED": {
         "title": "Kosto e ndryshimit u miratua",
+        "description": "I dërgohet klientit kur regjistrohet miratimi i tij për koston e ndryshimit; më pas ndryshimi mund të kryhet.",
         "message": "{title}: kosto u miratua"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_REJECTED": {
         "title": "Kosto e ndryshimit u refuzua",
+        "description": "I dërgohet klientit kur regjistrohet refuzimi i tij për koston e ndryshimit; kërkesa kthehet që të llogaritet sërish.",
         "message": "{title}: kosto u refuzua"
       },
       "MODIFICATION_REQUEST_REVISION_SUBMITTED": {
         "title": "Kërkesa për ndryshim u ridërgua",
+        "description": "I dërgohet klientit kur kërkesa e tij për ndryshim, pasi u kthye, rishikohet dhe ridërgohet te arkitekti ose inxhinieri.",
         "message": "{title}: u rishikua dhe u ridërgua"
       },
       "MODIFICATION_REQUEST_REACTIVATED": {
         "title": "Kërkesa për ndryshim u riaktivizua",
+        "description": "I dërgohet klientit kur kërkesa e tij e anuluar për ndryshim riaktivizohet duke hequr arsyen e anulimit.",
         "message": "{title}: u riaktivizua"
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Kërkesa për ndryshim me vonesë",
+        "description": "Kontrollohet çdo mëngjes dhe përsëritet çdo ditë: dërgohet kur një kërkesë për ndryshim ka kaluar afatin e fazës aktuale. Shkon te stafi që mund të veprojë në atë fazë, përfshirë administratorët.",
         "message": "{title}: me vonesë në fazën aktuale",
         "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Kërkesa për ndryshim u dorëzua",
+        "description": "I dërgohet klientit kur ndryshimi i kërkuar është kryer dhe shënohet si i dorëzuar.",
         "message": "{title}: u dorëzua"
       },
       "COMMISSION_PAID": {
         "title": "Komisioni u pagua",
+        "description": "I dërgohet agjentit që ka fituar një komision kur ky komision i miratuar shënohet si i paguar.",
         "message": "Komisioni u pagua: {amount}",
         "variants": {
           "noAmount": "Komisioni u pagua"
@@ -181,6 +210,7 @@
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Pagesë komisioni për miratim",
+        "description": "Dërgohet kur dikush kërkon miratimin e pagesës së një komisioni. Shkon te stafi që lejohet të miratojë pagesat e komisioneve dhe te administratorët, përveç atij që e kërkoi.",
         "message": "Pagesë komisioni për miratim: {amount}",
         "variants": {
           "noAmount": "Pagesë komisioni për miratim"
@@ -189,6 +219,7 @@
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Pagesa e komisionit u refuzua",
+        "description": "I dërgohet agjentit që ka fituar një komision kur pagesa e tij refuzohet gjatë miratimit; komisioni anulohet.",
         "message": "Pagesa e komisionit u refuzua: {notes}",
         "variants": {
           "noNotes": "Pagesa e komisionit u refuzua"
@@ -197,6 +228,7 @@
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Ecuria e punimeve",
+        "description": "U dërgohet blerësve dhe klientëve me rezervim aktiv në një projekt ose ndërtesë kur një raport i ri i ecurisë së punimeve tregon përparim, përveç nëse raporti është caktuar të mos njoftojë.",
         "message": "Njësia {units} ({place}) ka arritur {percent}% të punimeve",
         "variants": {
           "noUnits": "{place} ka arritur {percent}% të punimeve"

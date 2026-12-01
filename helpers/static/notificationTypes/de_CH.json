@@ -4,10 +4,12 @@
     "codes": {
       "RESERVATION_CREATED": {
         "title": "Reservation erstellt",
+        "description": "Geht an den Kunden, wenn eine Einheit für ihn reserviert wird. Ihr Verkaufsteam erhält separat «Neue Reservation (Hinweis ans Team)».",
         "message": "Reservation für Einheit {unit} erstellt"
       },
       "RESERVATION_CREATED_STAFF": {
         "title": "Neue Reservation (Hinweis ans Team)",
+        "description": "Wird gesendet, wenn eine neue Reservation erfasst wird. Geht an die Mitarbeitenden, die in den Einstellungen Verkauf & Übergabe unter «Bei Reservationen benachrichtigen» gewählt sind, nicht an den Kunden.",
         "message": "Neue Reservation: Einheit {unit} für {client}",
         "variants": {
           "noClient": "Neue Reservation: Einheit {unit}"
@@ -16,14 +18,17 @@
       },
       "RESERVATION_CANCELLED": {
         "title": "Reservation storniert",
+        "description": "Geht an den Kunden, wenn seine aktive Reservation storniert wird und die Einheit wieder verfügbar ist.",
         "message": "Reservation für Einheit {unit} storniert"
       },
       "RESERVATION_REINSTATED": {
         "title": "Reservation wiederhergestellt",
+        "description": "Geht an den Kunden, wenn seine beendete Reservation wiederhergestellt wird und die Einheit wieder für ihn reserviert ist.",
         "message": "Reservation für Einheit {unit} wiederhergestellt"
       },
       "RESERVATION_PAID": {
         "title": "Reservationsanzahlung bezahlt",
+        "description": "Geht an den Kunden, wenn die Anzahlung für seine Reservation als bezahlt erfasst wird. Eine bezahlte Reservation läuft am Enddatum nicht mehr ab.",
         "message": "Reservationsanzahlung bezahlt: {amount}",
         "variants": {
           "noAmount": "Reservationsanzahlung bezahlt"
@@ -31,10 +36,12 @@
       },
       "RESERVATION_PAYMENT_REVERSED": {
         "title": "Reservationszahlung rückgängig gemacht",
+        "description": "Geht an den Kunden, wenn die erfasste Anzahlung seiner Reservation rückgängig gemacht wird und die Reservation wieder als unbezahlt gilt.",
         "message": "Reservationszahlung für Einheit {unit} rückgängig gemacht"
       },
       "RESERVATION_EXPIRATION_REMINDER": {
         "title": "Reservation läuft bald ab",
+        "description": "Jeden Morgen geprüft: geht an den Kunden 3 Tage vor, 1 Tag vor und am Tag, an dem seine unbezahlte Reservation endet, zusammen mit einer E-Mail.",
         "message": "Reservation für Einheit {unit} endet in 3 Tagen",
         "variants": {
           "inThreeDays": "Reservation für Einheit {unit} endet in 3 Tagen",
@@ -44,6 +51,7 @@
       },
       "RESERVATION_EXPIRED": {
         "title": "Reservation abgelaufen (Hinweis ans Team)",
+        "description": "Jeden Morgen geprüft: gesendet, wenn eine unbezahlte Reservation ihr Enddatum überschreitet und die Einheit frei wird. Geht an die Person, die sie erfasst hat, und an das Team unter «Bei Reservationen benachrichtigen».",
         "message": "Reservation abgelaufen: Einheit {unit} ({client})",
         "variants": {
           "noClient": "Reservation abgelaufen: Einheit {unit}"
@@ -52,6 +60,7 @@
       },
       "SALE_CREATED": {
         "title": "Einheit verkauft",
+        "description": "Geht an den Käufer, wenn der Verkauf einer Einheit an ihn erfasst wird und keine Genehmigung braucht. Ihr Team erhält separat «Neuer Verkauf (Hinweis ans Team)».",
         "message": "Einheit {unit} verkauft: {price}",
         "variants": {
           "cash": "Einheit {unit} verkauft (Barzahlung): {price}",
@@ -60,6 +69,7 @@
       },
       "SALE_CREATED_STAFF": {
         "title": "Neuer Verkauf (Hinweis ans Team)",
+        "description": "Wird gesendet, wenn ein neuer Verkauf erfasst wird, auch wenn er noch auf Genehmigung wartet. Geht an die Mitarbeitenden, die in den Einstellungen Verkauf & Übergabe unter «Bei Verkäufen benachrichtigen» gewählt sind.",
         "message": "Neuer Verkauf: Einheit {unit}",
         "variants": {
           "created": "Neuer Verkauf: Einheit {unit}",
@@ -71,16 +81,19 @@
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Verkauf wartet auf Genehmigung",
+        "description": "Geht an die Person, die einen Verkauf erfasst hat, wenn dieser vor dem Inkrafttreten eine Managerfreigabe braucht.",
         "message": "Ihr Verkauf der Einheit {unit} wartet auf Genehmigung",
         "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Verkauf genehmigt",
+        "description": "Wird gesendet, wenn ein Manager einen Verkauf genehmigt, der auf Genehmigung wartete. Geht an die Person, die den Verkauf erfasst hat, und an den Käufer.",
         "message": "Verkauf genehmigt",
         "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Verkauf abgelehnt",
+        "description": "Wird gesendet, wenn ein Manager einen Verkauf ablehnt, der auf Genehmigung wartete; die Einheit wird freigegeben. Geht an die Person, die den Verkauf erfasst hat, und an den Käufer.",
         "message": "Verkauf abgelehnt: {notes}",
         "variants": {
           "noNotes": "Verkauf abgelehnt"
@@ -89,6 +102,7 @@
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Anzahlung erfasst",
+        "description": "Geht an den Käufer, wenn die Anzahlung seines Zahlungsplans als bezahlt erfasst wird.",
         "message": "Anzahlung erfasst: {amount}",
         "variants": {
           "noAmount": "Anzahlung erfasst"
@@ -96,6 +110,7 @@
       },
       "PAYMENT_PLAN_INSTALLMENT_PAID": {
         "title": "Rate bezahlt",
+        "description": "Geht an den Käufer, sobald eine Zahlung für eine Rate seines Zahlungsplans erfasst wird, ganz oder teilweise.",
         "message": "Rate Nr. {number} bezahlt: {amount}",
         "variants": {
           "noAmount": "Rate Nr. {number} bezahlt"
@@ -103,6 +118,7 @@
       },
       "PAYMENT_PLAN_COMPLETED": {
         "title": "Zahlungsplan abgeschlossen",
+        "description": "Geht an den Käufer, wenn die letzte Zahlung erfasst wird und sein Zahlungsplan samt Anzahlung vollständig bezahlt ist.",
         "message": "Zahlungsplan abgeschlossen: {amount}",
         "variants": {
           "noAmount": "Zahlungsplan abgeschlossen"
@@ -110,15 +126,18 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Zahlungsplan in Verzug",
+        "description": "Geht an die Person, die den Verkauf erfasst hat, wenn auf einem Zahlungsplan eine Zahlung erfasst wird, der weiterhin in Verzug ist, weil noch eine Rate überfällig ist.",
         "message": "Zahlungsplan in Verzug: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Änderungswunsch eingereicht",
+        "description": "Geht an den Kunden, wenn ein Änderungswunsch für seine Einheit erfasst wird und zur ersten Genehmigung an den Architekten geht.",
         "message": "Änderungswunsch eingereicht: {title}"
       },
       "MODIFICATION_REQUEST_APPROVED": {
         "title": "Änderungswunsch in einer Stufe genehmigt",
+        "description": "Geht an den Kunden, jedes Mal wenn sein Änderungswunsch in einer Stufe genehmigt wird: vom Architekten, vom Ingenieur oder von der Geschäftsleitung.",
         "message": "{title}: von der Geschäftsleitung genehmigt",
         "variants": {
           "architect": "{title}: vom Architekten genehmigt",
@@ -128,6 +147,7 @@
       },
       "MODIFICATION_REQUEST_REJECTED": {
         "title": "Änderungswunsch zur Überarbeitung zurückgegeben",
+        "description": "Geht an den Kunden, wenn der Architekt, der Ingenieur oder die Geschäftsleitung seinen Änderungswunsch zur Überarbeitung zurückgibt, statt ihn zu genehmigen.",
         "message": "{title}: Überarbeitung von der Geschäftsleitung verlangt",
         "variants": {
           "architect": "{title}: Überarbeitung vom Architekten verlangt",
@@ -137,10 +157,12 @@
       },
       "MODIFICATION_REQUEST_CANCELLED": {
         "title": "Änderungswunsch storniert",
+        "description": "Geht an den Kunden, wenn sein Änderungswunsch storniert wird, mit dem angegebenen Grund der Stornierung.",
         "message": "Änderungswunsch storniert: {title}"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_PENDING": {
         "title": "Änderungskosten zur Genehmigung",
+        "description": "Geht an den Kunden, wenn die Kosten seines Änderungswunsches berechnet sind und auf seine Genehmigung warten.",
         "message": "{title}: Kosten zur Genehmigung {cost}",
         "variants": {
           "noCost": "{title}: Kosten zur Genehmigung"
@@ -148,31 +170,38 @@
       },
       "MODIFICATION_REQUEST_CLIENT_COST_APPROVED": {
         "title": "Änderungskosten genehmigt",
+        "description": "Geht an den Kunden, wenn seine Zustimmung zu den Kosten der Änderung erfasst wird; die Änderung kann danach ausgeführt werden.",
         "message": "{title}: Kosten genehmigt"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_REJECTED": {
         "title": "Änderungskosten abgelehnt",
+        "description": "Geht an den Kunden, wenn seine Ablehnung der Kosten der Änderung erfasst wird; der Wunsch geht zur neuen Kostenberechnung zurück.",
         "message": "{title}: Kosten abgelehnt"
       },
       "MODIFICATION_REQUEST_REVISION_SUBMITTED": {
         "title": "Änderungswunsch erneut eingereicht",
+        "description": "Geht an den Kunden, wenn sein zurückgegebener Änderungswunsch überarbeitet und erneut beim Architekten oder Ingenieur eingereicht wird.",
         "message": "{title}: überarbeitet und erneut eingereicht"
       },
       "MODIFICATION_REQUEST_REACTIVATED": {
         "title": "Änderungswunsch reaktiviert",
+        "description": "Geht an den Kunden, wenn sein stornierter Änderungswunsch reaktiviert wird, indem der Stornierungsgrund entfernt wird.",
         "message": "{title}: reaktiviert"
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Änderungswunsch überfällig",
+        "description": "Jeden Morgen geprüft und täglich wiederholt: gesendet, wenn ein Änderungswunsch das Fälligkeitsdatum seiner aktuellen Stufe überschritten hat. Geht an die Mitarbeitenden, die in dieser Stufe handeln können, Administratoren inklusive.",
         "message": "{title}: in der aktuellen Stufe überfällig",
         "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Änderungswunsch ausgeführt",
+        "description": "Geht an den Kunden, wenn seine gewünschte Änderung ausgeführt und als ausgeführt markiert wurde.",
         "message": "{title}: ausgeführt"
       },
       "COMMISSION_PAID": {
         "title": "Provision ausbezahlt",
+        "description": "Geht an die Person, der eine Provision zusteht, wenn diese genehmigte Provision als ausbezahlt markiert wird.",
         "message": "Provision ausbezahlt: {amount}",
         "variants": {
           "noAmount": "Provision ausbezahlt"
@@ -181,6 +210,7 @@
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Provisionszahlung zur Genehmigung",
+        "description": "Wird gesendet, wenn jemand die Genehmigung einer Provisionszahlung anfragt. Geht an die Mitarbeitenden, die Provisionszahlungen genehmigen dürfen, und an die Administratoren, ausser an die anfragende Person.",
         "message": "Provisionszahlung zur Genehmigung: {amount}",
         "variants": {
           "noAmount": "Provisionszahlung zur Genehmigung"
@@ -189,6 +219,7 @@
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Provisionszahlung abgelehnt",
+        "description": "Geht an die Person, der eine Provision zusteht, wenn deren Auszahlung bei der Genehmigung abgelehnt wird; die Provision wird annulliert.",
         "message": "Provisionszahlung abgelehnt: {notes}",
         "variants": {
           "noNotes": "Provisionszahlung abgelehnt"
@@ -197,6 +228,7 @@
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Baufortschritt",
+        "description": "Geht an Käufer und Kunden mit aktiver Reservation in einem Projekt oder Gebäude, wenn ein neuer Baufortschrittsbericht einen Fortschritt der Arbeiten zeigt, ausser der Bericht soll nicht benachrichtigen.",
         "message": "Einheit {units} ({place}) hat {percent} % der Arbeiten erreicht",
         "variants": {
           "noUnits": "{place} hat {percent} % der Arbeiten erreicht"

@@ -4,10 +4,12 @@
     "codes": {
       "RESERVATION_CREATED": {
         "title": "Prenotazione creata",
+        "description": "Inviata al cliente quando un'unità viene prenotata per lui. Il tuo team vendite riceve a parte «Nuova prenotazione (avviso al team)».",
         "message": "Prenotazione creata per l'unità {unit}"
       },
       "RESERVATION_CREATED_STAFF": {
         "title": "Nuova prenotazione (avviso al team)",
+        "description": "Inviata quando viene fatta una nuova prenotazione. Va ai membri del team scelti in «Notifica sulle prenotazioni» nelle impostazioni Vendite & consegna, non al cliente.",
         "message": "Nuova prenotazione: unità {unit} per {client}",
         "variants": {
           "noClient": "Nuova prenotazione: unità {unit}"
@@ -16,14 +18,17 @@
       },
       "RESERVATION_CANCELLED": {
         "title": "Prenotazione annullata",
+        "description": "Inviata al cliente quando la sua prenotazione attiva viene annullata e l'unità torna disponibile.",
         "message": "Prenotazione dell'unità {unit} annullata"
       },
       "RESERVATION_REINSTATED": {
         "title": "Prenotazione ripristinata",
+        "description": "Inviata al cliente quando la sua prenotazione terminata viene ripristinata e l'unità è di nuovo prenotata per lui.",
         "message": "Prenotazione dell'unità {unit} ripristinata"
       },
       "RESERVATION_PAID": {
         "title": "Caparra della prenotazione pagata",
+        "description": "Inviata al cliente quando la caparra della sua prenotazione viene registrata come pagata. Una prenotazione pagata non scade più alla data di fine.",
         "message": "Caparra della prenotazione pagata: {amount}",
         "variants": {
           "noAmount": "Caparra della prenotazione pagata"
@@ -31,10 +36,12 @@
       },
       "RESERVATION_PAYMENT_REVERSED": {
         "title": "Pagamento della prenotazione stornato",
+        "description": "Inviata al cliente quando il pagamento della caparra registrato per la sua prenotazione viene stornato e la prenotazione torna non pagata.",
         "message": "Pagamento della prenotazione dell'unità {unit} stornato"
       },
       "RESERVATION_EXPIRATION_REMINDER": {
         "title": "Prenotazione in scadenza",
+        "description": "Controllato ogni mattina: inviata al cliente 3 giorni prima, 1 giorno prima e il giorno in cui termina la sua prenotazione non pagata, insieme a un'email.",
         "message": "La prenotazione dell'unità {unit} scade tra 3 giorni",
         "variants": {
           "inThreeDays": "La prenotazione dell'unità {unit} scade tra 3 giorni",
@@ -44,6 +51,7 @@
       },
       "RESERVATION_EXPIRED": {
         "title": "Prenotazione scaduta (avviso al team)",
+        "description": "Controllato ogni mattina: inviata quando una prenotazione non pagata supera la data di fine e l'unità viene liberata. Va all'agente che l'ha fatta e al team in «Notifica sulle prenotazioni».",
         "message": "Prenotazione scaduta: unità {unit} ({client})",
         "variants": {
           "noClient": "Prenotazione scaduta: unità {unit}"
@@ -52,6 +60,7 @@
       },
       "SALE_CREATED": {
         "title": "Unità venduta",
+        "description": "Inviata all'acquirente quando la vendita di un'unità a suo nome viene registrata senza bisogno di approvazione. Il tuo team riceve a parte «Nuova vendita (avviso al team)».",
         "message": "Unità {unit} venduta: {price}",
         "variants": {
           "cash": "Unità {unit} venduta (in contanti): {price}",
@@ -60,6 +69,7 @@
       },
       "SALE_CREATED_STAFF": {
         "title": "Nuova vendita (avviso al team)",
+        "description": "Inviata quando viene registrata una nuova vendita, anche se è ancora in attesa di approvazione. Va ai membri del team scelti in «Notifica sulle vendite» nelle impostazioni Vendite & consegna.",
         "message": "Nuova vendita: unità {unit}",
         "variants": {
           "created": "Nuova vendita: unità {unit}",
@@ -71,16 +81,19 @@
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Vendita in attesa di approvazione",
+        "description": "Inviata all'agente che ha registrato una vendita quando questa richiede l'approvazione di un responsabile prima di diventare effettiva.",
         "message": "La tua vendita dell'unità {unit} è in attesa di approvazione",
         "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Vendita approvata",
+        "description": "Inviata quando un responsabile approva una vendita in attesa di approvazione. Va all'agente che ha fatto la vendita e all'acquirente.",
         "message": "Vendita approvata",
         "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Vendita respinta",
+        "description": "Inviata quando un responsabile respinge una vendita in attesa di approvazione; l'unità viene liberata. Va all'agente che ha fatto la vendita e all'acquirente.",
         "message": "Vendita respinta: {notes}",
         "variants": {
           "noNotes": "Vendita respinta"
@@ -89,6 +102,7 @@
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Acconto registrato",
+        "description": "Inviata all'acquirente quando l'acconto del suo piano di pagamento viene registrato come pagato.",
         "message": "Acconto registrato: {amount}",
         "variants": {
           "noAmount": "Acconto registrato"
@@ -96,6 +110,7 @@
       },
       "PAYMENT_PLAN_INSTALLMENT_PAID": {
         "title": "Rata pagata",
+        "description": "Inviata all'acquirente ogni volta che viene registrato un pagamento per una rata del suo piano di pagamento, in tutto o in parte.",
         "message": "Rata n. {number} pagata: {amount}",
         "variants": {
           "noAmount": "Rata n. {number} pagata"
@@ -103,6 +118,7 @@
       },
       "PAYMENT_PLAN_COMPLETED": {
         "title": "Piano di pagamento completato",
+        "description": "Inviata all'acquirente quando viene registrato l'ultimo pagamento e il suo piano di pagamento, acconto compreso, è interamente pagato.",
         "message": "Piano di pagamento completato: {amount}",
         "variants": {
           "noAmount": "Piano di pagamento completato"
@@ -110,15 +126,18 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Piano di pagamento insoluto",
+        "description": "Inviata all'agente che ha fatto la vendita quando viene registrato un pagamento su un piano di pagamento ancora insoluto, perché una rata resta scaduta.",
         "message": "Piano di pagamento insoluto: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Richiesta di modifica inviata",
+        "description": "Inviata al cliente quando una richiesta di modifica per la sua unità viene registrata e passa all'architetto per la prima approvazione.",
         "message": "Richiesta di modifica inviata: {title}"
       },
       "MODIFICATION_REQUEST_APPROVED": {
         "title": "Richiesta di modifica approvata in una fase",
+        "description": "Inviata al cliente ogni volta che la sua richiesta di modifica viene approvata in una fase: dall'architetto, dall'ingegnere o dalla direzione.",
         "message": "{title}: approvata dalla direzione",
         "variants": {
           "architect": "{title}: approvata dall'architetto",
@@ -128,6 +147,7 @@
       },
       "MODIFICATION_REQUEST_REJECTED": {
         "title": "Richiesta di modifica rimandata per revisione",
+        "description": "Inviata al cliente quando l'architetto, l'ingegnere o la direzione rimanda la sua richiesta di modifica per revisione invece di approvarla.",
         "message": "{title}: revisione richiesta dalla direzione",
         "variants": {
           "architect": "{title}: revisione richiesta dall'architetto",
@@ -137,10 +157,12 @@
       },
       "MODIFICATION_REQUEST_CANCELLED": {
         "title": "Richiesta di modifica annullata",
+        "description": "Inviata al cliente quando la sua richiesta di modifica viene annullata, con il motivo indicato per l'annullamento.",
         "message": "Richiesta di modifica annullata: {title}"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_PENDING": {
         "title": "Costo della modifica da approvare",
+        "description": "Inviata al cliente quando il costo della modifica richiesta è stato calcolato ed è in attesa della sua approvazione.",
         "message": "{title}: costo da approvare {cost}",
         "variants": {
           "noCost": "{title}: costo da approvare"
@@ -148,31 +170,38 @@
       },
       "MODIFICATION_REQUEST_CLIENT_COST_APPROVED": {
         "title": "Costo della modifica approvato",
+        "description": "Inviata al cliente quando viene registrata la sua approvazione del costo della modifica; la modifica può poi essere eseguita.",
         "message": "{title}: costo approvato"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_REJECTED": {
         "title": "Costo della modifica rifiutato",
+        "description": "Inviata al cliente quando viene registrato il suo rifiuto del costo della modifica; la richiesta torna indietro per essere ricalcolata.",
         "message": "{title}: costo rifiutato"
       },
       "MODIFICATION_REQUEST_REVISION_SUBMITTED": {
         "title": "Richiesta di modifica inviata di nuovo",
+        "description": "Inviata al cliente quando la sua richiesta di modifica, dopo essere stata rimandata, viene rivista e inviata di nuovo all'architetto o all'ingegnere.",
         "message": "{title}: rivista e inviata di nuovo"
       },
       "MODIFICATION_REQUEST_REACTIVATED": {
         "title": "Richiesta di modifica riattivata",
+        "description": "Inviata al cliente quando la sua richiesta di modifica annullata viene riattivata cancellando il motivo dell'annullamento.",
         "message": "{title}: riattivata"
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Richiesta di modifica in ritardo",
+        "description": "Controllato ogni mattina e ripetuto ogni giorno: inviata quando una richiesta di modifica supera la scadenza della sua fase attuale. Va al team che può agire in quella fase, amministratori inclusi.",
         "message": "{title}: in ritardo nella fase attuale",
         "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Richiesta di modifica consegnata",
+        "description": "Inviata al cliente quando la modifica richiesta è stata eseguita e segnata come consegnata.",
         "message": "{title}: consegnata"
       },
       "COMMISSION_PAID": {
         "title": "Provvigione pagata",
+        "description": "Inviata all'agente che ha maturato una provvigione quando quella provvigione approvata viene segnata come pagata.",
         "message": "Provvigione pagata: {amount}",
         "variants": {
           "noAmount": "Provvigione pagata"
@@ -181,6 +210,7 @@
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Pagamento della provvigione da approvare",
+        "description": "Inviata quando qualcuno chiede di approvare il pagamento di una provvigione. Va a chi può approvare i pagamenti delle provvigioni e agli amministratori, tranne a chi ha chiesto.",
         "message": "Pagamento della provvigione da approvare: {amount}",
         "variants": {
           "noAmount": "Pagamento della provvigione da approvare"
@@ -189,6 +219,7 @@
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Pagamento della provvigione respinto",
+        "description": "Inviata all'agente che ha maturato una provvigione quando il suo pagamento viene respinto in fase di approvazione; la provvigione viene annullata.",
         "message": "Pagamento della provvigione respinto: {notes}",
         "variants": {
           "noNotes": "Pagamento della provvigione respinto"
@@ -197,6 +228,7 @@
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Avanzamento dei lavori",
+        "description": "Inviata agli acquirenti e ai clienti con una prenotazione attiva in un progetto o edificio quando un nuovo rapporto di avanzamento fa progredire i lavori, salvo che il rapporto sia impostato per non notificare.",
         "message": "L'unità {units} ({place}) ha raggiunto il {percent}% dei lavori",
         "variants": {
           "noUnits": "{place} ha raggiunto il {percent}% dei lavori"

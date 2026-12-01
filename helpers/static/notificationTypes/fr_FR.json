@@ -4,10 +4,12 @@
     "codes": {
       "RESERVATION_CREATED": {
         "title": "Réservation créée",
+        "description": "Envoyée au client lorsqu'un lot est réservé pour lui. Votre équipe commerciale reçoit à part « Nouvelle réservation (alerte équipe) ».",
         "message": "Réservation créée pour le lot {unit}"
       },
       "RESERVATION_CREATED_STAFF": {
         "title": "Nouvelle réservation (alerte équipe)",
+        "description": "Envoyée lorsqu'une nouvelle réservation est faite. Elle va aux membres de l'équipe choisis sous « Notifier lors des réservations » dans les réglages Ventes & remise, pas au client.",
         "message": "Nouvelle réservation : lot {unit} pour {client}",
         "variants": {
           "noClient": "Nouvelle réservation : lot {unit}"
@@ -16,14 +18,17 @@
       },
       "RESERVATION_CANCELLED": {
         "title": "Réservation annulée",
+        "description": "Envoyée au client lorsque sa réservation active est annulée et que le lot redevient disponible.",
         "message": "Réservation du lot {unit} annulée"
       },
       "RESERVATION_REINSTATED": {
         "title": "Réservation rétablie",
+        "description": "Envoyée au client lorsque sa réservation terminée est rétablie et que le lot est de nouveau réservé pour lui.",
         "message": "Réservation du lot {unit} rétablie"
       },
       "RESERVATION_PAID": {
         "title": "Acompte de réservation payé",
+        "description": "Envoyée au client lorsque l'acompte de sa réservation est enregistré comme payé. Une réservation payée n'expire plus à sa date de fin.",
         "message": "Acompte de réservation payé : {amount}",
         "variants": {
           "noAmount": "Acompte de réservation payé"
@@ -31,10 +36,12 @@
       },
       "RESERVATION_PAYMENT_REVERSED": {
         "title": "Paiement de réservation annulé",
+        "description": "Envoyée au client lorsque le paiement d'acompte enregistré pour sa réservation est annulé, la réservation redevenant impayée.",
         "message": "Paiement de la réservation du lot {unit} annulé"
       },
       "RESERVATION_EXPIRATION_REMINDER": {
         "title": "Réservation bientôt échue",
+        "description": "Vérifié chaque matin : envoyée au client 3 jours avant, 1 jour avant et le jour où se termine sa réservation impayée, avec un e-mail.",
         "message": "La réservation du lot {unit} se termine dans 3 jours",
         "variants": {
           "inThreeDays": "La réservation du lot {unit} se termine dans 3 jours",
@@ -44,6 +51,7 @@
       },
       "RESERVATION_EXPIRED": {
         "title": "Réservation expirée (alerte équipe)",
+        "description": "Vérifié chaque matin : envoyée quand une réservation impayée dépasse sa date de fin et que le lot est libéré. Elle va à l'agent qui l'a faite et à l'équipe sous « Notifier lors des réservations ».",
         "message": "Réservation expirée : lot {unit} ({client})",
         "variants": {
           "noClient": "Réservation expirée : lot {unit}"
@@ -52,6 +60,7 @@
       },
       "SALE_CREATED": {
         "title": "Lot vendu",
+        "description": "Envoyée à l'acheteur lorsque la vente d'un lot à son nom est enregistrée sans besoin d'approbation. Votre équipe reçoit à part « Nouvelle vente (alerte équipe) ».",
         "message": "Lot {unit} vendu : {price}",
         "variants": {
           "cash": "Lot {unit} vendu (comptant) : {price}",
@@ -60,6 +69,7 @@
       },
       "SALE_CREATED_STAFF": {
         "title": "Nouvelle vente (alerte équipe)",
+        "description": "Envoyée lorsqu'une nouvelle vente est enregistrée, y compris si elle attend encore une approbation. Elle va aux membres de l'équipe choisis sous « Notifier lors des ventes » dans les réglages Ventes & remise.",
         "message": "Nouvelle vente : lot {unit}",
         "variants": {
           "created": "Nouvelle vente : lot {unit}",
@@ -71,16 +81,19 @@
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Vente en attente d'approbation",
+        "description": "Envoyée à l'agent qui a enregistré une vente lorsque celle-ci doit être approuvée par un responsable avant de prendre effet.",
         "message": "Votre vente du lot {unit} attend une approbation",
         "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Vente approuvée",
+        "description": "Envoyée lorsqu'un responsable approuve une vente qui attendait une approbation. Elle va à l'agent qui a fait la vente et à l'acheteur.",
         "message": "Vente approuvée",
         "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Vente refusée",
+        "description": "Envoyée lorsqu'un responsable refuse une vente qui attendait une approbation ; le lot est libéré. Elle va à l'agent qui a fait la vente et à l'acheteur.",
         "message": "Vente refusée : {notes}",
         "variants": {
           "noNotes": "Vente refusée"
@@ -89,6 +102,7 @@
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Acompte enregistré",
+        "description": "Envoyée à l'acheteur lorsque l'acompte de son plan de paiement est enregistré comme payé.",
         "message": "Acompte enregistré : {amount}",
         "variants": {
           "noAmount": "Acompte enregistré"
@@ -96,6 +110,7 @@
       },
       "PAYMENT_PLAN_INSTALLMENT_PAID": {
         "title": "Échéance payée",
+        "description": "Envoyée à l'acheteur chaque fois qu'un paiement est enregistré pour une échéance de son plan de paiement, en totalité ou en partie.",
         "message": "Échéance n° {number} payée : {amount}",
         "variants": {
           "noAmount": "Échéance n° {number} payée"
@@ -103,6 +118,7 @@
       },
       "PAYMENT_PLAN_COMPLETED": {
         "title": "Plan de paiement soldé",
+        "description": "Envoyée à l'acheteur lorsque le dernier paiement est enregistré et que son plan de paiement, acompte compris, est entièrement payé.",
         "message": "Plan de paiement soldé : {amount}",
         "variants": {
           "noAmount": "Plan de paiement soldé"
@@ -110,15 +126,18 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plan de paiement en défaut",
+        "description": "Envoyée à l'agent qui a fait la vente lorsqu'un paiement est enregistré sur un plan de paiement toujours en défaut, parce qu'une échéance reste en retard.",
         "message": "Plan de paiement en défaut : {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Demande de modification soumise",
+        "description": "Envoyée au client lorsqu'une demande de modification pour son lot est enregistrée et part chez l'architecte pour la première approbation.",
         "message": "Demande de modification soumise : {title}"
       },
       "MODIFICATION_REQUEST_APPROVED": {
         "title": "Demande de modification approuvée à une étape",
+        "description": "Envoyée au client chaque fois que sa demande de modification est approuvée à une étape : par l'architecte, l'ingénieur ou la direction.",
         "message": "{title} : approuvée par la direction",
         "variants": {
           "architect": "{title} : approuvée par l'architecte",
@@ -128,6 +147,7 @@
       },
       "MODIFICATION_REQUEST_REJECTED": {
         "title": "Demande de modification renvoyée pour révision",
+        "description": "Envoyée au client lorsque l'architecte, l'ingénieur ou la direction renvoie sa demande de modification pour révision au lieu de l'approuver.",
         "message": "{title} : révision demandée par la direction",
         "variants": {
           "architect": "{title} : révision demandée par l'architecte",
@@ -137,10 +157,12 @@
       },
       "MODIFICATION_REQUEST_CANCELLED": {
         "title": "Demande de modification annulée",
+        "description": "Envoyée au client lorsque sa demande de modification est annulée, avec le motif indiqué pour l'annulation.",
         "message": "Demande de modification annulée : {title}"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_PENDING": {
         "title": "Coût de modification à approuver",
+        "description": "Envoyée au client lorsque le coût de la modification demandée a été chiffré et attend son approbation.",
         "message": "{title} : coût à approuver {cost}",
         "variants": {
           "noCost": "{title} : coût à approuver"
@@ -148,31 +170,38 @@
       },
       "MODIFICATION_REQUEST_CLIENT_COST_APPROVED": {
         "title": "Coût de modification approuvé",
+        "description": "Envoyée au client lorsque son accord sur le coût de la modification est enregistré ; la modification peut ensuite être réalisée.",
         "message": "{title} : coût approuvé"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_REJECTED": {
         "title": "Coût de modification refusé",
+        "description": "Envoyée au client lorsque son refus du coût de la modification est enregistré ; la demande repart pour être chiffrée à nouveau.",
         "message": "{title} : coût refusé"
       },
       "MODIFICATION_REQUEST_REVISION_SUBMITTED": {
         "title": "Demande de modification soumise à nouveau",
+        "description": "Envoyée au client lorsque sa demande de modification, après avoir été renvoyée, est révisée et soumise à nouveau à l'architecte ou à l'ingénieur.",
         "message": "{title} : révisée et soumise à nouveau"
       },
       "MODIFICATION_REQUEST_REACTIVATED": {
         "title": "Demande de modification réactivée",
+        "description": "Envoyée au client lorsque sa demande de modification annulée est réactivée en effaçant le motif d'annulation.",
         "message": "{title} : réactivée"
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Demande de modification en retard",
+        "description": "Vérifié chaque matin et répété chaque jour : envoyée quand une demande de modification dépasse l'échéance de son étape actuelle. Elle va à l'équipe pouvant agir à cette étape, administrateurs compris.",
         "message": "{title} : en retard à l'étape actuelle",
         "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Demande de modification livrée",
+        "description": "Envoyée au client lorsque la modification demandée a été réalisée et marquée comme livrée.",
         "message": "{title} : livrée"
       },
       "COMMISSION_PAID": {
         "title": "Commission payée",
+        "description": "Envoyée à l'agent bénéficiaire d'une commission lorsque cette commission approuvée est marquée comme payée.",
         "message": "Commission payée : {amount}",
         "variants": {
           "noAmount": "Commission payée"
@@ -181,6 +210,7 @@
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Paiement de commission à approuver",
+        "description": "Envoyée lorsque quelqu'un demande l'approbation du paiement d'une commission. Elle va aux personnes autorisées à approuver ces paiements et aux administrateurs, sauf à celle qui a demandé.",
         "message": "Paiement de commission à approuver : {amount}",
         "variants": {
           "noAmount": "Paiement de commission à approuver"
@@ -189,6 +219,7 @@
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Paiement de commission refusé",
+        "description": "Envoyée à l'agent bénéficiaire d'une commission lorsque son paiement est refusé lors de l'approbation ; la commission est annulée.",
         "message": "Paiement de commission refusé : {notes}",
         "variants": {
           "noNotes": "Paiement de commission refusé"
@@ -197,6 +228,7 @@
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Avancement des travaux",
+        "description": "Envoyée aux acheteurs et aux clients ayant une réservation active dans un projet ou un bâtiment lorsqu'un nouveau rapport d'avancement fait progresser les travaux, sauf si le rapport ne doit pas notifier.",
         "message": "Le lot {units} ({place}) a atteint {percent} % des travaux",
         "variants": {
           "noUnits": "{place} a atteint {percent} % des travaux"

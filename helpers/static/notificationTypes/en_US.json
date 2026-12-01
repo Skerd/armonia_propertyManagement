@@ -4,10 +4,12 @@
     "codes": {
       "RESERVATION_CREATED": {
         "title": "Reservation created",
+        "description": "Sent to the client when a unit is reserved for them. Your sales staff get the separate “New reservation (staff alert)”.",
         "message": "Reservation created for unit {unit}"
       },
       "RESERVATION_CREATED_STAFF": {
         "title": "New reservation (staff alert)",
+        "description": "Sent when a new reservation is made. Goes to the staff chosen under “Notify on reservations” in the Sales & handover settings, not to the client.",
         "message": "New reservation: unit {unit} for {client}",
         "variants": {
           "noClient": "New reservation: unit {unit}"
@@ -16,14 +18,17 @@
       },
       "RESERVATION_CANCELLED": {
         "title": "Reservation cancelled",
+        "description": "Sent to the client when their active reservation is cancelled and the unit becomes available again.",
         "message": "Reservation for unit {unit} cancelled"
       },
       "RESERVATION_REINSTATED": {
         "title": "Reservation reinstated",
+        "description": "Sent to the client when their ended reservation is reinstated and the unit is reserved for them again.",
         "message": "Reservation for unit {unit} reinstated"
       },
       "RESERVATION_PAID": {
         "title": "Reservation deposit paid",
+        "description": "Sent to the client when the deposit for their reservation is recorded as paid. A paid reservation no longer expires on its end date.",
         "message": "Reservation deposit paid: {amount}",
         "variants": {
           "noAmount": "Reservation deposit paid"
@@ -31,10 +36,12 @@
       },
       "RESERVATION_PAYMENT_REVERSED": {
         "title": "Reservation payment reversed",
+        "description": "Sent to the client when the recorded deposit payment for their reservation is reversed, so the reservation counts as unpaid again.",
         "message": "Reservation payment for unit {unit} reversed"
       },
       "RESERVATION_EXPIRATION_REMINDER": {
         "title": "Reservation ending soon",
+        "description": "Checked every morning: sent to the client 3 days before, 1 day before and on the day their unpaid reservation ends, together with an email.",
         "message": "Reservation for unit {unit} ends in 3 days",
         "variants": {
           "inThreeDays": "Reservation for unit {unit} ends in 3 days",
@@ -44,6 +51,7 @@
       },
       "RESERVATION_EXPIRED": {
         "title": "Reservation expired (staff alert)",
+        "description": "Checked every morning: sent when an unpaid reservation passes its end date and the unit is freed. Goes to the agent who made it and the staff under “Notify on reservations”.",
         "message": "Reservation expired: unit {unit} ({client})",
         "variants": {
           "noClient": "Reservation expired: unit {unit}"
@@ -52,6 +60,7 @@
       },
       "SALE_CREATED": {
         "title": "Unit sold",
+        "description": "Sent to the buyer when the sale of a unit to them is recorded and needs no approval. Your staff get the separate “New sale (staff alert)”.",
         "message": "Unit {unit} sold: {price}",
         "variants": {
           "cash": "Unit {unit} sold (cash): {price}",
@@ -60,6 +69,7 @@
       },
       "SALE_CREATED_STAFF": {
         "title": "New sale (staff alert)",
+        "description": "Sent when a new sale is recorded, including sales still waiting for approval. Goes to the staff chosen under “Notify on sales” in the Sales & handover settings.",
         "message": "New sale: unit {unit}",
         "variants": {
           "created": "New sale: unit {unit}",
@@ -71,16 +81,19 @@
       },
       "SALE_PENDING_APPROVAL": {
         "title": "Sale awaiting approval",
+        "description": "Sent to the agent who recorded a sale when the sale needs a manager's approval before it takes effect.",
         "message": "Your sale of unit {unit} is awaiting approval",
         "link": "/realEstate/sales?open={saleId}"
       },
       "SALE_APPROVED": {
         "title": "Sale approved",
+        "description": "Sent when a manager approves a sale that was waiting for approval. Goes to the agent who made the sale and to the buyer.",
         "message": "Sale approved",
         "link": "/realEstate/sales?open={staffSaleId}"
       },
       "SALE_REJECTED": {
         "title": "Sale rejected",
+        "description": "Sent when a manager rejects a sale that was waiting for approval, and the unit is released. Goes to the agent who made the sale and to the buyer.",
         "message": "Sale rejected: {notes}",
         "variants": {
           "noNotes": "Sale rejected"
@@ -89,6 +102,7 @@
       },
       "PAYMENT_PLAN_DOWN_PAYMENT_PAID": {
         "title": "Down payment recorded",
+        "description": "Sent to the buyer when the down payment of their payment plan is recorded as paid.",
         "message": "Down payment recorded: {amount}",
         "variants": {
           "noAmount": "Down payment recorded"
@@ -96,6 +110,7 @@
       },
       "PAYMENT_PLAN_INSTALLMENT_PAID": {
         "title": "Installment paid",
+        "description": "Sent to the buyer each time a payment is recorded for one of their payment plan installments, in full or in part.",
         "message": "Installment #{number} paid: {amount}",
         "variants": {
           "noAmount": "Installment #{number} paid"
@@ -103,6 +118,7 @@
       },
       "PAYMENT_PLAN_COMPLETED": {
         "title": "Payment plan completed",
+        "description": "Sent to the buyer when the last payment is recorded and their payment plan, down payment included, is fully paid.",
         "message": "Payment plan completed: {amount}",
         "variants": {
           "noAmount": "Payment plan completed"
@@ -110,15 +126,18 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Payment plan defaulted",
+        "description": "Sent to the agent who made the sale when a payment is recorded on a payment plan that is still in default, because an installment remains overdue.",
         "message": "Payment plan defaulted: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
       "MODIFICATION_REQUEST_CREATED": {
         "title": "Modification request submitted",
+        "description": "Sent to the client when a modification request for their unit is recorded and goes to the architect for the first approval.",
         "message": "Modification request submitted: {title}"
       },
       "MODIFICATION_REQUEST_APPROVED": {
         "title": "Modification request approved at a stage",
+        "description": "Sent to the client each time their modification request is approved at a stage: by the architect, the engineer or the CEO.",
         "message": "{title}: approved by the CEO",
         "variants": {
           "architect": "{title}: approved by the architect",
@@ -128,6 +147,7 @@
       },
       "MODIFICATION_REQUEST_REJECTED": {
         "title": "Modification request sent back for revision",
+        "description": "Sent to the client when the architect, the engineer or the CEO sends their modification request back for revision instead of approving it.",
         "message": "{title}: revision requested by the CEO",
         "variants": {
           "architect": "{title}: revision requested by the architect",
@@ -137,10 +157,12 @@
       },
       "MODIFICATION_REQUEST_CANCELLED": {
         "title": "Modification request cancelled",
+        "description": "Sent to the client when their modification request is cancelled, with the reason given for the cancellation.",
         "message": "Modification request cancelled: {title}"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_PENDING": {
         "title": "Modification cost to approve",
+        "description": "Sent to the client when the cost of their requested modification has been priced and is waiting for their approval.",
         "message": "{title}: cost to approve {cost}",
         "variants": {
           "noCost": "{title}: cost to approve"
@@ -148,31 +170,38 @@
       },
       "MODIFICATION_REQUEST_CLIENT_COST_APPROVED": {
         "title": "Modification cost approved",
+        "description": "Sent to the client when their approval of the modification's cost is recorded; the change can then be carried out.",
         "message": "{title}: cost approved"
       },
       "MODIFICATION_REQUEST_CLIENT_COST_REJECTED": {
         "title": "Modification cost declined",
+        "description": "Sent to the client when their refusal of the modification's cost is recorded; the request goes back to be priced again.",
         "message": "{title}: cost declined"
       },
       "MODIFICATION_REQUEST_REVISION_SUBMITTED": {
         "title": "Modification request resubmitted",
+        "description": "Sent to the client when their modification request, after being sent back, is revised and resubmitted to the architect or engineer.",
         "message": "{title}: revised and resubmitted"
       },
       "MODIFICATION_REQUEST_REACTIVATED": {
         "title": "Modification request reactivated",
+        "description": "Sent to the client when their cancelled modification request is reactivated by clearing its cancellation reason.",
         "message": "{title}: reactivated"
       },
       "MODIFICATION_REQUEST_SLA_BREACHED": {
         "title": "Modification request overdue",
+        "description": "Checked every morning and repeated daily: sent when a modification request is past the due date of its current stage. Goes to the staff who can act at that stage, admins included.",
         "message": "{title}: overdue at its current stage",
         "link": "/realEstate/modificationRequests?open={modificationRequestId}"
       },
       "MODIFICATION_REQUEST_DELIVERED": {
         "title": "Modification request delivered",
+        "description": "Sent to the client when their requested modification has been carried out and is marked as delivered.",
         "message": "{title}: delivered"
       },
       "COMMISSION_PAID": {
         "title": "Commission paid",
+        "description": "Sent to the agent who earned a commission when that approved commission is marked as paid.",
         "message": "Commission paid: {amount}",
         "variants": {
           "noAmount": "Commission paid"
@@ -181,6 +210,7 @@
       },
       "COMMISSION_PENDING_APPROVAL": {
         "title": "Commission payment to approve",
+        "description": "Sent when someone asks for a commission to be approved for payment. Goes to staff allowed to approve commission payments and to admins, except whoever asked.",
         "message": "Commission payment to approve: {amount}",
         "variants": {
           "noAmount": "Commission payment to approve"
@@ -189,6 +219,7 @@
       },
       "COMMISSION_APPROVAL_REJECTED": {
         "title": "Commission payment rejected",
+        "description": "Sent to the agent who earned a commission when its payment is rejected at approval; the commission is voided.",
         "message": "Commission payment rejected: {notes}",
         "variants": {
           "noNotes": "Commission payment rejected"
@@ -197,6 +228,7 @@
       },
       "CONSTRUCTION_PROGRESS_UPDATE": {
         "title": "Construction progress update",
+        "description": "Sent to buyers and clients with an active reservation in a project or building when a new construction progress report moves the works forward, unless the report is set not to notify.",
         "message": "Unit {units} ({place}) has reached {percent}% of works",
         "variants": {
           "noUnits": "{place} has reached {percent}% of works"
