@@ -126,7 +126,7 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Payment plan defaulted",
-        "description": "Sent to the agent who made the sale when a payment is recorded on a payment plan that is still in default, because an installment remains overdue.",
+        "description": "Checked every morning: sent to the agent who made the sale when an installment of the buyer's payment plan is past its due date and grace days, and the plan goes into default. Sent once each time the plan falls into default.",
         "message": "Payment plan defaulted: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },

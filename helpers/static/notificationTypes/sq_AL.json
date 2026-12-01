@@ -126,7 +126,7 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plani i pagesave në vonesë",
-        "description": "I dërgohet agjentit që bëri shitjen kur regjistrohet një pagesë në një plan pagesash që mbetet në vonesë, sepse një këst është ende i kaluar afatit.",
+        "description": "Kontrollohet çdo mëngjes: i dërgohet agjentit që bëri shitjen kur një këst i planit të pagesave të blerësit kalon afatin dhe ditët e tolerancës, dhe plani kalon në vonesë. Dërgohet një herë sa herë që plani kalon në vonesë.",
         "message": "Plani i pagesave në vonesë: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },

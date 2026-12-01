@@ -126,7 +126,7 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Zahlungsplan in Verzug",
-        "description": "Geht an die Person, die den Verkauf erfasst hat, wenn auf einem Zahlungsplan eine Zahlung erfasst wird, der weiterhin in Verzug ist, weil noch eine Rate überfällig ist.",
+        "description": "Jeden Morgen geprüft: geht an die Person, die den Verkauf erfasst hat, wenn eine Rate des Zahlungsplans des Käufers nach Fälligkeit und Nachfrist offen ist und der Plan in Verzug gerät. Einmal pro Verzug gesendet.",
         "message": "Zahlungsplan in Verzug: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },

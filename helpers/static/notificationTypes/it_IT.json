@@ -126,7 +126,7 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Piano di pagamento insoluto",
-        "description": "Inviata all'agente che ha fatto la vendita quando viene registrato un pagamento su un piano di pagamento ancora insoluto, perché una rata resta scaduta.",
+        "description": "Controllato ogni mattina: inviata all'agente che ha fatto la vendita quando una rata del piano di pagamento dell'acquirente supera la scadenza e i giorni di tolleranza e il piano diventa insoluto. Inviata una volta ogni volta che il piano diventa insoluto.",
         "message": "Piano di pagamento insoluto: {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },

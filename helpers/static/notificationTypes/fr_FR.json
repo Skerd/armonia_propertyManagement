@@ -126,7 +126,7 @@
       },
       "PAYMENT_PLAN_DEFAULTED": {
         "title": "Plan de paiement en défaut",
-        "description": "Envoyée à l'agent qui a fait la vente lorsqu'un paiement est enregistré sur un plan de paiement toujours en défaut, parce qu'une échéance reste en retard.",
+        "description": "Vérifié chaque matin : envoyée à l'agent qui a fait la vente lorsqu'une échéance du plan de paiement de l'acheteur dépasse sa date et son délai de grâce, et que le plan passe en défaut. Envoyée une fois à chaque passage en défaut.",
         "message": "Plan de paiement en défaut : {plan}",
         "link": "/realEstate/sales?open={saleId}"
       },
