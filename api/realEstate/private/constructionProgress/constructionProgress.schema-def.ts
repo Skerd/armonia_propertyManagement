@@ -15,6 +15,7 @@ export const ConstructionProgressSchemaDef = {
     description:            { type: "string",       required: false, max: CONSTRUCTION_PROGRESS_LONG_TEXT_MAX },
     expectedCompletionDate: { type: "string",         required: false, format: "localDate" },
     photos:                 { type: "mediaIdArray", required: false },
+    videos:                 { type: "mediaIdArray", required: false },
     notifyClients:          { type: "boolean",      required: false },
 } as const;
 

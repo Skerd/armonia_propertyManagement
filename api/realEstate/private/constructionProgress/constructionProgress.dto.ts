@@ -16,6 +16,7 @@ export type ConstructionProgress = OwnershipData & DeletedData & LifeCycleData &
     description?: string;
     expectedCompletionDate?: string;
     photos?: Media[];
+    videos?: Media[];
     notifyClients?: boolean;
     /** Last time clients were notified (automatic or resend). */
     clientsNotifiedAt?: Date;

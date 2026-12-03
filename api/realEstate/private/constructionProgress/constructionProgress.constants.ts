@@ -20,3 +20,7 @@ export function constructionPhaseIndex(phase: string | null | undefined): number
 export const CONSTRUCTION_PROGRESS_SHORT_TEXT_MAX = 128;
 /** Long text / textarea fields (description). */
 export const CONSTRUCTION_PROGRESS_LONG_TEXT_MAX = 5000;
+/** Site photos per report. */
+export const CONSTRUCTION_PROGRESS_PHOTOS_MAX = 20;
+/** Site videos per report. */
+export const CONSTRUCTION_PROGRESS_VIDEOS_MAX = 3;
